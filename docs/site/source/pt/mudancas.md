@@ -1,3 +1,11 @@
+# Novidades da 0.6.2
+
+* A aplicação ao câmbio virou um artigo separado, no mesmo formato dos artigos das aves e da Califórnia; o
+  relatório técnico agora descreve o pacote e resume as aplicações.
+* Correções: o aviso de "muitos estados" não aparece mais para a coluna interna das covariáveis de `adjust_for`, e a
+  figura de `test_dependence_change` funciona quando não há arestas para testar.
+* A página de aplicações traz os resultados atuais (versão 0.6) e os links para os artigos.
+
 # Novidades da 0.6.1
 
 * `tg.format_data`: limpa a tabela bruta (datas como índice, números com vírgula decimal, sim/não em qualquer grafia,

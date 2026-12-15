@@ -112,7 +112,7 @@ from .units import (
 
 communities = find_communities  # tg.communities(result) works like result.communities()
 
-__version__ = "0.6.1"
+__version__ = "0.6.2"
 
 # not pytest tests, despite the name
 test_graph_change.__test__ = False

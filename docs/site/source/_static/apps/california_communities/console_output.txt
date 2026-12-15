@@ -1,4 +1,4 @@
-[california_communities | mode FULL | tangara 0.5.0 | 2026-12-13T08:13:32]
+[california_communities | mode FULL | tangara 0.6.0.dev | 2026-12-13T19:17:43]
 Data: 20323 block groups (removed 110 with extreme ratios); house value censored at 500 001 USD in 936 block groups
 =======================================================================================================
  tangara | Graph between units
@@ -161,4 +161,4 @@ Data: 20323 block groups (removed 110 with extreme ratios); house value censored
  > Reading: if the numbers barely change, the ties created by the censoring
    do not drive the conclusions.
 ==============================================================================
-done in 105 s; outputs in /home/claude/mrfselect/applications/output/california_communities
+done in 49 s; outputs in /home/claude/mrfselect/applications/output/california_communities

@@ -46,7 +46,7 @@ html_theme_options = {
     "secondary_sidebar_items": ["page-toc"],
     "footer_start": ["copyright"],
     "footer_end": ["sphinx-version"],
-    "icon_links": [{"name": "GitHub", "url": "https://github.com/MarcosSalvadorWeb", "icon": "fa-brands fa-github"}],
+    "icon_links": [{"name": "GitHub", "url": "https://github.com/MarcosSalvadorWeb/tangara", "icon": "fa-brands fa-github"}],
 }
 html_sidebars = {"index": []}
 html_context = {"default_mode": "light"}

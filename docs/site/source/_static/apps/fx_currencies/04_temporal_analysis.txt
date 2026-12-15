@@ -1,4 +1,4 @@
-[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+[fx_currencies | mode FULL | tangara 0.6.0.dev | 2026-12-13T19:14:18]
 ==============================================================================
  tangara | Temporal analysis
  serial dependence (ACF, Ljung-Box), block length and psi-mixing, per
@@ -35,11 +35,11 @@
    p-value of the codes (small = serial dependence); 'LB |x| p' is the same
    test on the distance of the code from its median, which detects
    volatility clustering (calm and turbulent periods). 'block' is the
-   Politis-White block length used by the block bootstrap (the edge
-   permutation tests use twice this length, to be conservative). 'psi
-   decays' counts variables whose marginal psi-mixing coefficient psi(l)
-   decays with the lag: no evidence against the mixing condition of
-   Leonardi & Severino (2023), though not a proof of it (the condition is
-   about the joint process). report(details=True) adds the runs test,
-   Markov order, psi-mixing fit and the joint chain.
+   Politis-White block length used by the graph bootstrap (the edge and
+   interaction tests use the larger, conservative rule of
+   tg.block_lengths(X)). 'psi decays' counts variables whose marginal psi-
+   mixing coefficient psi(l) decays with the lag: no evidence against the
+   mixing condition of Leonardi & Severino (2023), though not a proof of it
+   (the condition is about the joint process). report(details=True) adds
+   the runs test, Markov order, psi-mixing fit and the joint chain.
 ==============================================================================

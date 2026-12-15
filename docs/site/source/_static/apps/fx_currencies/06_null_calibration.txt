@@ -1,4 +1,4 @@
-[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+[fx_currencies | mode FULL | tangara 0.6.0.dev | 2026-12-13T19:14:18]
 ==============================================================================
  tangara | Null calibration: the same pipeline on currencies made independent
  20 surrogate data sets (each currency shifted in time by a random amount)

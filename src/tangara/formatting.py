@@ -95,8 +95,10 @@ def format_data(data, time: Optional[str] = None, drop: Optional[Sequence[str]] 
     drop_constant, drop_identifiers : remove constant columns and text columns with one value per row
     show : print the report
 
-    What it does
-    ------------
+    Notes
+    -----
+    What the function does:
+
     * text that is really numbers (``"1,5"``, ``"1.234,5"``, ``"2.75"``) becomes numbers;
     * yes/no answers in any spelling (``Sim``, ``sim``, ``S``, ``yes``, ``TRUE``, ``1``) become booleans;
     * extra spaces and upper/lower-case variants of the same category are merged (``" Bom"``, ``"bom"``);

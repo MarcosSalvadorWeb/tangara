@@ -1,4 +1,4 @@
-[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+[fx_currencies | mode FULL | tangara 0.6.0.dev | 2026-12-13T19:14:18]
 ==============================================================================
  tangara | Graph change test
  Cerqueira et al. (2017) W statistic and Jaccard contrast, permutation

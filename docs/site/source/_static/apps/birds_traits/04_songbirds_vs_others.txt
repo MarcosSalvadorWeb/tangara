@@ -1,4 +1,4 @@
-[birds_traits | mode FULL | tangara 0.5.0 | 2026-12-13T08:32:14]
+[birds_traits | mode FULL | tangara 0.6.0.dev | 2026-12-13T19:15:35]
 ==============================================================================
  tangara | Graph change test
  Cerqueira et al. (2017) W statistic and Jaccard contrast, permutation

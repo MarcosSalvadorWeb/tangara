@@ -1,4 +1,4 @@
-[california_communities | mode FULL | tangara 0.5.0 | 2026-12-13T08:13:32]
+[california_communities | mode FULL | tangara 0.6.0.dev | 2026-12-13T19:17:43]
 =======================================================================================
  tangara | Communities of similar profiles (Louvain on the covariate graph, union rule)
 =======================================================================================

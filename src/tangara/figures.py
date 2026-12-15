@@ -311,6 +311,14 @@ def dependence_change_figure(test, top: int = 15):
     """(a) lambda by period, (b) evidence per edge, (c) before vs after, (d) marginal shifts."""
     t = test.table
     title = "Dependence change test (interactions by period; marginals free)"
+    if not len(t):
+        plt = _plt()
+        fig, ax = plt.subplots(figsize=(8, 2.4))
+        ax.axis("off")
+        ax.text(0.5, 0.5, "No edges to test: the graph has no edges, or none could be estimated in every period.",
+                ha="center", va="center", fontsize=10, color=INSTITUCIONAL["deep_teal"], wrap=True)
+        fig.suptitle(title, x=0.01, ha="left", fontsize=12, color=INSTITUCIONAL["deep_teal"], fontweight="bold")
+        return fig
     fig, (a, b, c, d) = _fig4(title, size=(12.5, max(9.2, 0.42 * min(len(t), top) + 5)))
     for ax in (a, b, c, d):
         _style(ax)

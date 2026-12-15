@@ -749,7 +749,7 @@ def _check_coded(df: pd.DataFrame) -> pd.DataFrame:
                          + ". Remove them, e.g. X = X.drop(columns=[...])")
     from .formatting import data_warning
 
-    many = [f"{c} ({out[c].nunique()})" for c in out.columns if out[c].nunique() > 12]
+    many = [f"{c} ({out[c].nunique()})" for c in out.columns if c != Z_COLUMN and out[c].nunique() > 12]
     if many:
         data_warning("columns with many states make the conditional tables sparse: " + ", ".join(many)
                      + ". Use fewer states, e.g. X, coding = tg.prepare(data, n_states=3).", stacklevel=4)

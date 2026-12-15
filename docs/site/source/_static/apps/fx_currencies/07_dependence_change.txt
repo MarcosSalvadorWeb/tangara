@@ -1,40 +1,37 @@
-[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
-========================================================================================================
+[fx_currencies | mode FULL | tangara 0.6.0.dev | 2026-12-13T19:14:18]
+=====================================================================================================
  tangara | Dependence change test (marginals held fixed)
  H0: the interaction lambda of each edge is the same in every period/group;
  marginals free
-========================================================================================================
+=====================================================================================================
  periods / groups ........ 1999-2007: 2204 rows, 2010-2019: 2501 rows,
                            2020-2026: 1731 rows
  edges tested ............ 14
  conditioning set S ...... other neighbours of u and v
  calibration ............. Wald test with block-bootstrap covariances (300
-                           replicates, blocks of 8 rows, within each period)
+                           replicates, blocks of 9 rows, within each period)
  marginal shift (TV) ..... 0.165 (SGD) - absorbed by the nuisance terms
- global test (Simes) ..... p 0.043  *  (any edge changed?)
- changed edges (BH 5%) ... 5 of 14
- ! Warning: 1 edge(s) not estimable (in some period every log odds ratio
-   has a Mantel-Haenszel sum below 2 effective counts: interaction too
-   strong or period too short) and not tested: EUR-DKK
---------------------------------------------------------------------------------------------------------
+ global test (Simes) ..... p 0.026  *  (any edge changed?)
+ changed edges (BH 5%) ... 6 of 14
+-----------------------------------------------------------------------------------------------------
  Edges (sorted by p-value)
---------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------
    u    v          lambda_1999-2007  lambda_2010-2019  lambda_2020-2026   wald  df  p_value  q_bh
-   ---  ---------  ----------------  ----------------  ----------------  -----  --  -------  -----  ----
-   MXN  ZAR (rms)            +0.444            +0.897            +0.788  21.59   8  0.006    0.043  *
-   AUD  NZD (rms)            +1.950            +1.563            +2.212  20.85   8  0.008    0.043  *
-   KRW  SGD (rms)            +0.462            +0.642            +0.132  19.60   8  0.012    0.043  *
-   MXN  BRL (rms)            +1.230            +0.943            +0.738  19.03   8  0.015    0.043  *
-   SEK  NOK (rms)            +1.045            +1.252            +0.814  18.71   8  0.016    0.043  *
-   EUR  CHF (rms)            +1.581            +0.820            +0.677   6.41   2  0.041    0.088  .
-   INR  AUD (rms)            +0.611            +0.352            +0.903  14.67   8  0.066    0.122
-   NOK  JPY (rms)            +0.412            +0.557            +0.629   9.39   8  0.311    0.505
-   GBP  BRL (rms)            +0.460            +0.587            +0.495   7.32   8  0.503    0.726
-   EUR  INR (rms)            +0.621            +0.683            +0.857   2.90   4  0.574    0.747
-   GBP  KRW (rms)            +0.583            +0.361            +0.465   5.26   8  0.729    0.806
-   CHF  JPY (rms)            +0.879            +1.150            +0.972   5.13   8  0.744    0.806
-   SEK  DKK (rms)            +0.582            +0.643            +0.330   1.45   4  0.835    0.835
-   EUR  DKK (rms)               nan               nan               nan    nan   0  -        -      n.e.
+   ---  ---------  ----------------  ----------------  ----------------  -----  --  -------  -----  -
+   EUR  DKK (rms)            +4.729            +5.803            +6.041  15.76   4  0.003    0.026  *
+   MXN  ZAR (rms)            +0.444            +0.897            +0.788  22.70   8  0.004    0.026  *
+   AUD  NZD (rms)            +1.950            +1.563            +2.212  20.32   8  0.009    0.041  *
+   MXN  BRL (rms)            +1.230            +0.943            +0.738  19.10   8  0.014    0.041  *
+   KRW  SGD (rms)            +0.462            +0.642            +0.132  18.73   8  0.016    0.041  *
+   SEK  NOK (rms)            +1.045            +1.252            +0.814  18.51   8  0.018    0.041  *
+   INR  AUD (rms)            +0.611            +0.352            +0.903  15.15   8  0.056    0.113
+   EUR  CHF (rms)            +2.415            +0.960            +1.077  14.55   8  0.068    0.120
+   NOK  JPY (rms)            +0.412            +0.557            +0.629   8.42   8  0.394    0.612
+   GBP  BRL (rms)            +0.460            +0.587            +0.495   7.43   8  0.491    0.688
+   EUR  INR (rms)            +1.520            +0.799            +0.876   6.70   8  0.569    0.725
+   CHF  JPY (rms)            +0.879            +1.150            +0.972   5.12   8  0.745    0.809
+   GBP  KRW (rms)            +0.583            +0.361            +0.465   5.06   8  0.751    0.809
+   SEK  DKK (rms)            +0.789            +0.929            +0.783   2.04   8  0.980    0.980
  Signif. codes (BH q): *** 0.001  ** 0.01  * 0.05  . 0.1
  > Reading: lambda_<group> is the conditional log odds ratio of the edge in
    that period or group. For pairs with more than two states (marked rms)
@@ -52,4 +49,4 @@
    S. The global test is Simes' test on the edge p-values (valid when the
    edge statistics are positively dependent). report(details=True) adds the
    likelihood-ratio p-value that assumes independent rows.
-========================================================================================================
+=====================================================================================================

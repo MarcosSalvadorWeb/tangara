@@ -1,4 +1,4 @@
-[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+[fx_currencies | mode FULL | tangara 0.6.0.dev | 2026-12-13T19:14:18]
 ==============================================================================
  tangara | Sensitivity of the currency graph to modelling choices
  same penalty c = 1

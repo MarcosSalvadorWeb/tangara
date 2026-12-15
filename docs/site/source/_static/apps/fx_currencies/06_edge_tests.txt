@@ -1,4 +1,4 @@
-[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+[fx_currencies | mode FULL | tangara 0.6.0.dev | 2026-12-13T19:14:18]
 ==============================================================================
  tangara | Edge permutation tests
  H0: u and v are independent given the neighbours of v (each edge tested in
@@ -6,7 +6,7 @@
 ==============================================================================
  method .................. block_conditional
  edges selected on ....... the first half
- block size .............. 6
+ block size .............. 5
  permutations ............ 1999
  smallest p possible ..... 0.001
  significant (BH 5%) ..... 12 of 12 pairs
@@ -26,7 +26,7 @@
    AUD  NZD  0.0976  <= 0.0010  0.001  **
    JPY  ZAR  0.0051  <= 0.0010  0.001  **
    MXN  BRL  0.0293  <= 0.0010  0.001  **
-   GBP  SGD  0.0038  0.028      0.028  *
+   GBP  SGD  0.0038  0.023      0.023  *
  Signif. codes (BH q): *** 0.001  ** 0.01  * 0.05  . 0.1
  > Reading: CMI is the conditional mutual information (nats) between u and
    v given the other neighbours (the larger of the two directions); the

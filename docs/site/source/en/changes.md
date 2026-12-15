@@ -1,3 +1,11 @@
+# What's new in 0.6.2
+
+* The currency application is now a separate article, in the same format as the bird and California articles; the
+  technical report now describes the package and summarises the applications.
+* Fixes: the "many states" warning is no longer raised for the internal covariate column of `adjust_for`, and the
+  `test_dependence_change` figure works when there is no edge to test.
+* The applications page shows the current (0.6) results and links to the articles.
+
 # What's new in 0.6.1
 
 * `tg.format_data`: cleans a raw table (dates as index, numbers written as text with a decimal comma, yes/no in any

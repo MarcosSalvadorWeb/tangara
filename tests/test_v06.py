@@ -210,3 +210,24 @@ def test_impute_missing_simple():
     assert imp.isna().sum().sum() == 0
     assert (imp.to_numpy()[m] == X.to_numpy()[m]).mean() > 0.6
     assert sum(imp.attrs["imputed"].values()) == int(m.sum())
+
+
+def test_adjust_for_no_covariate_warning_and_empty_change_figure():
+    """The hidden covariate column is never reported as a user column; an empty change test still plots."""
+    import warnings
+
+    import matplotlib
+
+    matplotlib.use("Agg")
+    rng = np.random.default_rng(3)
+    idx = pd.date_range("2020-01-01", periods=600, freq="D")
+    X = pd.DataFrame(rng.integers(0, 3, size=(600, 3)), columns=list("abc"), index=idx)
+    res = tg.fit_graph(X, c=5.0, adjust_for=["weekday", "quarter"])
+    with warnings.catch_warnings(record=True) as w:
+        warnings.simplefilter("always")
+        res.bootstrap(n_boot=3, random_state=0)
+    assert not any("__covariates__" in str(x.message) for x in w)
+    change = res.test_dependence_change(groups=idx.year.to_numpy(), n_boot=20, random_state=0)
+    assert len(change.table) == len(res.edges)
+    fig = change.plot()
+    assert fig is not None

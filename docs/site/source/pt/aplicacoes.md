@@ -1,6 +1,14 @@
 # Aplicações com dados públicos
 
-Três análises feitas como um pesquisador usaria o pacote. Cada script está em `applications/` e grava todos os relatórios e figuras mostrados aqui (`python applications/<nome>.py`). A discussão completa está no relatório em formato de artigo `docs/report/v05/tangara_v0.5.0_artigo.pdf`.
+Análises feitas como um pesquisador usaria o pacote. Cada script está em `applications/` e grava todos os relatórios e figuras mostrados aqui (`python applications/<nome>.py`). Cada aplicação tem um artigo próprio, no formato de revista:
+
+| Aplicação | Artigo (PDF) | Script |
+|---|---|---|
+| Quais moedas se movem juntas? | [câmbio](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_cambio.pdf) | `applications/fx_currencies.py` |
+| Medidas, ecologia e evolução das aves | [aves](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_aves.pdf) | `applications/birds_traits.py` |
+| Comunidades de perfil parecido | [comunidades](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_comunidades.pdf) | `applications/california_communities.py` |
+
+O pacote em si é descrito no [relatório técnico](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_artigo.pdf) e no [manual de métodos](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_manual_de_metodos.pdf).
 
 ## 1. Quais moedas se movem juntas? (série temporal)
 
@@ -37,8 +45,10 @@ cambial é a que grafos aleatórios com os mesmos graus atingem, e a partição 
 :language: none
 ```
 
-**As interações mudaram? (marginais fixas)** Cinco arestas mudaram de interação entre 1999–2007, 2010–2019 e
-2020–2026; EUR–DKK não pode ser testada (a paridade é tão firme que movimentos discordantes quase não ocorrem).
+**As interações mudaram? (marginais livres)** Seis das 14 arestas mudaram de interação entre 1999–2007,
+2010–2019 e 2020–2026 (Simes, p = 0,026): MXN–ZAR, AUD–NZD, KRW–SGD, MXN–BRL, SEK–NOK e EUR–DKK. Na paridade do
+euro, o teste usa só as duas log-razões de chances estimáveis em todas as eras (movimentos discordantes quase não
+ocorrem).
 
 ```{literalinclude} ../_static/apps/fx_currencies/07_dependence_change.txt
 :language: none
@@ -54,9 +64,9 @@ AVONET (Tobias et al. 2022): 10 906 espécies, oito medidas corporais, hábitat,
 
 ![graph](../_static/apps/birds_traits/03_graph.png)
 
-**Passeriformes contra as demais ordens.** O teste de Cerqueira rejeita, mas com as marginais fixas nenhuma
-das interações testáveis difere entre os clados: a diferença entre os grafos vem sobretudo das distribuições das
-medidas (os passeriformes são quase todos pequenos).
+**Passeriformes contra as demais ordens.** O teste de Cerqueira rejeita, mas com as marginais livres só 1 das 22
+interações testáveis difere entre os clados (BeakLength–Tarsus, q = 0,041): a diferença entre os grafos vem
+sobretudo das distribuições das medidas (os passeriformes são quase todos pequenos).
 
 ```{literalinclude} ../_static/apps/birds_traits/04_dependence_change.txt
 :language: none

@@ -1,42 +1,43 @@
+# Python
 __pycache__/
+*.py[cod]
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
-build/
-dist/
 .venv/
 venv/
+build/
+dist/
+
+# Saídas locais das análises (os resultados versionados ficam em docs/)
 results/
-*.png
-!docs/*.png
-docs/report/*.tex
-!docs/report/template.tex
-docs/report/figs/
 workflow_output/
-
-# v0.4
-docs/site/_build/
-!docs/site/source/_static/**/*.png
 applications/output/
-applications/uci_household/data/raw/
+applications/uci_household/data/
 applications/uci_household/output/
-docs/report/v04/*.aux
-docs/report/v04/*.log
-docs/report/v04/*.toc
-docs/report/v04/*.out
-docs/report/v04/*.bbl
-docs/report/v04/*.blg
-docs/report/v04/artigo.pdf
-docs/report/v04/eficacia.pdf
-docs/site/source/generated/
-docs/report/v05/*.aux
-docs/report/v05/*.log
-docs/report/v05/*.toc
-docs/report/v05/*.out
-docs/report/v05/*.bbl
-docs/report/v05/*.blg
-docs/report/v05/artigo.pdf
-docs/report/v05/eficacia.pdf
 
-# Generated report logs
-docs/report/*.log
+# Documentação: o HTML publicado (docs/site/published) é versionado, com imagens;
+# a pasta de build do Sphinx e as páginas de API geradas não são.
+docs/site/_build/
+docs/site/source/generated/
+
+# LaTeX: arquivos auxiliares e PDFs intermediários. Os PDFs entregues têm nome com a
+# versão (tangara_v*.pdf, mrfselect_v*.pdf) e continuam versionados.
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+docs/report/v0*/artigo.pdf
+docs/report/v0*/aves.pdf
+docs/report/v0*/cambio.pdf
+docs/report/v0*/comunidades.pdf
+docs/report/v0*/eficacia.pdf
+docs/report/v0*/energia.pdf
+docs/report/v0*/manual.pdf
+docs/report/figs/
