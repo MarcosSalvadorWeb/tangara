@@ -18,6 +18,8 @@ workflow_output/
 docs/site/_build/
 !docs/site/source/_static/**/*.png
 applications/output/
+applications/uci_household/data/raw/
+applications/uci_household/output/
 docs/report/v04/*.aux
 docs/report/v04/*.log
 docs/report/v04/*.toc

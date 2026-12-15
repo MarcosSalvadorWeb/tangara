@@ -1,85 +1,128 @@
-# tangara
+<p align="center">
+  <img src="docs/assets/tangara-cover.jpg" alt="Saíra-sete-cores na Mata Atlântica, com uma rede de dependências ao fundo" width="100%">
+</p>
 
-**Markov random field graphs for discrete data and time series.** Estimate which variables depend on
-which, check that the answer is reliable, test whether the dependence changed over time, find
-communities of variables, and build graphs between individuals from their characteristics.
+<h1 align="center">TANGARA</h1>
 
-The name comes from *Tangara*, the genus of the saíra-sete-cores; the default colours of every plot come
-from Brazilian birds (`tg.show_birds()`). Until version 0.4 the package was called `mrfselect`;
-`import mrfselect` still works (with a warning).
+<p align="center">
+  <strong>Grafos de campos aleatórios de Markov para dados discretos e séries temporais</strong><br>
+  Métodos, software e aplicações com dados reais.
+</p>
 
-*Português abaixo.*
+<p align="center">
+  <a href="https://marcossalvadorweb.github.io/tangara/">Documentação online</a> ·
+  <a href="docs/site/published/pt/index.html">Abrir site neste repositório</a> ·
+  <a href="docs/applications/README.md">Aplicações</a> ·
+  <a href="docs/publications/README.md">Artigos e relatórios</a>
+</p>
+
+**TANGARA** é um pacote Python para estimar redes de dependência entre variáveis, verificar a
+estabilidade das estimativas, detectar mudanças ao longo do tempo e construir redes de semelhança
+entre indivíduos a partir de suas características. O projeto combina desenvolvimento metodológico,
+software aberto, documentação e estudos com dados de aves, câmbio, energia e comunidades da Califórnia.
+
+O nome vem do gênero *Tangara*, que inclui a saíra-sete-cores. A paleta padrão dos gráficos é inspirada
+nas cores das aves brasileiras.
+
+> **Site:** [marcossalvadorweb.github.io/tangara](https://marcossalvadorweb.github.io/tangara/) · A documentação
+> está incluída em [`docs/site/published`](docs/site/published/pt/index.html). A publicação automática usa
+> GitHub Pages; para ativá-la no repositório, selecione **Settings → Pages → Source: GitHub Actions**.
+
+## O que o pacote faz
+
+- Estima grafos de dependência condicional para variáveis discretas, incluindo dados temporais.
+- Avalia incerteza, estabilidade e convergência por bootstrap, testes de arestas e diagnósticos temporais.
+- Testa mudanças na estrutura e na intensidade das interações ao longo do tempo.
+- Identifica comunidades, nós importantes e motivos em grafos.
+- Constrói grafos entre indivíduos usando atributos, vizinhanças e distâncias.
+- Prepara dados brutos, trata dados ausentes e converte tabelas longas em séries analisáveis.
+
+## Instalação rápida
+
+Requer Python 3.9 ou superior. Para instalar o projeto localmente com as dependências opcionais:
+
+```bash
+git clone https://github.com/MarcosSalvadorWeb/tangara.git
+cd tangara
+pip install -e ".[all]"
+```
 
 ```python
 import tangara as tg
 
-data = tg.load_example("social")              # 12 people, binary opinions over 3000 steps
-print(tg.analyze_temporal(data.X))            # serial dependence, block length, psi-mixing
-result = tg.fit_graph(data.X, tune=True)      # graph, penalty chosen by temporal cross-validation
-result.report(plot=True)                      # formatted report + figure (details=True for more)
+data = tg.load_example("social")
+diagnostics = tg.analyze_temporal(data.X)
+result = tg.fit_graph(data.X, tune=True)
 
-result.bootstrap(n_jobs=-1)                   # stability (Jaccard), all cores, with a progress bar
-result.test_edges(split=True)                 # honest permutation test of each edge
-result.test_interaction("Ana", "Bruno")       # size of one interaction (log odds ratio) and its test
-result.scan_change(window=500)                # did the graph change? (Cerqueira et al., 2017)
-result.test_dependence_change(0.5)            # did the interactions change? (split: row, fraction or date)
-result.structure(n_boot=100)                  # key nodes, bridges, motifs and their stability
-result.export("graph.graphml")                 # Gephi, Cytoscape, igraph, R, NetworkX
-result.communities().report(plot=True)        # blocks of mutually dependent variables
-
-X, coding = tg.prepare(raw_table, n_states=3) # from raw data (numbers, text, missing values)
-units = tg.fit_unit_graph(species, features=traits, log=traits)   # graph between individuals
-units.compare_groups(species["Order"], "order")                      # homophily test
+print(diagnostics)
+print(result.report(plot=True))
 ```
 
-## What is inside
+Mais exemplos estão em [`examples/`](examples/) e as instruções completas de instalação estão no
+[site em português](https://marcossalvadorweb.github.io/tangara/pt/instalacao.html) e no
+[site em inglês](https://marcossalvadorweb.github.io/tangara/en/install.html).
 
-| task | functions |
+## Aplicações com dados reais
+
+Os scripts reproduzíveis estão em [`applications/`](applications/); o índice descreve dados, comandos
+e objetivos de cada análise.
+
+| Aplicação | Pergunta e método | Materiais |
+|---|---|---|
+| Aves (AVONET) | Como medidas corporais e traços ecológicos se organizam em redes de dependência e semelhança entre 10.906 espécies? | [Script](applications/birds_traits.py) · [Artigo](docs/report/v06/tangara_v0.6.1_aves.pdf) |
+| Comunidades da Califórnia | Áreas censitárias com perfis socioeconômicos semelhantes também ficam próximas? Análise de 20.323 áreas com dados do censo de 1990. | [Script](applications/california_communities.py) · [Artigo](docs/report/v06/tangara_v0.6.1_comunidades.pdf) |
+| Consumo doméstico de energia | Como consumo, tensão e submedidores se relacionam ao longo do tempo? | [Análise reproduzível](applications/uci_household/analyze.py) · [Instruções e dados](applications/uci_household/README.md) |
+| Câmbio | Como as dependências entre moedas variam em séries diárias de taxas de câmbio? | [Script](applications/fx_currencies.py) · [Relatório técnico](docs/report/v06/tangara_v0.6.1_artigo.pdf) |
+
+## Artigos e relatórios
+
+O trabalho inclui manuscritos de aplicação e relatórios técnicos. Os PDFs e os arquivos-fonte ficam
+organizados em [`docs/report/v06/`](docs/report/v06/) e os manuscritos e materiais editoriais em
+[`docs/applications/`](docs/applications/).
+
+- [Medidas corporais, ecologia e evolução das aves](docs/report/v06/tangara_v0.6.1_aves.pdf) — redes de dependência condicional e semelhança entre espécies usando AVONET.
+- [Comunidades com perfis socioeconômicos parecidos ficam perto umas das outras?](docs/report/v06/tangara_v0.6.1_comunidades.pdf) — rede de semelhança entre áreas censitárias da Califórnia.
+- [TANGARA: pacote, implementação e aplicação ao câmbio](docs/report/v06/tangara_v0.6.1_artigo.pdf) — relatório técnico do pacote e da análise de taxas de câmbio.
+- [Eficácia, convergência e revisão independente](docs/report/v06/tangara_v0.6.1_eficacia.pdf) — estudos de simulação e avaliação metodológica.
+- [Manual de métodos](docs/report/v06/tangara_v0.6.1_manual_de_metodos.pdf) — descrição dos métodos, aproximações e fundamentos.
+
+Os materiais neste repositório são identificados como artigos ou relatórios conforme seus PDFs; a
+presença de um manuscrito aqui não implica que ele já tenha sido publicado em periódico.
+
+## Organização do repositório
+
+| Pasta | Conteúdo |
 |---|---|
-| graph between variables | `fit_graph` (global estimator of Leonardi & Severino 2023, node-wise, greedy), `GraphResult` |
-| temporal diagnostics | `analyze_temporal`: ACF, Ljung–Box (codes and volatility), Politis–White blocks, psi-mixing |
-| validation | `bootstrap` (subsample, block, cluster), `test_edges` (conditional/block permutation, BH), `convergence_curve` |
-| one interaction | `test_interaction`: conditional log odds ratio of an edge, bootstrap interval, three tests |
-| change over time | `test_graph_change` (W, Jaccard D_J), `scan_graph_change`, `test_dependence_change` (marginals fixed) |
-| communities | `result.communities()` / `find_communities`: Louvain, modularity test, roles, stability, comparison |
-| graphs between units | `fit_unit_graph` (mutual/union kNN), homophily, QAP, Mantel, Moran, communities |
-| data preparation | `prepare`, `discretize`, `binarize`, `add_lags` |
-| speed and look | `n_jobs` and `progress` everywhere, `tg.set_config`; `tg.bird_palette`, `tg.use_birds` |
+| [`src/tangara/`](src/tangara/) | Código do pacote Python. |
+| [`applications/`](applications/) | Análises reproduzíveis e dados usados por elas. |
+| [`examples/`](examples/) | Exemplos curtos e fluxos de análise. |
+| [`docs/site/`](docs/site/) | Fontes e versão HTML publicada da documentação, em português e inglês. |
+| [`docs/report/`](docs/report/) | Artigos, manuais, relatórios e materiais de análise por versão. |
+| [`docs/conclave/`](docs/conclave/) | Revisões e sínteses metodológicas independentes. |
+| [`tests/`](tests/) | Testes automatizados do pacote. |
 
-Every result prints a formatted report (`print(result)`), has `result.report(plot=..., details=...)` and
-`result.plot()`, and keeps its numbers in DataFrame attributes.
+Para detalhes de execução, fontes dos dados e dependências de cada análise, consulte o
+[índice de aplicações](applications/README.md) e o [índice de artigos e relatórios](docs/publications/README.md).
 
-## Install
+## English
 
-```bash
-pip install -e ".[all]"        # from a clone; Python >= 3.9
-```
+**TANGARA** is a Python package for estimating Markov random field graphs from discrete data and time
+series. It supports graph estimation, temporal diagnostics, stability assessment, change detection,
+community analysis, and similarity graphs between units. This repository brings together the software,
+method documentation, reproducible applications, and research manuscripts developed with the project.
 
-## Documentation and reports
+Start with the [online documentation](https://marcossalvadorweb.github.io/tangara/), the
+[examples](examples/), or the [application index](applications/README.md). The website is included in
+[`docs/site/published`](docs/site/published/en/index.html); publishing it online requires enabling
+GitHub Pages with **GitHub Actions** in the repository settings.
 
-* Website (English and Portuguese): `docs/site` — build with `sphinx-build docs/site/source docs/site/_build/html`.
-* Methods manual (every method: formula, computation, rationale; Portuguese): `docs/report/v06/tangara_v0.6.1_manual_de_metodos.pdf`.
-* Main report (article style, Portuguese): `docs/report/v06/tangara_v0.6.1_artigo.pdf`.
-* Efficacy and convergence report: `docs/report/v06/tangara_v0.6.1_eficacia.pdf`.
-* Companion articles: birds `docs/report/v06/tangara_v0.6.1_aves.pdf`, California communities `docs/report/v06/tangara_v0.6.1_comunidades.pdf`.
-* Getting raw data into shape: `tg.format_data`, `tg.from_long`, `tg.events_to_table` (see the site page *Data format*).
-* Applications with public data: `applications/` (exchange rates, AVONET birds, California block groups).
-* Review councils (independent reviews and syntheses): `docs/conclave/` (0.4) and `docs/conclave/v05/` (0.5); theory review `docs/conclave/v06/` (0.6).
+## Referências metodológicas
 
-## Português
+Leonardi & Severino (2023), *Model selection for Markov random fields on graphs under a mixing condition*;
+Leonardi, Carvalho & Frondana (2023), *Structure recovery for partially observed discrete Markov random
+fields on graphs*; Cerqueira et al. (2017), *A test of hypotheses for random graph distributions built
+from EEG data*; Politis & White (2004), *Automatic block-length selection for the dependent bootstrap*.
 
-**Grafos de campos aleatórios de Markov para dados discretos e séries temporais.** O pacote estima quais
-variáveis dependem de quais, verifica se a resposta é confiável, testa se a dependência mudou ao longo do
-tempo, encontra comunidades de variáveis e constrói grafos entre indivíduos a partir das suas
-características. O nome vem do gênero *Tangara*, da saíra-sete-cores, e as cores dos gráficos vêm de aves
-brasileiras. O exemplo acima funciona igual; a documentação em português está no site
-(`docs/site/source/pt`) e os relatórios em PDF em `docs/report/v05`. Até a versão 0.4 o pacote se chamava
-`mrfselect`; os nomes antigos continuam funcionando. Veja `docs/migracao.md`.
-
-## References
-
-Leonardi & Severino (2023), arXiv:2311.01999 · Leonardi, Carvalho & Frondana (2023), *Scand. J. Statist.* ·
-Cerqueira, Fraiman, Vargas & Leonardi (2017), *IEEE Trans. Netw. Sci. Eng.* 4(2) · Politis & White (2004) ·
-Blondel et al. (2008) · Guimerà & Amaral (2005) · Agresti (2013), *Categorical Data Analysis*.
-
-Developed from the FAPESP scientific-initiation project 2025/06138-1 (IME-USP, advisor Florencia Leonardi).
+Desenvolvido a partir do projeto de iniciação científica FAPESP 2025/06138-1, no IME-USP, com orientação
+de Florencia Leonardi. Até a versão 0.4 o pacote se chamava `mrfselect`; o namespace antigo segue disponível
+para compatibilidade.
