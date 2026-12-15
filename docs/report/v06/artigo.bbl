@@ -1,4 +1,4 @@
-\begin{thebibliography}{38}
+\begin{thebibliography}{39}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -217,6 +217,13 @@ Marcos Salvador.
 \newblock tangara 0.6: eficácia, convergência e revisão independente.
 \newblock Technical report, Instituto de Matemática e Estatística,
   Universidade de São Paulo, 2026{\natexlab{d}}.
+
+\bibitem[Salvador(2026{\natexlab{e}})]{tangara_energia}
+Marcos Salvador.
+\newblock Cozinha, lavanderia e aquecimento: grafos de dependência no consumo
+  de eletricidade de uma residência.
+\newblock Artigo, Instituto de Matemática e Estatística, Universidade de São
+  Paulo, 2026{\natexlab{e}}.
 
 \bibitem[Sarkar(1998)]{sarkar1998}
 Sanat~K. Sarkar.

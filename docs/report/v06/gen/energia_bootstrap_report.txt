@@ -1,0 +1,41 @@
+==============================================================================
+ tangara | Graph bootstrap (Jaccard concordance)
+ re-estimate the graph on resampled data and compare with the full-data
+ graph
+==============================================================================
+ scheme .................. moving blocks
+ block size .............. 64.0
+ replicates .............. 200
+------------------------------------------------------------------------------
+ Concordance
+------------------------------------------------------------------------------
+ mean Jaccard ............ 0.418  (95% interval 0.143 - 0.750, MC se 0.012)
+ reference edges found ... 73.8% on average (missed edges lower Jaccard)
+ extra edges ............. 2.58 per replicate on average (added edges lower
+                           Jaccard)
+ replicates = reference .. 0.0%
+ stable graph (>= 60%) ... Jaccard 0.750 with the reference
+------------------------------------------------------------------------------
+ Edge support (proportion of replicates containing the edge)
+------------------------------------------------------------------------------
+   u               v               support  in reference
+   --------------  --------------  -------  ------------
+   Laundry         ReactivePower     0.885  yes
+   HeatingCooling  Other             0.730  yes
+   Laundry         Voltage           0.630  no
+   Kitchen         ReactivePower     0.600  yes
+   Kitchen         HeatingCooling    0.545  no
+   HeatingCooling  Voltage           0.325  no
+   ReactivePower   Voltage           0.310  no
+   Kitchen         Laundry           0.230  no
+   Kitchen         Other             0.225  no
+   Kitchen         Voltage           0.160  no
+ > Reading: Jaccard = shared edges / edges in either graph (1 = identical).
+   Here blocks of consecutive rows were resampled with replacement;
+   duplicated blocks tend to make the penalised estimator add edges, so
+   this concordance is pessimistic about extra edges. Concordance is low:
+   individual edges should be treated with caution. A low Jaccard can come
+   from missed reference edges or from extra edges; the two lines above
+   separate them. Edges with support >= 60% form the stable graph
+   (stability selection).
+==============================================================================

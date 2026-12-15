@@ -1,0 +1,34 @@
+==============================================================================
+ tangara | Temporal analysis
+ serial dependence (ACF, Ljung-Box), block length and psi-mixing, per
+ variable
+==============================================================================
+ observations (n) ........ 1420
+ variables (p) ........... 6
+ dependent (LB p<.05) .... 6 of 6 (codes or |x|)
+ median lag-1 ACF ........ 0.451
+ median PW block ......... 66.3
+ psi decays (marginal) ... 3 of 6 variables
+------------------------------------------------------------------------------
+ Per-variable tests (Ljung-Box at lag 14)
+------------------------------------------------------------------------------
+   variable        ACF(1)  LB p     LB |x| p  block  verdict
+   --------------  ------  -------  --------  -----  ---------
+   Kitchen          0.116  < 0.001  < 0.001    42.1  dependent
+   Laundry          0.049  < 0.001  < 0.001    66.7  dependent
+   HeatingCooling   0.341  < 0.001  < 0.001    63.8  dependent
+   Other            0.712  < 0.001  < 0.001    69.5  dependent
+   ReactivePower    0.561  < 0.001  < 0.001    65.9  dependent
+   Voltage          0.703  < 0.001  < 0.001    68.1  dependent
+ > Reading: ACF(1) is the lag-1 autocorrelation. LB p is the Ljung-Box
+   p-value of the codes (small = serial dependence); 'LB |x| p' is the same
+   test on the distance of the code from its median, which detects
+   volatility clustering (calm and turbulent periods). 'block' is the
+   Politis-White block length used by the graph bootstrap (the edge and
+   interaction tests use the larger, conservative rule of
+   tg.block_lengths(X)). 'psi decays' counts variables whose marginal psi-
+   mixing coefficient psi(l) decays with the lag: no evidence against the
+   mixing condition of Leonardi & Severino (2023), though not a proof of it
+   (the condition is about the joint process). report(details=True) adds
+   the runs test, Markov order, psi-mixing fit and the joint chain.
+==============================================================================

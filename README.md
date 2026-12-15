@@ -71,7 +71,7 @@ e objetivos de cada análise.
 |---|---|---|
 | Aves (AVONET) | Como medidas corporais e traços ecológicos se organizam em redes de dependência e semelhança entre 10.906 espécies? | [Script](applications/birds_traits.py) · [Artigo](docs/report/v06/tangara_v0.6.2_aves.pdf) |
 | Comunidades da Califórnia | Áreas censitárias com perfis socioeconômicos semelhantes também ficam próximas? Análise de 20.323 áreas com dados do censo de 1990. | [Script](applications/california_communities.py) · [Artigo](docs/report/v06/tangara_v0.6.2_comunidades.pdf) |
-| Consumo doméstico de energia | Quais circuitos de uma casa se associam diretamente, descontados o dia da semana e a estação, e isso mudou entre anos? | [Análise reproduzível](applications/uci_household/analyze.py) · [Artigo (fonte)](docs/report/v06/energia.tex) · [Instruções e dados](applications/uci_household/README.md) |
+| Consumo doméstico de energia | Quais circuitos de uma casa se associam diretamente, descontados o dia da semana e a estação, e isso mudou entre anos? | [Análise reproduzível](applications/uci_household/analyze.py) · [Artigo](docs/report/v06/tangara_v0.6.2_energia.pdf) · [Instruções e dados](applications/uci_household/README.md) |
 | Câmbio | Quais moedas se movem juntas depois de descontado o dólar, e essa estrutura mudou entre 1999 e 2026? | [Script](applications/fx_currencies.py) · [Artigo](docs/report/v06/tangara_v0.6.2_cambio.pdf) |
 
 ## Artigos e relatórios
@@ -83,7 +83,7 @@ organizados em [`docs/report/v06/`](docs/report/v06/) e os manuscritos e materia
 - [Medidas corporais, ecologia e evolução das aves](docs/report/v06/tangara_v0.6.2_aves.pdf) — redes de dependência condicional e semelhança entre espécies usando AVONET.
 - [Comunidades com perfis socioeconômicos parecidos ficam perto umas das outras?](docs/report/v06/tangara_v0.6.2_comunidades.pdf) — rede de semelhança entre áreas censitárias da Califórnia.
 - [Quais moedas se movem juntas?](docs/report/v06/tangara_v0.6.2_cambio.pdf) — grafo de dependência condicional entre 16 moedas, 1999–2026, e sua mudança ao longo do tempo.
-- [Cozinha, lavanderia e aquecimento](docs/report/v06/energia.tex) — consumo de eletricidade de uma residência (UCI). O PDF é gerado depois de rodar a análise: `python applications/uci_household/analyze.py --report` e `bash docs/report/v06/build_pdfs.sh energia`.
+- [Cozinha, lavanderia e aquecimento](docs/report/v06/tangara_v0.6.2_energia.pdf) — consumo de eletricidade de uma residência (UCI): o calendário explica cinco de oito associações aparentes.
 - [TANGARA: pacote, implementação e métodos](docs/report/v06/tangara_v0.6.2_artigo.pdf) — relatório técnico do pacote, com o resumo das aplicações.
 - [Eficácia, convergência e revisão independente](docs/report/v06/tangara_v0.6.2_eficacia.pdf) — estudos de simulação e avaliação metodológica.
 - [Manual de métodos](docs/report/v06/tangara_v0.6.2_manual_de_metodos.pdf) — descrição dos métodos, aproximações e fundamentos.

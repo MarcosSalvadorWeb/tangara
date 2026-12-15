@@ -7,6 +7,7 @@ Análises feitas como um pesquisador usaria o pacote. Cada script está em `appl
 | Quais moedas se movem juntas? | [câmbio](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_cambio.pdf) | `applications/fx_currencies.py` |
 | Medidas, ecologia e evolução das aves | [aves](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_aves.pdf) | `applications/birds_traits.py` |
 | Comunidades de perfil parecido | [comunidades](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_comunidades.pdf) | `applications/california_communities.py` |
+| Consumo de eletricidade de uma residência | [energia](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_energia.pdf) | `applications/uci_household/analyze.py` |
 
 O pacote em si é descrito no [relatório técnico](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_artigo.pdf) e no [manual de métodos](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_manual_de_metodos.pdf).
 

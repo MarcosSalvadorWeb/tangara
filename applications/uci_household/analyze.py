@@ -15,9 +15,11 @@ Steps
 1. Daily energy of each circuit (kitchen, laundry, water heater and air conditioning, rest of the house), mean
    reactive power and mean voltage, from days with at least 75% of the minutes recorded.
 2. Each daily series coded in three states by its terciles (low, medium, high day).
-3. Conditional dependence graph (global estimator, penalty chosen by temporal cross-validation, one-SE rule),
-   with day of the week and quarter as covariates: they enter every conditional law but are not nodes, so the
-   graph is not just "everything is high on Sundays" or "everything is high in winter".
+3. Conditional dependence graph (global estimator, penalty with the best temporal cross-validation score), with
+   day of the week and quarter as covariates: they enter every conditional law but are not nodes, so the graph is
+   not just "everything is high on Sundays" or "everything is high in winter". Two contrasts are also fitted: the
+   same graph without the calendar, and the one-standard-error rule used in the other applications (which here
+   returns the empty graph, because the cross-validation curve is flat after its minimum).
 4. Serial dependence, moving-block bootstrap stability, and an interaction-change test between full years.
 """
 
@@ -52,6 +54,7 @@ from tangara.plotting import PALETTE, _style  # noqa: E402
 
 MINUTES_PER_DAY = 24 * 60
 MIN_DAILY_COVERAGE = 0.75
+GRID = [0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5]
 MIN_DAYS_PER_YEAR = 300  # the change test compares whole years only (2006 has two weeks)
 LABELS = {"Kitchen": "Cozinha", "Laundry": "Lavanderia", "HeatingCooling": "Aquecedor e ar-condicionado",
           "Other": "Resto da casa", "ReactivePower": "Potência reativa", "Voltage": "Tensão"}
@@ -168,12 +171,14 @@ def _pval(p):
     return "<0{,}001" if p < 0.001 else "=" + _br(float(p), 3)
 
 
-def write_article_files(stats, coding, temporal, result, bootstrap, change, years) -> None:
+def write_article_files(stats, coding, temporal, result, raw, one_se, bootstrap, change, years) -> None:
     gen, figs = REPORT / "gen", REPORT / "figs"
     gen.mkdir(exist_ok=True)
     figs.mkdir(exist_ok=True)
     e = result.edges.copy()
     boot = bootstrap.summary()
+    key = lambda d: {frozenset((a, b)) for a, b in zip(d["u"], d["v"])}  # noqa: E731
+    shared = key(e) & key(raw.edges)
     t = change.table
     q = t["q_bh"] if len(t) else pd.Series(dtype=float)
     lb = temporal.tests
@@ -194,6 +199,13 @@ def write_article_files(stats, coding, temporal, result, bootstrap, change, year
         "ENother": _br(stats["mean_kwh_per_day"]["Other"], 2),
         "ENc": f"{float(result.params['c']):g}".replace(".", "{,}"),
         "ENedges": str(len(e)),
+        "ENedgesraw": str(len(raw.edges)),
+        "ENcraw": f"{float(raw.params['c']):g}".replace(".", "{,}"),
+        "ENshared": str(len(shared)),
+        "ENjaccal": _br(float(tg.jaccard(result.adjacency.to_numpy(), raw.adjacency.reindex(
+            index=result.adjacency.index, columns=result.adjacency.columns).to_numpy())), 2),
+        "ENonese": str(len(one_se.edges)),
+        "ENconese": f"{float(one_se.params['c']):g}".replace(".", "{,}"),
         "ENpairs": str(len(result.adjacency) * (len(result.adjacency) - 1) // 2),
         "ENdep": str(n_dep),
         "ENblockmax": _br(float(lb[block_col].max()), 1) if block_col else "--",
@@ -232,6 +244,18 @@ def write_article_files(stats, coding, temporal, result, bootstrap, change, year
     rows += ["\\bottomrule", "\\end{tabular}"]
     (gen / "energia_edges.tex").write_text("\n".join(rows) + "\n")
 
+    rows = ["\\begin{tabular}{@{}lrrrc@{}}", "\\toprule",
+            "aresta & queda da PL & CMI (nats) & assoc. & também com calendário \\\\", "\\midrule"]
+    with_cal = key(e)
+    for r in raw.edges.sort_values("strength", ascending=False).itertuples():
+        rows.append(f"{LABELS[r.u]} -- {LABELS[r.v]} & {_br(float(r.strength), 1)} & {_br(float(r.cmi), 3)} & "
+                    f"{'+' if r.association >= 0 else '$-$'}{_br(abs(float(r.association)), 2)} & "
+                    f"{'sim' if frozenset((r.u, r.v)) in with_cal else 'não'} \\\\")
+    if not len(raw.edges):
+        rows.append("\\multicolumn{5}{c}{(o grafo não tem arestas)} \\\\")
+    rows += ["\\bottomrule", "\\end{tabular}"]
+    (gen / "energia_edges_raw.tex").write_text("\n".join(rows) + "\n")
+
     cols = "".join("r" for _ in years)
     rows = [f"\\begin{{tabular}}{{@{{}}l{cols}rr@{{}}}}", "\\toprule",
             "aresta & " + " & ".join(map(str, years)) + " & p & q (BH) \\\\", "\\midrule"]
@@ -247,7 +271,8 @@ def write_article_files(stats, coding, temporal, result, bootstrap, change, year
 
     for name in ("01_daily_profiles", "02_conditional_graph", "03_block_bootstrap", "04_interaction_change"):
         shutil.copy(OUT / f"{name}.pdf", figs / f"energia_{name}.pdf")
-    for name in ("graph_report", "temporal_diagnostics", "bootstrap_report", "annual_change_report"):
+    for name in ("graph_report", "graph_report_no_calendar", "temporal_diagnostics", "bootstrap_report",
+                 "annual_change_report"):
         shutil.copy(OUT / f"{name}.txt", gen / f"energia_{name}.txt")
     print(f"article files written to {gen} and {figs}")
 
@@ -263,9 +288,10 @@ def main(report: bool = False) -> None:
 
     temporal = tg.analyze_temporal(X, nlags=14)
     # Day of week and quarter are nuisance covariates, not graph nodes.
-    result = tg.fit_graph(X, method="global", tune=True, grid=[0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5],
-                          cv="temporal", rule_select="one_se", max_degree=3,
-                          adjust_for=["weekday", "quarter"], random_state=0)
+    kw = dict(method="global", tune=True, grid=GRID, cv="temporal", max_degree=3, random_state=0)
+    result = tg.fit_graph(X, rule_select="best", adjust_for=["weekday", "quarter"], **kw)
+    raw = tg.fit_graph(X, rule_select="best", **kw)  # contrast: no calendar
+    one_se = tg.fit_graph(X, rule_select="one_se", adjust_for=["weekday", "quarter"], **kw)  # contrast: 1-SE rule
     bootstrap = result.bootstrap(n_boot=200, scheme="mbb", random_state=1)
     year = X.index.year.to_numpy()
     counts = pd.Series(year).value_counts()
@@ -278,13 +304,15 @@ def main(report: bool = False) -> None:
                                        n_boot=300, random_state=2)
 
     result.edges.to_csv(OUT / "edges.csv", index=False)
+    raw.edges.to_csv(OUT / "edges_no_calendar.csv", index=False)
+    (OUT / "graph_report_no_calendar.txt").write_text(str(raw) + "\n")
     (OUT / "graph_report.txt").write_text(str(result) + "\n")
     (OUT / "temporal_diagnostics.txt").write_text(str(temporal) + "\n")
     (OUT / "bootstrap_report.txt").write_text(str(bootstrap) + "\n")
     (OUT / "annual_change_report.txt").write_text(str(change) + "\n")
     save_figures(daily, result, bootstrap, change)
     if report:
-        write_article_files(stats, coding, temporal, result, bootstrap, change, years)
+        write_article_files(stats, coding, temporal, result, raw, one_se, bootstrap, change, years)
     print(f"Analysis complete: {len(daily):,} days, {len(result.edges)} edges; outputs in {OUT}")
 
 

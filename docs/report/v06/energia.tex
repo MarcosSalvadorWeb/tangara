@@ -10,7 +10,7 @@
 \InputIfFileExists{gen/energia_numbers.tex}{\energiatrue}{\energiafalse}
 \newcommand{\ENpend}{\textbf{[\,--\,]}}
 \newcommand{\rr}[1]{\ifenergia\ref{#1}\else\ENpend\fi}
-\foreach\n in {ENrows,ENmissing,ENcaldays,ENdays,ENdropped,ENstart,ENend,ENkitchen,ENlaundry,ENheat,ENother,ENc,%
+\foreach\n in {ENrows,ENmissing,ENcaldays,ENdays,ENdropped,ENstart,ENend,ENkitchen,ENlaundry,ENheat,ENother,ENc,ENedgesraw,ENcraw,ENshared,ENjaccal,ENonese,ENconese,%
   ENedges,ENpairs,ENdep,ENblockmax,ENjac,ENjaclo,ENjachi,ENrec,ENnboot,ENyears,ENchn,ENchanged,ENchp}{%
   \ifcsname\n\endcsname\else\global\expandafter\def\csname\n\endcsname{\ENpend}\fi}
 \begin{document}
@@ -26,9 +26,12 @@ cada variável em dia baixo, médio ou alto pelos tercis. Perguntamos quais vari
 conhecidas todas as outras, descontando o dia da semana e a estação do ano, que afetam todos os circuitos ao mesmo
 tempo. Estimamos o grafo de dependência condicional com o pacote \pkg{tangara}, avaliamos sua estabilidade por
 bootstrap em blocos e comparamos as interações entre anos completos, com as distribuições marginais livres.
-Dos \ENdays{} dias com medição suficiente, o grafo tem \ENedges{} arestas entre \ENpairs{} pares possíveis; a
-similaridade de Jaccard média sob reamostragem é \ENjac. Das \ENchn{} interações testáveis, \ENchanged{} mudaram
-entre os anos (Simes, $p\ENchp$). A análise é descritiva, de uma única residência.
+Dos \ENdays{} dias com medição suficiente, o grafo tem \ENedges{} arestas entre \ENpairs{} pares possíveis:
+lavanderia e cozinha, cada uma com a potência reativa, e o aquecedor de água e ar-condicionado com o resto da
+casa. Sem descontar o calendário o grafo teria \ENedgesraw{} arestas; as outras \textbf{cinco} desaparecem
+quando se descontam o dia da semana e a estação. O grafo é pouco estável sob reamostragem (Jaccard médio
+\ENjac) porque a série diária tem forte dependência serial, e não há evidência de que as interações tenham mudado
+entre os anos (\ENchanged{} de \ENchn{} arestas; Simes, $p\ENchp$). A análise é descritiva, de uma única residência.
 
 \medskip
 \textbf{\sffamily Palavras-chave:} consumo de eletricidade; submedição; campos aleatórios de Markov; dependência
@@ -106,8 +109,12 @@ dão aos três estados a mesma frequência, de modo que o grafo descreve a ordem
 \]
 em que $N(v)$ é a vizinhança de $v$, $z_t$ é a combinação do dia da semana com o trimestre, que condiciona cada
 variável sem ser um nó, e $|A_{N(v)}|$ é o número de configurações da vizinhança. O grau máximo foi limitado a três.
-A constante $c$ foi escolhida por validação cruzada temporal (blocos contíguos), com a regra de um erro-padrão sobre
-a grade \{0,05; 0,1; 0,2; 0,35; 0,5; 0,75; 1; 1,5\}; o valor escolhido foi $c=\ENc$. A força de cada aresta é a
+A constante $c$ foi escolhida por validação cruzada temporal (blocos contíguos) sobre a grade \{0,05; 0,1; 0,2;
+0,35; 0,5; 0,75; 1; 1,5\}, pelo valor de melhor pseudo-verossimilhança fora da amostra: $c=\ENc$. Nas outras
+aplicações usamos a regra de um erro-padrão, que escolhe o grafo mais esparso dentro de um erro-padrão do melhor;
+aqui ela leva a $c=\ENconese$ e a um grafo com \ENonese{} arestas, porque a curva de validação cruzada é plana
+depois do mínimo. Adotamos o mínimo e relatamos o contraste. Para ver o que o calendário remove, ajustamos também o
+grafo sem as covariáveis, pelo mesmo critério ($c=\ENcraw$). A força de cada aresta é a
 informação mútua condicional (CMI, em nats) entre as duas variáveis dados os demais vizinhos e o calendário.
 
 \paragraph{Dependência temporal.} A dependência serial de cada variável foi avaliada pelo teste de
@@ -149,7 +156,10 @@ Tabela~\rr{tab:cod} traz os pontos de corte dos tercis.
 \subsection{O grafo}
 
 O grafo, com o calendário descontado, tem \ENedges{} arestas entre \ENpairs{} pares possíveis
-(Figura~\ref{fig:grafo}, Tabela~\ref{tab:arestas}).
+(Figura~\ref{fig:grafo}, Tabela~\ref{tab:arestas}). Todas são associações positivas: dias de maior consumo na
+lavanderia ou na cozinha são dias de maior potência reativa, e dias de maior consumo do aquecedor de água e
+ar-condicionado são dias de maior consumo no resto da casa. A tensão da rede e a potência reativa não se ligam a
+nenhum circuito além desses.
 
 \begin{figure}[!htbp]
 \centering
@@ -165,11 +175,29 @@ condicional (CMI), sinal da associação condicional e frequência de reaparecim
 \input{gen/energia_edges.tex}
 \end{table}
 
+\subsection{O que o calendário remove}
+
+Sem as covariáveis, o grafo tem \ENedgesraw{} arestas (Tabela~\ref{tab:raw}). Três delas são as mesmas do grafo
+com o calendário; as outras cinco desaparecem quando se compara dias com o mesmo dia da semana e trimestre: lavanderia
+e cozinha com o resto da casa, cozinha com o aquecedor, tensão com o resto da casa e potência reativa com a tensão.
+Isso é o que se esperaria de um fator comum: aos fins de semana e no inverno a casa inteira consome mais, e os
+circuitos parecem se ligar. A similaridade de Jaccard entre os dois grafos é \ENjaccal.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Arestas do grafo sem covariáveis e se permanecem quando o dia da semana e o trimestre são descontados.}\label{tab:raw}
+\input{gen/energia_edges_raw.tex}
+\end{table}
+
 \subsection{Estabilidade}
 
 A similaridade de Jaccard média entre o grafo original e os grafos das reamostras é \ENjac{} (intervalo de 95\%:
 \ENjaclo{} a \ENjachi), e as reamostras recuperam em média \ENrec{} das arestas originais
-(Figura~\ref{fig:boot}).
+(Figura~\ref{fig:boot}, Tabela~\ref{tab:arestas}). A aresta lavanderia--potência reativa é a mais estável; as
+outras duas aparecem em 60\% e 73\% das reamostras. As reamostras também acrescentam arestas que o grafo original
+não tem (em média 2,6 por reamostra); a mais frequente, lavanderia--tensão, aparece em 63\% delas. O bootstrap
+por blocos duplica blocos de dias, o que favorece arestas extras, de modo que o Jaccard é pessimista, mas a
+conclusão é a de que o grafo é um retrato incerto, não uma estrutura firme.
 
 \begin{figure}[!htbp]
 \centering
@@ -179,8 +207,11 @@ A similaridade de Jaccard média entre o grafo original e os grafos das reamostr
 
 \subsection{As interações mudaram entre os anos?}
 
-Das \ENchn{} arestas testáveis, \ENchanged{} mudaram de interação entre \ENyears{} (Benjamini--Hochberg a 5\%;
-teste global de Simes, $p\ENchp$; Tabela~\ref{tab:mudanca}, Figura~\ref{fig:mudanca}).
+Das \ENchn{} arestas, nenhuma mudou de interação entre \ENyears{} (Benjamini--Hochberg a 5\%; teste global de
+Simes, $p\ENchp$; Tabela~\ref{tab:mudanca}, Figura~\ref{fig:mudanca}). A mais próxima de mudar é lavanderia--potência
+reativa, cuja interação cresce em 2010 ($p=0{,}073$, $q=0{,}219$). A distribuição marginal mudou muito mais que as
+interações: a maior variação total entre anos é de 0,52, na tensão da rede, que não faz parte de nenhuma aresta. O
+teste existe justamente para não confundir as duas coisas.
 
 \begin{table}[!htbp]
 \centering\small
@@ -201,19 +232,30 @@ Esta seção é preenchida com os resultados reais depois de executar a análise
 % ---------------------------------------------------------------------------------------------
 \section{Discussão}\label{sec:disc}
 
+O resultado principal é negativo e instrutivo. Há três associações diretas entre as variáveis diárias depois de
+descontar o calendário, e cinco que pareciam existir sem esse desconto não existem. Num estudo de consumo, grande
+parte do que aparece como relação entre aparelhos é a rotina da casa: se o calendário não for descontado, o
+grafo descreve quando a família está em casa.
+
+As arestas que sobrevivem têm explicação plausível, que este estudo não testa. A potência reativa cresce com cargas
+indutivas, como os motores da máquina de lavar e da secadora (lavanderia) e da lava-louça (cozinha); a
+associação com a potência reativa seria uma assinatura desses aparelhos. A aresta entre o aquecedor de água e o
+resto da casa pode refletir uma causa comum que o calendário não captura, como a temperatura externa ou o número de
+pessoas em casa.
+
 Como ler o grafo: uma aresta entre dois circuitos diz que, num dia com o mesmo calendário e os mesmos valores dos
 demais vizinhos, saber que um deles está alto muda a probabilidade de o outro estar alto. Isso é associação, não
-causa: dois circuitos podem se associar porque a família se reúne em casa, não porque um aparelho dependa do outro.
-Variáveis sem aresta não são independentes entre si: elas só deixam de se associar depois de condicionar nas
+causa. Variáveis sem aresta não são independentes entre si: elas só deixam de se associar depois de condicionar nas
 outras.
 
 \paragraph{Limitações.} (i) É uma única residência, em um clima e com hábitos particulares; nada garante que o
 grafo valha para outras casas. (ii) Os três estados descartam a magnitude: um dia muito mais alto que o outro conta
 igual. (iii) O resto da casa é obtido por diferença, e acumula o erro de medida dos três submedidores e da potência
 total. (iv) O calendário descontado é só o dia da semana e o trimestre; feriados, férias e temperatura não entram,
-e podem criar associações entre circuitos. (v) A dependência serial dos consumos é forte em parte das variáveis; o
-bootstrap por blocos a respeita, mas a teoria do estimador supõe mistura rápida, que foi verificada só
-marginalmente. (vi) O teste de mudança entre anos condiciona nos vizinhos do grafo estimado com a série inteira;
+e podem criar associações entre circuitos. (v) Todas as seis variáveis têm dependência serial (autocorrelação mediana de 0,45 no primeiro lag) e o
+decaimento do coeficiente $\psi$ é compatível com mistura rápida em só três delas; a teoria do estimador supõe
+mistura rápida, de modo que as garantias de consistência valem aqui de forma aproximada. O bootstrap por blocos
+respeita a dependência, mas, com poucas centenas de dias por ano, os blocos são grandes. (vi) Com apenas três arestas e quatro anos, o teste de mudança tem pouco poder: a ausência de mudança não é evidência de que as interações sejam constantes. Ele condiciona nos vizinhos do grafo estimado com a série inteira;
 uma aresta que existe só em alguns anos pode ficar de fora, e uma mudança de marginais pode parecer mudança de
 interação \citep{tangara_artigo}.
 

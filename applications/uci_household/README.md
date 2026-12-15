@@ -1,6 +1,6 @@
 # Consumo doméstico de energia
 
-O script [`analyze.py`](analyze.py) reproduz uma análise da série pública *Individual Household Electric
+O script [`analyze.py`](analyze.py) reproduz a análise do artigo [`tangara_v0.6.2_energia.pdf`](../../docs/report/v06/tangara_v0.6.2_energia.pdf), uma análise da série pública *Individual Household Electric
 Power Consumption*, do UCI Machine Learning Repository. Ele agrega medições válidas por dia, estima um
 grafo ajustado ao calendário, avalia sua estabilidade temporal e compara interações condicionais entre
 anos.

@@ -16,7 +16,7 @@ Documentação e organização
 - `docs/report/v06/build_pdfs.sh` compila todos os PDFs; `docs/site/build_site.py` reconstrói o site publicado.
 - `.gitignore` reorganizado (arquivos auxiliares de LaTeX, PDFs intermediários, saídas locais); relatórios antigos em
   `docs/report/v02` e `v03`; o CI roda também na branch `master`.
-- Artigo de consumo de eletricidade (`docs/report/v06/energia.tex`): texto, métodos e limitações prontos; números, tabelas e figuras são gerados por `analyze.py --report` (o PDF mostra "resultados pendentes" até a análise rodar com os dados reais).
+- Artigo de consumo de eletricidade (`tangara_v0.6.2_energia.pdf`), com os dados reais da UCI: 3 arestas descontado o calendário, contra 8 sem ele; nenhuma mudança entre anos. O relatório técnico e o site passam a citá-lo.
 - `applications/uci_household/analyze.py` revisado: circuito "resto da casa", comparação só entre anos completos,
   arquivo baixado à mão aceito, e geração das tabelas e números do artigo (`--report`).
 

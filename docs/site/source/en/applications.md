@@ -7,6 +7,7 @@ Analyses done the way a researcher would use the package. Each script is in `app
 | Which currencies move together? | [cambio](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_cambio.pdf) | `applications/fx_currencies.py` |
 | Bird traits, ecology and evolution | [aves](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_aves.pdf) | `applications/birds_traits.py` |
 | Communities with similar profiles | [comunidades](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_comunidades.pdf) | `applications/california_communities.py` |
+| Household electricity use | [energia](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_energia.pdf) | `applications/uci_household/analyze.py` |
 
 The package itself is described in the [technical report](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_artigo.pdf) and the [methods manual](https://github.com/MarcosSalvadorWeb/tangara/blob/master/docs/report/v06/tangara_v0.6.2_manual_de_metodos.pdf).
 

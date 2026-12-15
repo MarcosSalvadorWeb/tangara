@@ -1,0 +1,50 @@
+==============================================================================
+ tangara | Graph estimate
+ global penalised pseudo-likelihood (Leonardi & Severino, 2023); parameter c
+==============================================================================
+ method .................. global
+ parameters .............. c = 0.35, max_degree = 3
+ observations (n) ........ 1420
+ variables (p) ........... 6
+ states per variable ..... Kitchen:3, Laundry:3, HeatingCooling:3, Other:3,
+                           ReactivePower:3, Voltage:3
+ edges ................... 8
+ density ................. 0.533
+ degree .................. mean 2.67, max 4
+------------------------------------------------------------------------------
+ Tuning of c by cross-validation (pseudo_loglik_mean)
+------------------------------------------------------------------------------
+   value  pseudo_loglik_mean  n_edges_mean  chosen
+   -----  ------------------  ------------  ------
+   0.050              -6.656        11.400
+   0.100              -6.660        11.000
+   0.200              -6.600         9.000
+   0.350              -6.534         7.200  <--
+   0.500              -6.583         5.800
+   0.750              -6.619         4.600
+   1.000              -6.585         3.800
+   1.500              -6.639         2.600
+ chosen c ................ 0.350
+------------------------------------------------------------------------------
+ Edge list (strongest first)
+------------------------------------------------------------------------------
+   u               v               LL drop  CMI (nats)  assoc.  sign
+   --------------  --------------  -------  ----------  ------  ----
+   Laundry         ReactivePower     266.6      0.0939  +0.257  +
+   HeatingCooling  Other             257.2      0.0906  +0.286  +
+   Laundry         Other             220.2      0.0775  +0.098  +
+   Kitchen         Other             198.6      0.0699  +0.251  +
+   Kitchen         ReactivePower     174.2      0.0613  +0.227  +
+   Other           Voltage           156.3      0.0550  +0.065  +
+   Kitchen         HeatingCooling     89.8      0.0316  +0.166  +
+   ReactivePower   Voltage            77.4      0.0272  -0.033  -
+ > Reading: an edge u - v means that u and v are dependent given all the
+   other variables (conditional dependence). 'LL drop' = loss in pseudo-
+   log-likelihood when the edge is removed: how much the data support the
+   edge (it grows with n). 'CMI' = conditional mutual information per
+   observation, an effect size comparable across data sets. 'assoc.' =
+   conditional rank correlation of the codes (+ the two tend to be high
+   together, - one high when the other is low; only meaningful for ordered
+   codes). For the full conditional probabilities use
+   result.conditional_table(variable).
+==============================================================================

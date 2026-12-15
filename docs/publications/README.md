@@ -11,7 +11,7 @@ Para recompilar todos os PDFs: `bash docs/report/v06/build_pdfs.sh`.
 | *Quais moedas se movem juntas? Grafos de dependência condicional entre 16 moedas, 1999–2026* | Cotações diárias do Federal Reserve (H.10) | [PDF](../report/v06/tangara_v0.6.2_cambio.pdf) · [script](../../applications/fx_currencies.py) |
 | *Medidas corporais, ecologia e evolução das aves: grafos de dependência condicional e de semelhança entre 10.906 espécies* | AVONET | [PDF](../report/v06/tangara_v0.6.2_aves.pdf) · [script](../../applications/birds_traits.py) · [manuscrito editável](../applications/avian_traits/) |
 | *Comunidades com perfis socioeconômicos parecidos ficam perto umas das outras? Um grafo de semelhança entre 20.323 áreas da Califórnia* | Censo dos EUA de 1990 | [PDF](../report/v06/tangara_v0.6.2_comunidades.pdf) · [script](../../applications/california_communities.py) |
-| *Cozinha, lavanderia e aquecimento: grafos de dependência no consumo de eletricidade de uma residência* | UCI Individual Household Electric Power Consumption | [fonte](../report/v06/energia.tex) (PDF gerado após `analyze.py --report`) · [script](../../applications/uci_household/analyze.py) |
+| *Cozinha, lavanderia e aquecimento: grafos de dependência no consumo de eletricidade de uma residência* | UCI Individual Household Electric Power Consumption | [PDF](../report/v06/tangara_v0.6.2_energia.pdf) · [script](../../applications/uci_household/analyze.py) |
 
 ## Relatórios do pacote
 
