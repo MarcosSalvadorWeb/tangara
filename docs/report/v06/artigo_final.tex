@@ -3,8 +3,8 @@
 
 \subsection{O que as aplicações mostram sobre o pacote}
 
-As três aplicações (esta e as dos artigos sobre aves e comunidades) usam o pacote como um pesquisador o usaria: preparar os dados, verificar a dependência
-temporal, escolher a penalização por validação cruzada, estimar, validar e comparar com estruturas externas. Três
+As aplicações (Seção~\ref{sec:outras} e os artigos separados) usam o pacote como um pesquisador o usaria: preparar os dados, verificar a dependência
+temporal, escolher a penalização por validação cruzada, estimar, validar e comparar com estruturas externas. Quatro
 lições gerais aparecem.
 
 \begin{enumerate}
@@ -20,7 +20,7 @@ lições gerais aparecem.
         janelas, oferece um nulo por blocos de janelas, avisa sobre mudanças nas marginais e não imprime p-valores
         inválidos. O teste de mudança de dependência com marginais livres (versão 0.5, corrigido na 0.6) mostrou
         que \FXdepchanged{} das \FXdepn{} interações cambiais mudaram entre as eras, o que aponta para uma
-        mudança real de dependência, e não só de marginais.
+        mudança real de dependência, e não só de marginais \citep{tangara_cambio}.
   \item \textbf{Estrutura de arestas não é estrutura de blocos.} As arestas cambiais são regionais, mas as
         comunidades de moedas não superam grafos aleatórios com os mesmos graus. A versão 0.5 testa a
         modularidade contra esse nulo justamente para evitar ler blocos onde há só homofilia de arestas.
@@ -81,6 +81,6 @@ poder alto quando arestas aparecem ou somem e baixo quando só a intensidade de 
 teste de mudança de dependência detecta a mudança; e que a subamostragem em blocos é próxima da variabilidade real
 com mistura rápida e pessimista com mistura lenta. Três revisões independentes encontraram, ao todo, 92 problemas;
 a terceira, teórica, conferiu cada fórmula contra o código e corrigiu o alcance do teorema de consistência, a
-descrição de três testes e a calibração do teste de Wald. A lição mais importante continua a da aplicação ao câmbio:
+descrição de três testes e a calibração do teste de Wald. A lição mais importante continua a da aplicação ao câmbio \citep{tangara_cambio}:
 um resultado aparentemente claro desapareceu quando o desenho do teste foi corrigido. É esse tipo de verificação que
 o pacote procura tornar rotineiro.

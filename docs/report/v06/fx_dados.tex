@@ -1,0 +1,52 @@
+% Dados e preparação do artigo do câmbio.
+
+\section{Dados e perguntas}\label{sec:dados}
+
+O câmbio resume como o mercado precifica cada economia. Se duas moedas continuam se movendo juntas
+\emph{depois} de considerar todas as outras, as economias estão ligadas por comércio, finanças, uma
+paridade fixa ou a exposição a uma mesma commodity. Usamos as cotações diárias de 16 moedas contra o
+dólar americano (taxas de compra ao meio-dia em Nova York, release H.10 do Federal Reserve, redistribuídas
+em \citealp{fed_h10}), de janeiro de 1999 (nascimento do euro) a dezembro de 2026: \FXdays{} dias úteis
+com todas as cotações, distribuídos em cinco regiões. As perguntas são:
+\begin{enumerate}[label=(\alph*)]
+  \item qual é o grafo de dependência condicional entre as moedas;
+  \item ele é organizado por região;
+  \item quanto do grafo é robusto às escolhas de modelagem;
+  \item o grafo mudou ao longo do tempo, em particular entre o período anterior à crise de 2008
+        (1999--2007), a década seguinte (2010--2019) e a pandemia e o período posterior (2020--2026).
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fx_currencies_01_currency_paths.pdf}
+\caption{Valor de cada moeda em dólares (janeiro de 1999 $=100$, escala logarítmica), colorido por região.}
+\label{fig:fxpaths}
+\end{figure}
+
+\section{Preparação: o fator dólar e a volatilidade}
+
+Todas as cotações são contra o dólar, de modo que qualquer movimento do dólar aparece em todas as moedas
+ao mesmo tempo. O primeiro componente principal dos retornos diários explica \FXpcone{} da variância
+(Figura~\ref{fig:fxcorr}, à esquerda): sem tratamento, o grafo descreveria sobretudo o dólar. Fizemos duas
+transformações, ambas com justificativa estatística:
+\begin{enumerate}
+  \item \textbf{Desvolatilização.} Cada retorno foi dividido pelo desvio-padrão dos 60 dias anteriores (sem
+        olhar o futuro). Assim, anos calmos e turbulentos produzem a mesma proporção de movimentos
+        ``grandes''. Sem isso, os estados refletiriam regimes de volatilidade, e o teste de mudança
+        detectaria mudanças de regime em vez de mudanças de dependência.
+  \item \textbf{Cesta.} Cada retorno desvolatilizado foi comparado com a média das 16 moedas (excluir a
+        própria moeda da cesta apenas reescala o retorno relativo e dá os mesmos tercis). Os tercis desse
+        retorno relativo definem três estados por dia: a moeda se enfraqueceu (0), ficou estável (1) ou se
+        fortaleceu (2) em relação às outras.
+\end{enumerate}
+
+Como a cesta é estimada a partir das próprias variáveis, ela cria uma dependência fraca entre elas. Isso
+foi medido diretamente (Seção~\ref{sec:fxcal}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fx_currencies_02_correlations.pdf}
+\caption{Correlações dos retornos diários: brutos contra o dólar (esquerda) e desvolatilizados em relação à
+cesta (direita).}\label{fig:fxcorr}
+\end{figure}
+

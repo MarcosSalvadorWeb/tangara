@@ -3,11 +3,11 @@
 \renewcommand{\mrfshorttitle}{tangara 0.6}
 \input{gen/numbers.tex}
 \input{gen/numbers_v06.tex}
-\newcommand{\TESTS}{155}
+\newcommand{\TESTS}{159}
 \begin{document}
 % ------------------------------------------------------------------ cover
 \begin{titlepage}
-\mrfcover{Relatório técnico}{tangara: grafos de campos aleatórios de Markov para dados discretos e séries temporais}{Pacote, implementação e aplicação ao câmbio}
+\mrfcover{Relatório técnico}{tangara: grafos de campos aleatórios de Markov para dados discretos e séries temporais}{Pacote, implementação e métodos}
 \begin{coverbody}
 \begin{tcolorbox}[enhanced,colback=boxblue,colframe=mrfblue,boxrule=0.6pt,arc=2pt,left=10pt,right=10pt,top=6pt,bottom=6pt,fontupper=\small]
 \textbf{\sffamily Resumo.} Apresentamos o \pkg{tangara}, um pacote Python para estimar o grafo de dependência
@@ -20,11 +20,11 @@ grafos entre unidades. A versão 0.6 acrescenta o ajuste por covariáveis (\code
 do grafo (centralidades, pontes, motivos e sua estabilidade), verificação dos dados de entrada, rótulos dos estados,
 sementes globais, exportação para GraphML e NetworkX, relatórios exportáveis, figuras de quatro painéis, dois exemplos
 reprodutíveis (passes de futebol e mercados datados) e uma revisão teórica independente de todas as fórmulas, que
-corrigiu enunciados e a calibração de um teste. Aplicamos o pacote a 16 moedas (1999--2026); aplicações a \BDspecies{} espécies de aves e a \CAunits{}
-áreas da Califórnia estão em artigos separados e são resumidas aqui. A estrutura cambial é regional, com um núcleo robusto; as interações de
-\FXdepchanged{} das \FXdepn{} arestas mudaram entre as eras com as marginais livres, mas as comunidades de moedas não
-superam grafos aleatórios. Os vizinhos morfológicos das aves seguem a taxonomia muito mais que a ecologia.
-Comunidades de perfil socioeconômico parecido ocupam regiões contíguas.
+corrigiu enunciados e a calibração de um teste. As aplicações a dados reais estão em artigos separados e são
+resumidas aqui: 16 moedas (1999--2026), cuja estrutura é regional, com um núcleo robusto e \FXdepchanged{} das
+\FXdepn{} interações mudando entre as eras; \BDspecies{} espécies de aves, cujos vizinhos morfológicos seguem a
+taxonomia muito mais que a ecologia; e \CAunits{} áreas da Califórnia, onde comunidades de perfil socioeconômico
+parecido ocupam regiões contíguas.
 
 \medskip
 \textbf{\sffamily Palavras-chave:} campos aleatórios de Markov; seleção de modelos; $\psi$-mixing; teste de
@@ -35,8 +35,8 @@ permutação; amostras de grafos; homofilia; Python.
 \vfill
 \begin{coverbody}
 {\small\color{mrfgray} Código, documentação (inglês e português) e dados: repositório \texttt{tangara}. Estudos de
-eficácia e revisões: relatório complementar \citep{tangara_eficacia}. Aplicações às aves e às comunidades da
-Califórnia: artigos separados \citep{tangara_aves,tangara_ca}.\par}
+eficácia e revisões: relatório complementar \citep{tangara_eficacia}. Aplicações ao câmbio, às aves e às comunidades da
+Califórnia: artigos separados \citep{tangara_cambio,tangara_aves,tangara_ca}.\par}
 \end{coverbody}
 \mrfendcover
 \end{titlepage}
@@ -46,7 +46,6 @@ Califórnia: artigos separados \citep{tangara_aves,tangara_ca}.\par}
 \newpage
 
 \input{artigo_parte1.tex}
-\input{artigo_fx.tex}
 \input{artigo_outras.tex}
 \input{artigo_final.tex}
 

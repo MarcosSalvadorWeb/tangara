@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.6.2
+
+Correções
+- `adjust_for`: a coluna interna das covariáveis não dispara mais o aviso de "muitos estados" (aparecia em todo
+  bootstrap de um ajuste com covariáveis).
+- `test_dependence_change(...).plot()` não falha mais quando o grafo não tem arestas.
+- Site: as 94 imagens não estavam no repositório (o `.gitignore` excluía todo `*.png`), e a página de aplicações
+  mostrava resultados da versão 0.5. Ambos corrigidos.
+- O relatório técnico não compilava a partir de um clone limpo (lia um arquivo de `applications/output`, fora do Git).
+
+Documentação e organização
+- Artigo separado do câmbio (`tangara_v0.6.2_cambio.pdf`); o relatório técnico passa a descrever o pacote e resumir
+  as aplicações.
+- `docs/report/v06/build_pdfs.sh` compila todos os PDFs; `docs/site/build_site.py` reconstrói o site publicado.
+- `.gitignore` reorganizado (arquivos auxiliares de LaTeX, PDFs intermediários, saídas locais); relatórios antigos em
+  `docs/report/v02` e `v03`; o CI roda também na branch `master`.
+- `applications/uci_household/analyze.py` revisado: circuito "resto da casa", comparação só entre anos completos,
+  arquivo baixado à mão aceito, e geração das tabelas e números do artigo (`--report`).
+
 ## 0.6.1
 
 Correções

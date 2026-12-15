@@ -69,10 +69,10 @@ e objetivos de cada análise.
 
 | Aplicação | Pergunta e método | Materiais |
 |---|---|---|
-| Aves (AVONET) | Como medidas corporais e traços ecológicos se organizam em redes de dependência e semelhança entre 10.906 espécies? | [Script](applications/birds_traits.py) · [Artigo](docs/report/v06/tangara_v0.6.1_aves.pdf) |
-| Comunidades da Califórnia | Áreas censitárias com perfis socioeconômicos semelhantes também ficam próximas? Análise de 20.323 áreas com dados do censo de 1990. | [Script](applications/california_communities.py) · [Artigo](docs/report/v06/tangara_v0.6.1_comunidades.pdf) |
+| Aves (AVONET) | Como medidas corporais e traços ecológicos se organizam em redes de dependência e semelhança entre 10.906 espécies? | [Script](applications/birds_traits.py) · [Artigo](docs/report/v06/tangara_v0.6.2_aves.pdf) |
+| Comunidades da Califórnia | Áreas censitárias com perfis socioeconômicos semelhantes também ficam próximas? Análise de 20.323 áreas com dados do censo de 1990. | [Script](applications/california_communities.py) · [Artigo](docs/report/v06/tangara_v0.6.2_comunidades.pdf) |
 | Consumo doméstico de energia | Como consumo, tensão e submedidores se relacionam ao longo do tempo? | [Análise reproduzível](applications/uci_household/analyze.py) · [Instruções e dados](applications/uci_household/README.md) |
-| Câmbio | Como as dependências entre moedas variam em séries diárias de taxas de câmbio? | [Script](applications/fx_currencies.py) · [Relatório técnico](docs/report/v06/tangara_v0.6.1_artigo.pdf) |
+| Câmbio | Quais moedas se movem juntas depois de descontado o dólar, e essa estrutura mudou entre 1999 e 2026? | [Script](applications/fx_currencies.py) · [Artigo](docs/report/v06/tangara_v0.6.2_cambio.pdf) |
 
 ## Artigos e relatórios
 
@@ -80,11 +80,12 @@ O trabalho inclui manuscritos de aplicação e relatórios técnicos. Os PDFs e 
 organizados em [`docs/report/v06/`](docs/report/v06/) e os manuscritos e materiais editoriais em
 [`docs/applications/`](docs/applications/).
 
-- [Medidas corporais, ecologia e evolução das aves](docs/report/v06/tangara_v0.6.1_aves.pdf) — redes de dependência condicional e semelhança entre espécies usando AVONET.
-- [Comunidades com perfis socioeconômicos parecidos ficam perto umas das outras?](docs/report/v06/tangara_v0.6.1_comunidades.pdf) — rede de semelhança entre áreas censitárias da Califórnia.
-- [TANGARA: pacote, implementação e aplicação ao câmbio](docs/report/v06/tangara_v0.6.1_artigo.pdf) — relatório técnico do pacote e da análise de taxas de câmbio.
-- [Eficácia, convergência e revisão independente](docs/report/v06/tangara_v0.6.1_eficacia.pdf) — estudos de simulação e avaliação metodológica.
-- [Manual de métodos](docs/report/v06/tangara_v0.6.1_manual_de_metodos.pdf) — descrição dos métodos, aproximações e fundamentos.
+- [Medidas corporais, ecologia e evolução das aves](docs/report/v06/tangara_v0.6.2_aves.pdf) — redes de dependência condicional e semelhança entre espécies usando AVONET.
+- [Comunidades com perfis socioeconômicos parecidos ficam perto umas das outras?](docs/report/v06/tangara_v0.6.2_comunidades.pdf) — rede de semelhança entre áreas censitárias da Califórnia.
+- [Quais moedas se movem juntas?](docs/report/v06/tangara_v0.6.2_cambio.pdf) — grafo de dependência condicional entre 16 moedas, 1999–2026, e sua mudança ao longo do tempo.
+- [TANGARA: pacote, implementação e métodos](docs/report/v06/tangara_v0.6.2_artigo.pdf) — relatório técnico do pacote, com o resumo das aplicações.
+- [Eficácia, convergência e revisão independente](docs/report/v06/tangara_v0.6.2_eficacia.pdf) — estudos de simulação e avaliação metodológica.
+- [Manual de métodos](docs/report/v06/tangara_v0.6.2_manual_de_metodos.pdf) — descrição dos métodos, aproximações e fundamentos.
 
 Os materiais neste repositório são identificados como artigos ou relatórios conforme seus PDFs; a
 presença de um manuscrito aqui não implica que ele já tenha sido publicado em periódico.
@@ -101,6 +102,7 @@ presença de um manuscrito aqui não implica que ele já tenha sido publicado em
 | [`docs/conclave/`](docs/conclave/) | Revisões e sínteses metodológicas independentes. |
 | [`tests/`](tests/) | Testes automatizados do pacote. |
 
+Para recompilar os PDFs, use `bash docs/report/v06/build_pdfs.sh`; para reconstruir o site, `python docs/site/build_site.py`.
 Para detalhes de execução, fontes dos dados e dependências de cada análise, consulte o
 [índice de aplicações](applications/README.md) e o [índice de artigos e relatórios](docs/publications/README.md).
 

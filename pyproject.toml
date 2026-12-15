@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tangara"
-version = "0.6.1"
+version = "0.6.2"
 description = "Discrete Markov random fields on graphs: structure selection, temporal diagnostics, graph-change tests and communities."
 readme = "README.md"
 license = { file = "LICENSE" }

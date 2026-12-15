@@ -37,13 +37,6 @@ Vincent~D. Blondel, Jean-Loup Guillaume, Renaud Lambiotte, and Etienne
 \newblock \emph{Journal of Statistical Mechanics: Theory and Experiment}, page
   P10008, 2008.
 
-\bibitem[{Board of Governors of the Federal Reserve System}(2026)]{fed_h10}
-{Board of Governors of the Federal Reserve System}.
-\newblock \emph{Foreign Exchange Rates -- {H.10} release (daily noon buying
-  rates in New York)}, 2026.
-\newblock Redistributed by the datasets/exchange-rates repository,
-  \url{https://github.com/datasets/exchange-rates}.
-
 \bibitem[Bresler(2015)]{bresler2015}
 Guy Bresler.
 \newblock Efficiently learning {Ising} models on arbitrary graphs.
@@ -174,12 +167,6 @@ M.~E.~J. Newman.
 \newblock \emph{Proceedings of the National Academy of Sciences}, 103\penalty0
   (23):\penalty0 8577--8582, 2006.
 
-\bibitem[Pace and Barry(1997)]{pace1997}
-R.~Kelley Pace and Ronald Barry.
-\newblock Sparse spatial autoregressions.
-\newblock \emph{Statistics \& Probability Letters}, 33\penalty0 (3):\penalty0
-  291--297, 1997.
-
 \bibitem[Phipson and Smyth(2010)]{phipson2010}
 Belinda Phipson and Gordon~K. Smyth.
 \newblock Permutation {P}-values should never be zero: calculating exact
@@ -204,11 +191,32 @@ James Robins, Norman Breslow, and Sander Greenland.
   sparse data and large-strata limiting models.
 \newblock \emph{Biometrics}, 42\penalty0 (2):\penalty0 311--323, 1986.
 
-\bibitem[Salvador(2026)]{tangara_eficacia}
+\bibitem[Salvador(2026{\natexlab{a}})]{tangara_aves}
 Marcos Salvador.
-\newblock tangara 0.5: relatório de eficácia, convergência e revisão.
+\newblock Medidas corporais, ecologia e evolução das aves: grafos de
+  dependência condicional e de semelhança.
+\newblock Artigo, Instituto de Matemática e Estatística, Universidade de São
+  Paulo, 2026{\natexlab{a}}.
+
+\bibitem[Salvador(2026{\natexlab{b}})]{tangara_ca}
+Marcos Salvador.
+\newblock Comunidades com perfis socioeconômicos parecidos ficam perto umas
+  das outras?
+\newblock Artigo, Instituto de Matemática e Estatística, Universidade de São
+  Paulo, 2026{\natexlab{b}}.
+
+\bibitem[Salvador(2026{\natexlab{c}})]{tangara_cambio}
+Marcos Salvador.
+\newblock Quais moedas se movem juntas? grafos de dependência condicional
+  entre 16 moedas, 1999--2026.
+\newblock Artigo, Instituto de Matemática e Estatística, Universidade de São
+  Paulo, 2026{\natexlab{c}}.
+
+\bibitem[Salvador(2026{\natexlab{d}})]{tangara_eficacia}
+Marcos Salvador.
+\newblock tangara 0.6: eficácia, convergência e revisão independente.
 \newblock Technical report, Instituto de Matemática e Estatística,
-  Universidade de São Paulo, 2026.
+  Universidade de São Paulo, 2026{\natexlab{d}}.
 
 \bibitem[Sarkar(1998)]{sarkar1998}
 Sanat~K. Sarkar.
@@ -228,11 +236,5 @@ R.~J. Simes.
 \newblock An improved {Bonferroni} procedure for multiple tests of
   significance.
 \newblock \emph{Biometrika}, 73\penalty0 (3):\penalty0 751--754, 1986.
-
-\bibitem[Tobias et~al.(2022)]{tobias2022avonet}
-Joseph~A. Tobias et~al.
-\newblock {AVONET}: morphological, ecological and geographical data for all
-  birds.
-\newblock \emph{Ecology Letters}, 25\penalty0 (3):\penalty0 581--597, 2022.
 
 \end{thebibliography}

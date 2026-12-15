@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage{mrfstyle}
+\renewcommand{\mrfshorttitle}{Dependência condicional entre moedas}
+\input{gen/numbers.tex}
+\input{gen/numbers_v06.tex}
+\begin{document}
+\begin{titlepage}
+\mrfcover{Artigo}{Quais moedas se movem juntas? Grafos de dependência condicional entre 16 moedas,
+1999--2026}{Uma aplicação do pacote tangara às cotações diárias do Federal Reserve}
+\begin{coverbody}
+\begin{tcolorbox}[enhanced,colback=boxblue,colframe=mrfblue,boxrule=0.6pt,arc=2pt,left=10pt,right=10pt,top=6pt,bottom=6pt,fontupper=\small]
+\textbf{\sffamily Resumo.} Estimamos o grafo de dependência condicional entre 16 moedas cotadas contra o dólar
+americano, com \FXdays{} dias úteis de janeiro de 1999 a dezembro de 2026 (release H.10 do Federal Reserve). Os
+retornos diários foram desvolatilizados e comparados com a média da cesta, para retirar o fator dólar, e
+codificados em três estados (enfraqueceu, estável, fortaleceu). O grafo, estimado pela pseudo-verossimilhança
+penalizada de Leonardi e Severino com penalização escolhida por validação cruzada temporal, tem \FXedges{} arestas.
+A mais forte liga o euro à coroa dinamarquesa, atrelada ao euro, e funciona como controle positivo. Metade das
+arestas liga moedas da mesma região, contra \FXregexp{} esperado ao acaso ($p=\FXregp$), mas as comunidades de
+moedas não superam grafos aleatórios com os mesmos graus ($p=\FXcomp$). Calibração com dados substitutos mostra que
+nenhuma aresta é artefato da remoção do dólar; ainda assim, o grafo depende da forma dessa remoção (Jaccard entre
+\FXsensmin{} e \FXsensmax{} entre variantes), e só \FXrobust{} aparecem em quase todas. Há evidência moderada de
+que a estrutura não foi constante no período ($p=\FXthreep$ com nulo por blocos), sem ruptura bem localizada.
+Comparando a interação de cada aresta entre as eras com as marginais livres, \FXdepchanged{} das \FXdepn{}
+interações mudaram (Simes, $p=\FXdepp$): a mudança não é só das distribuições marginais.
+
+\medskip
+\textbf{\sffamily Palavras-chave:} taxas de câmbio; campos aleatórios de Markov; dependência condicional; teste
+de mudança; bootstrap em blocos; séries temporais discretas.
+\end{tcolorbox}
+\end{coverbody}
+
+\vfill
+\begin{coverbody}
+{\small\color{mrfgray} Métodos e software: \pkg{tangara} 0.6 \citep{tangara_artigo}, manual de métodos e relatório
+de eficácia \citep{tangara_eficacia}. Código da análise: \texttt{applications/fx\_currencies.py}; dados em
+\texttt{applications/data/fx\_daily.csv}.\par}
+\end{coverbody}
+\mrfendcover
+\end{titlepage}
+
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
+\newpage
+
+% ---------------------------------------------------------------------------------------------
+\section{Introdução}\label{sec:intro}
+
+As moedas de países com comércio intenso, finanças integradas ou exportações parecidas tendem a se mover juntas.
+Medir essas ligações com correlações tem dois problemas. Primeiro, como as cotações são quase sempre expressas
+contra o dólar, qualquer movimento do dólar aparece em todas as moedas ao mesmo tempo e domina as correlações.
+Segundo, uma correlação entre duas moedas pode ser só indireta: se a coroa sueca acompanha o euro e o franco suíço
+também, sueca e franco parecem ligados mesmo que nada os una diretamente.
+
+O grafo de dependência condicional resolve o segundo problema. Há uma aresta entre duas moedas quando elas
+continuam associadas depois de conhecidas todas as outras; uma ligação apenas indireta não gera aresta. O primeiro
+problema exige preparar os dados, e a forma dessa preparação, como se verá, muda parte do resultado.
+
+Este artigo estima esse grafo para 16 moedas ao longo de 28 anos e responde quatro perguntas: qual é o grafo; se
+ele é organizado por região; quanto dele é robusto às escolhas de modelagem; e se ele mudou ao longo do tempo. A
+análise usa o pacote \pkg{tangara} \citep{tangara_artigo}. Uma primeira versão desta análise concluía por uma
+quebra estrutural em 2007; revisões independentes mostraram que essa conclusão vinha de escolhas otimistas no
+desenho do teste. A versão apresentada aqui corrige essas escolhas, e a Seção~\ref{sec:disc} discute o que mudou.
+
+% ---------------------------------------------------------------------------------------------
+\input{fx_dados.tex}
+
+% ---------------------------------------------------------------------------------------------
+\section{Métodos}\label{sec:metodos}
+
+\paragraph{O grafo.} Cada moeda é uma variável com três estados por dia. O grafo foi estimado pelo estimador
+global de pseudo-verossimilhança penalizada de \citet{leonardi2023psi},
+\[
+\Ghat=\argmax_G\Bigl\{\sum_v\sum_t\log\hat p\bigl(x^v_t\mid x^{N(v)}_t\bigr)-c\log n\sum_v|A_{N(v)}|\Bigr\},
+\]
+em que $N(v)$ é a vizinhança de $v$ no grafo $G$, $\hat p$ é a frequência condicional empírica e $|A_{N(v)}|$ é o
+número de configurações da vizinhança. O estimador é consistente para séries com dependência que decai rápido
+($\psi$-mixing). A constante $c$ foi escolhida por validação cruzada temporal (blocos contíguos, regra de um
+erro-padrão). A força de cada aresta é medida pela informação mútua condicional (CMI, em nats) entre as duas
+moedas dados os demais vizinhos.
+
+\paragraph{Dependência temporal.} A dependência serial de cada moeda foi avaliada pelo teste de
+\citet{ljung1978} nos códigos e no afastamento do estado mediano, que detecta agrupamento de volatilidade. O
+tamanho dos blocos usados nos bootstraps e nos intervalos entre janelas seguiu a regra de \citet{politis2004block}.
+
+\paragraph{Estabilidade e testes por aresta.} A estabilidade foi medida pelo índice de Jaccard entre o grafo
+completo e grafos reestimados em subamostras de metade dos blocos. Cada aresta foi testada por permutação em
+blocos dentro de estratos dos vizinhos, com o grafo escolhido na primeira metade da série e testado na segunda,
+para que a seleção não contamine o teste. Os p-valores foram corrigidos por \citet{benjamini1995}.
+
+\paragraph{Mudança do grafo.} Grafos estimados em janelas de 250 dias úteis, separadas por intervalos maiores que
+o tamanho de bloco, formam amostras de grafos. A estatística de \citet{cerqueira2017test} compara essas amostras
+antes e depois de cada divisão possível (varredura) e entre três eras definidas antes da análise (1999--2007,
+2010--2019 e 2020--2026). O nulo por blocos de janelas, que respeita a dependência entre janelas vizinhas, foi
+usado ao lado do nulo permutável. As comparações entre pares de eras foram corrigidas por \citet{holm1979}.
+
+\paragraph{Mudança das interações.} Um grafo pode mudar porque as marginais mudaram, sem que a dependência entre
+as moedas mude. Para separar as duas coisas, para cada aresta $(u,v)$ estimamos as log-razões de chances
+condicionais $\lambda$ do modelo log-linear de associação homogênea $[uS][vS][uv]$, em que $S$ são os demais
+vizinhos de $u$ e $v$, pelo estimador de Mantel--Haenszel. Esse modelo deixa livres as marginais e a dependência
+de cada moeda em relação a $S$. As interações das eras foram comparadas por um teste de Wald com covariância
+estimada por bootstrap em blocos dentro de cada era; a estimabilidade de cada log-razão foi decidida pela
+variância de \citet{robins1986}. O teste global combina as arestas pelo critério de \citet{simes1986}. Há uma
+ressalva: $\lambda$ só é invariante às marginais quando $S$ contém todos os vizinhos do par em todas as eras. Como
+$S$ vem do grafo estimado no período inteiro, arestas que só existem numa era podem ter ficado de fora. Os
+detalhes de cada procedimento estão no manual de métodos do pacote.
+
+% ---------------------------------------------------------------------------------------------
+\input{fx_corpo.tex}
+
+% ---------------------------------------------------------------------------------------------
+\section{Discussão}\label{sec:disc}
+
+O grafo cambial tem um núcleo claro e uma periferia frágil. O núcleo é formado por ligações com explicação
+econômica conhecida: a paridade entre o euro e a coroa dinamarquesa, as moedas escandinavas, Austrália e Nova
+Zelândia, o par de ``portos seguros'' franco suíço e iene, e as moedas emergentes de juros altos. Essas ligações
+estão todas acima do limiar da calibração com dados substitutos, e as mais fortes delas (euro e coroa
+dinamarquesa, escandinavas, Austrália e Nova Zelândia) aparecem em quase todas as formas de remover o dólar. A
+periferia, com as arestas negativas fracas e as ligações sem afinidade econômica óbvia, muda conforme a modelagem e
+some com metade dos dados. A região organiza as arestas, mas não forma
+blocos: há ligações demais entre regiões para que as moedas se separem em grupos.
+
+Sobre o tempo, a resposta é mais modesta do que a da primeira versão desta análise. Aquela versão usava retornos
+sem desvolatilização, janelas sobrepostas e um teste anexado à varredura escolhido pelos próprios dados, e
+concluía por uma quebra em 2007. Cada uma dessas escolhas torna o teste otimista: a volatilidade muda entre
+regimes e se confunde com dependência; janelas próximas não são independentes; e testar onde a varredura aponta
+usa os dados duas vezes. Com as correções, sobra evidência moderada de que a estrutura não foi constante, sem uma
+data de ruptura. O teste de interações com as marginais livres acrescenta que parte dessa mudança é de fato
+mudança de dependência, e não só das distribuições de cada moeda.
+
+\paragraph{Limitações.} (i) Os três estados descartam a magnitude dos retornos; o grafo é o das variáveis
+codificadas. (ii) Remover um fator comum estimado induz associações negativas fracas; por isso as arestas negativas
+não foram interpretadas. (iii) O diagnóstico de mistura é marginal e não verifica a condição conjunta da teoria.
+(iv) O teste de interações condiciona nos vizinhos do grafo do período inteiro e pode atribuir à interação uma
+mudança que vem de arestas omitidas. (v) Os testes dizem que a dependência mudou, não por quê: a interpretação
+econômica de cada mudança precisa de dados de política cambial e de comércio. Dados de comércio bilateral
+(por exemplo, BACI/CEPII) permitiriam comparar diretamente o grafo cambial com a rede de comércio.
+
+\section*{Disponibilidade dos dados e do código}
+As cotações vêm do release H.10 do Federal Reserve \citep{fed_h10}; a cópia usada está em
+\path{applications/data/fx_daily.csv}. O script \path{applications/fx_currencies.py} reproduz todas as tabelas e
+figuras. O pacote, a documentação e os relatórios estão no repositório \texttt{tangara}.
+
+\bibliography{referencias}
+\end{document}
