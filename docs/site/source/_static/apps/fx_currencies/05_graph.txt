@@ -1,0 +1,58 @@
+[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+==============================================================================
+ tangara | Graph estimate
+ global penalised pseudo-likelihood (Leonardi & Severino, 2023); parameter c
+==============================================================================
+ method .................. global
+ parameters .............. c = 1.0, max_degree = 4
+ observations (n) ........ 6940
+ variables (p) ........... 16
+ states per variable ..... EUR:3, GBP:3, CHF:3, SEK:3, NOK:3, DKK:3, JPY:3,
+                           KRW:3, SGD:3, INR:3, AUD:3, NZD:3 ...
+ edges ................... 14
+ density ................. 0.117
+ degree .................. mean 1.75, max 3
+------------------------------------------------------------------------------
+ Tuning of c by cross-validation (pseudo_loglik_mean)
+------------------------------------------------------------------------------
+   value  pseudo_loglik_mean  n_edges_mean  chosen
+   -----  ------------------  ------------  ------
+   0.100             -15.738        37.000
+   0.200             -15.380        26.200
+   0.350             -15.295        18.600
+   0.500             -15.329        16.200
+   0.750             -15.331        14.000
+   1.000             -15.340        11.800  <--
+   1.500             -15.386        10.000
+   2.000             -15.425         8.400
+ chosen c ................ 1.000
+------------------------------------------------------------------------------
+ Edge list (strongest first)
+------------------------------------------------------------------------------
+   u    v    LL drop  CMI (nats)  assoc.  sign
+   ---  ---  -------  ----------  ------  ----
+   EUR  DKK   9721.0      0.7004  +0.903  +
+   AUD  NZD   1451.1      0.1045  +0.433  +
+   EUR  CHF   1313.9      0.0947  +0.128  +
+   SEK  NOK    748.3      0.0539  +0.270  +
+   MXN  BRL    517.7      0.0373  +0.249  +
+   SEK  DKK    449.3      0.0324  +0.065  +
+   CHF  JPY    350.3      0.0252  +0.223  +
+   EUR  INR    343.3      0.0247  -0.062  -
+   MXN  ZAR    250.5      0.0181  +0.167  +
+   NOK  JPY    210.1      0.0151  -0.140  -
+   GBP  BRL    174.9      0.0126  -0.132  -
+   INR  AUD    151.8      0.0109  -0.131  -
+   GBP  KRW    132.9      0.0096  -0.120  -
+   KRW  SGD    112.7      0.0081  +0.108  +
+ isolated variables ...... CAD
+ > Reading: an edge u - v means that u and v are dependent given all the
+   other variables (conditional dependence). 'LL drop' = loss in pseudo-
+   log-likelihood when the edge is removed: how much the data support the
+   edge (it grows with n). 'CMI' = conditional mutual information per
+   observation, an effect size comparable across data sets. 'assoc.' =
+   conditional rank correlation of the codes (+ the two tend to be high
+   together, - one high when the other is low; only meaningful for ordered
+   codes). For the full conditional probabilities use
+   result.conditional_table(variable).
+==============================================================================

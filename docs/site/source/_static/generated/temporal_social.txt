@@ -1,0 +1,40 @@
+==============================================================================
+ tangara | Temporal analysis
+ serial dependence (ACF, Ljung-Box), block length and psi-mixing, per
+ variable
+==============================================================================
+ observations (n) ........ 3000
+ variables (p) ........... 12
+ dependent (LB p<.05) .... 12 of 12 (codes or |x|)
+ median lag-1 ACF ........ 0.867
+ median PW block ......... 75.0
+ psi decays (marginal) ... 11 of 12 variables
+------------------------------------------------------------------------------
+ Per-variable tests (Ljung-Box at lag 20)
+------------------------------------------------------------------------------
+   variable  ACF(1)  LB p     LB |x| p  block  verdict
+   --------  ------  -------  --------  -----  ---------
+   Ana        0.863  < 0.001  -          67.3  dependent
+   Bruno      0.866  < 0.001  -          64.1  dependent
+   Carla      0.873  < 0.001  -          72.4  dependent
+   Davi       0.882  < 0.001  -          63.8  dependent
+   Elisa      0.867  < 0.001  -          85.7  dependent
+   Fabio      0.881  < 0.001  -          76.2  dependent
+   Gil        0.869  < 0.001  -          75.8  dependent
+   Helena     0.844  < 0.001  -          85.0  dependent
+   Igor       0.879  < 0.001  -          82.8  dependent
+   Julia      0.866  < 0.001  -          82.0  dependent
+   Kaio       0.841  < 0.001  -          74.2  dependent
+   Lara       0.826  < 0.001  -          48.0  dependent
+ > Reading: ACF(1) is the lag-1 autocorrelation. LB p is the Ljung-Box
+   p-value of the codes (small = serial dependence); 'LB |x| p' is the same
+   test on the distance of the code from its median, which detects
+   volatility clustering (calm and turbulent periods). 'block' is the
+   Politis-White block length used by the graph bootstrap (the edge and
+   interaction tests use the larger, conservative rule of
+   tg.block_lengths(X)). 'psi decays' counts variables whose marginal psi-
+   mixing coefficient psi(l) decays with the lag: no evidence against the
+   mixing condition of Leonardi & Severino (2023), though not a proof of it
+   (the condition is about the joint process). report(details=True) adds
+   the runs test, Markov order, psi-mixing fit and the joint chain.
+==============================================================================

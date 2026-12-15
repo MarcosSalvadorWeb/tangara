@@ -1,0 +1,69 @@
+[birds_traits | mode FULL | tangara 0.5.0 | 2026-12-13T08:32:14]
+=========================================================================================================
+ tangara | Dependence change test (marginals held fixed)
+ H0: the interaction lambda of each edge is the same in every period/group;
+ marginals free
+=========================================================================================================
+ periods / groups ........ other orders: 4353 rows, Passeriformes: 6553 rows
+ edges tested ............ 26
+ conditioning set S ...... other neighbours of u and v
+ calibration ............. Wald test with block-bootstrap covariances (300
+                           replicates, blocks of 168 rows, within each period)
+ marginal shift (TV) ..... 0.599 (Wing) - absorbed by the nuisance terms
+ global test (Simes) ..... p 0.336    (any edge changed?)
+ changed edges (BH 5%) ... 0 of 26
+ ! Warning: 13 edge(s) not estimable (in some period every log odds ratio
+   has a Mantel-Haenszel sum below 2 effective counts: interaction too
+   strong or period too short) and not tested: BeakLength-Wing, BeakLength-
+   Habitat, BeakWidth-Wing, BeakWidth-Lifestyle, BeakDepth-Mass, Tarsus-
+   Mass, Tarsus-Lifestyle, Wing-HWI, Wing-Mass, HWI-Lifestyle, Mass-Diet,
+   Habitat-Lifestyle, Diet-Lifestyle
+---------------------------------------------------------------------------------------------------------
+ Edges (sorted by p-value)
+---------------------------------------------------------------------------------------------------------
+   u           v                lambda_other orders  lambda_Passeriformes  wald  df  p_value  q_bh
+   ----------  ---------------  -------------------  --------------------  ----  --  -------  -----  ----
+   Tarsus      Tail (rms)                    +0.323                +1.094  6.69   2  0.035    0.336
+   BeakDepth   Diet (rms)                    +0.964                +1.673  7.74   3  0.052    0.336
+   Tail        Lifestyle (rms)               +1.255                +0.504  1.97   1  0.160    0.694
+   BeakLength  Mass (rms)                    +0.687                +1.473  2.96   2  0.228    0.739
+   BeakWidth   BeakDepth (rms)               +1.859                +2.470  0.80   1  0.371    0.739
+   Habitat     Diet (rms)                    +1.610                +0.568  5.83   6  0.442    0.739
+   BeakLength  Tarsus (rms)                  +0.770                +0.820  1.55   2  0.461    0.739
+   HWI         Habitat (rms)                 +0.792                +0.787  3.51   4  0.477    0.739
+   BeakWidth   Tail (rms)                    +0.386                +0.239  1.34   2  0.511    0.739
+   Wing        Tail (rms)                    +1.674                +2.048  0.28   1  0.598    0.777
+   Tarsus      HWI (rms)                     +0.809                +0.963  0.09   1  0.764    0.837
+   BeakLength  Diet (rms)                    +0.669                +0.559  1.80   4  0.772    0.837
+   BeakLength  BeakDepth (rms)               +0.813                +0.891  0.03   2  0.987    0.987
+   BeakLength  Wing (rms)                       nan                   nan   nan   0  -        -      n.e.
+   BeakLength  Habitat (rms)                    nan                   nan   nan   0  -        -      n.e.
+   BeakWidth   Wing (rms)                       nan                   nan   nan   0  -        -      n.e.
+   BeakWidth   Lifestyle (rms)                  nan                   nan   nan   0  -        -      n.e.
+   BeakDepth   Mass (rms)                       nan                   nan   nan   0  -        -      n.e.
+   Tarsus      Mass (rms)                       nan                   nan   nan   0  -        -      n.e.
+   Tarsus      Lifestyle (rms)                  nan                   nan   nan   0  -        -      n.e.
+   Wing        HWI (rms)                        nan                   nan   nan   0  -        -      n.e.
+   Wing        Mass (rms)                       nan                   nan   nan   0  -        -      n.e.
+   HWI         Lifestyle (rms)                  nan                   nan   nan   0  -        -      n.e.
+   Mass        Diet (rms)                       nan                   nan   nan   0  -        -      n.e.
+   Habitat     Lifestyle (rms)                  nan                   nan   nan   0  -        -      n.e.
+   ... 1 more rows (see the DataFrame attribute for the full table)
+ Signif. codes (BH q): *** 0.001  ** 0.01  * 0.05  . 0.1
+ > Reading: lambda_<group> is the conditional log odds ratio of the edge in
+   that period or group. For pairs with more than two states (marked rms)
+   there are (K_u-1)(K_v-1) log odds ratios; the table shows their root
+   mean square (a size, without sign) and the test uses all of them, so a
+   pair can change while its rms stays put (the full vectors are in
+   table['all_lambda_<group>']). The marginal distribution of every
+   variable and its dependence on the other neighbours may change between
+   periods; only the interaction is compared. A significant edge changed
+   its dependence, not only its frequency of states, PROVIDED that (i) the
+   conditioning set S contains every neighbour of u and v (an edge missed
+   by the graph can carry a marginal change into lambda), (ii) each period
+   is homogeneous (a split that does not fall where the change happens
+   mixes regimes) and (iii) the periods are long enough for the strata of
+   S. The global test is Simes' test on the edge p-values (valid when the
+   edge statistics are positively dependent). report(details=True) adds the
+   likelihood-ratio p-value that assumes independent rows.
+=========================================================================================================

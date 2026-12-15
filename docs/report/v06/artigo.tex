@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage{mrfstyle}
+\renewcommand{\mrfshorttitle}{tangara 0.6}
+\input{gen/numbers.tex}
+\input{gen/numbers_v06.tex}
+\newcommand{\TESTS}{155}
+\begin{document}
+% ------------------------------------------------------------------ cover
+\begin{titlepage}
+\mrfcover{Relatório técnico}{tangara: grafos de campos aleatórios de Markov para dados discretos e séries temporais}{Pacote, implementação e aplicação ao câmbio}
+\begin{coverbody}
+\begin{tcolorbox}[enhanced,colback=boxblue,colframe=mrfblue,boxrule=0.6pt,arc=2pt,left=10pt,right=10pt,top=6pt,bottom=6pt,fontupper=\small]
+\textbf{\sffamily Resumo.} Apresentamos o \pkg{tangara}, um pacote Python para estimar o grafo de dependência
+condicional de variáveis discretas, possivelmente observadas como série temporal. O pacote implementa o estimador
+global de pseudo-verossimilhança penalizada de Leonardi e Severino, consistente sob $\psi$-mixing, e os
+estimadores por nó e guloso, com diagnósticos de dependência serial, escolha da penalização por validação cruzada,
+validação por subamostragem em blocos, testes de permutação condicionais, testes de mudança do grafo, a estimação e
+o teste da interação de cada aresta, um teste de mudança da dependência com as marginais livres, comunidades e
+grafos entre unidades. A versão 0.6 acrescenta o ajuste por covariáveis (\code{adjust\_for}), a análise da estrutura
+do grafo (centralidades, pontes, motivos e sua estabilidade), verificação dos dados de entrada, rótulos dos estados,
+sementes globais, exportação para GraphML e NetworkX, relatórios exportáveis, figuras de quatro painéis, dois exemplos
+reprodutíveis (passes de futebol e mercados datados) e uma revisão teórica independente de todas as fórmulas, que
+corrigiu enunciados e a calibração de um teste. Aplicamos o pacote a 16 moedas (1999--2026); aplicações a \BDspecies{} espécies de aves e a \CAunits{}
+áreas da Califórnia estão em artigos separados e são resumidas aqui. A estrutura cambial é regional, com um núcleo robusto; as interações de
+\FXdepchanged{} das \FXdepn{} arestas mudaram entre as eras com as marginais livres, mas as comunidades de moedas não
+superam grafos aleatórios. Os vizinhos morfológicos das aves seguem a taxonomia muito mais que a ecologia.
+Comunidades de perfil socioeconômico parecido ocupam regiões contíguas.
+
+\medskip
+\textbf{\sffamily Palavras-chave:} campos aleatórios de Markov; seleção de modelos; $\psi$-mixing; teste de
+permutação; amostras de grafos; homofilia; Python.
+\end{tcolorbox}
+\end{coverbody}
+
+\vfill
+\begin{coverbody}
+{\small\color{mrfgray} Código, documentação (inglês e português) e dados: repositório \texttt{tangara}. Estudos de
+eficácia e revisões: relatório complementar \citep{tangara_eficacia}. Aplicações às aves e às comunidades da
+Califórnia: artigos separados \citep{tangara_aves,tangara_ca}.\par}
+\end{coverbody}
+\mrfendcover
+\end{titlepage}
+
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+\newpage
+
+\input{artigo_parte1.tex}
+\input{artigo_fx.tex}
+\input{artigo_outras.tex}
+\input{artigo_final.tex}
+
+\bibliography{referencias}
+\end{document}

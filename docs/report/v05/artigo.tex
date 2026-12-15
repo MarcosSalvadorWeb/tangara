@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage{mrfstyle}
+\renewcommand{\mrfshorttitle}{tangara 0.5}
+\input{gen/numbers.tex}
+\newcommand{\TESTS}{143}
+\begin{document}
+% ------------------------------------------------------------------ cover
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{-0.6cm}
+\noindent{\sffamily\small\color{mrfgray} RELATÓRIO TÉCNICO \hfill Versão 0.5.0 \quad\today}\par
+\vspace{0.4cm}\noindent\color{mrfblue}\rule{\linewidth}{1.4pt}\color{black}\par
+\vspace{0.7cm}
+{\sffamily\bfseries\fontsize{24}{29}\selectfont tangara: grafos de campos aleatórios de Markov para dados discretos e séries temporais\par}
+\vspace{0.6cm}
+{\Large Pacote, implementação e três aplicações com dados públicos\par}
+\vspace{0.8cm}
+{\large\bfseries Marcos Salvador}\par
+{\small Instituto de Matemática e Estatística, Universidade de São Paulo\par
+Iniciação Científica FAPESP, processo 2025/06138-1 \quad·\quad Orientadora: Profa.\ Florencia Leonardi\par}
+\vspace{0.7cm}
+\begin{tcolorbox}[enhanced,colback=boxblue,colframe=mrfblue,boxrule=0.6pt,arc=2pt,left=10pt,right=10pt,top=6pt,bottom=6pt,fontupper=\small]
+\textbf{\sffamily Resumo.} Apresentamos o \pkg{tangara}, um pacote Python para estimar o grafo de dependência
+condicional de variáveis discretas, possivelmente observadas como série temporal. O pacote implementa o estimador
+global de pseudo-verossimilhança penalizada de Leonardi e Severino, consistente sob $\psi$-mixing, e os
+estimadores por nó e guloso. Oferece ainda diagnósticos temporais e de mistura, escolha da penalização por
+validação cruzada, validação do grafo por subamostragem em blocos, testes de permutação condicionais, testes
+de mudança do grafo baseados na estatística de Cerqueira, Fraiman, Vargas e Leonardi e grafos entre unidades
+construídos a partir de covariáveis. A versão 0.5 (antes \pkg{mrfselect}) acrescenta a estimação e o teste da
+interação de cada aresta, um teste de mudança da dependência com as marginais fixas, análise de comunidades,
+execução em paralelo e uma paleta de cores de aves brasileiras. Aplicamos o pacote a 16 moedas (1999--2026), a
+\BDspecies{} espécies de aves e a \CAunits{} comunidades da Califórnia. A estrutura cambial é regional, com um
+núcleo robusto; as interações de \FXdepchanged{} das \FXdepn{} arestas mudaram entre as eras com as marginais
+fixas, mas as comunidades de moedas não superam grafos aleatórios. Os vizinhos morfológicos das aves seguem a
+taxonomia muito mais que a ecologia. Comunidades de perfil socioeconômico parecido ocupam regiões contíguas.
+Dois conselhos de revisores independentes avaliaram o pacote; suas correções mudaram conclusões das aplicações.
+
+\medskip
+\textbf{\sffamily Palavras-chave:} campos aleatórios de Markov; seleção de modelos; $\psi$-mixing; teste de
+permutação; amostras de grafos; homofilia; Python.
+\end{tcolorbox}
+\vfill
+{\small\color{mrfgray} Código, documentação (inglês e português) e dados: repositório \texttt{tangara}. Estudos de
+eficácia e o parecer do conselho de revisores: relatório complementar \citep{tangara_eficacia}.\par}
+\end{titlepage}
+
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+\newpage
+
+\input{artigo_parte1.tex}
+\input{artigo_fx.tex}
+\input{artigo_aves.tex}
+\input{artigo_ca.tex}
+\input{artigo_final.tex}
+
+\bibliography{referencias}
+\end{document}

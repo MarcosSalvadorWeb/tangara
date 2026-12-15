@@ -1,0 +1,81 @@
+% ---------------------------------------------------------------------------------------------
+\section{Estudos da versão 0.6}\label{sec:v06}
+
+Os estudos desta seção (script \code{docs/report/run\_studies\_v06.py}) verificam as correções da revisão teórica
+(Seção~\ref{sec:revteo}) e os métodos novos. Todos usam o código da versão 0.6.
+
+\subsection{Teste de interação depois da correção do bloco (S9b)}
+
+O mesmo desenho de S9 (oito nós, ciclo com duas cordas, Ising $J=0{,}8$, metade dos nós atualizada por instante), com
+\SIXbR{} réplicas por célula e 300 réplicas bootstrap. Desde a versão 0.6 o bootstrap circular usa o comprimento de
+bloco de Politis--White do bootstrap \emph{circular} (antes, o do estacionário, cerca de 13\% mais curto).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Teste de Wald da interação com covariância bootstrap em blocos (S9b). ``ep/dp'': razão entre o erro-padrão
+bootstrap médio e o desvio-padrão de Monte Carlo de $\hat\lambda$; ``bloco'': comprimento médio.}\label{tab:s9b}
+\input{gen/tab_s9b.tex}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} Sob $H_0$ o teste de Wald rejeita \SIXbsizeA{} ($n=1500$) e \SIXbsizeB{} ($n=4000$), com erro de
+Monte Carlo de cerca de 1 ponto percentual: dentro do nível. O erro-padrão bootstrap acompanha o desvio-padrão real
+(razão entre 0,99 e 1,04), e o intervalo $\hat\lambda\pm1{,}96\,\widehat{\mathrm{ep}}$ cobre o valor verdadeiro em
+\SIXbcovmin{} a \SIXbcovmax{} dos casos. O qui-quadrado, que supõe linhas independentes, rejeita cerca de 14\% sob $H_0$.
+\end{reading}
+
+\subsection{Mudança de dependência depois das correções (S8b)}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Teste de mudança de dependência com o grafo verdadeiro, dois períodos de 1500 observações, \SVIIIbR{}
+réplicas (S8b).}\label{tab:s8b}
+\input{gen/tab_s8b.tex}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} Quando nada muda, o teste global rejeita \SVIIIbnothing{} e cada aresta cerca de 5\%; quando só as
+marginais mudam, \SVIIIbmarginal{}. Com dez arestas, um Simes ligeiramente acima de 5\% é esperado quando as
+estatísticas por aresta estão no nível: Simes controla o nível sob independência ou dependência positiva, e arestas
+com nós em comum não satisfazem necessariamente essa condição. A interação que mudou ($J$ de 0,8 para 0,1) é detectada
+em \SVIIIbpower{} das réplicas.
+\end{reading}
+
+\subsection{Ajuste por covariáveis (S12)}
+
+Seis variáveis binárias num ciclo (Ising, $J=0{,}9$) cujos campos seguem um regime oculto $z\in\{0,1,2\}$
+(campo $-1{,}2$, $0$ ou $+1{,}2$ em todos os nós), que muda com probabilidade 3\% por instante. O regime cria
+dependência entre todas as variáveis. Comparamos o grafo estimado sem ajuste e com \code{adjust\_for=z}, e o teste de
+interação de um par não ligado (x0, x3), com seus vizinhos verdadeiros como $S$.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Ajuste por um regime oculto comum (S12), \SXIIR{} réplicas por linha. ``Sensibilidade'': fração das 6
+arestas verdadeiras encontradas.}\label{tab:s12}
+\begin{adjustbox}{max width=\linewidth}\input{gen/tab_s12.tex}\end{adjustbox}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} Sem ajuste, o regime comum produz arestas falsas, cada vez mais com $n$ maior (o grafo exato é
+recuperado em só 4,5\% das réplicas com $n=3000$), e o teste de interação de um par não ligado rejeita 44\% das
+vezes. Com \code{adjust\_for}, nenhuma aresta falsa aparece, o grafo exato é recuperado em 92,5\% e 100\% das
+réplicas, e o teste rejeita 3,5\% e 8,5\%. O pequeno excesso no maior $n$ vem de um regime muito persistente (duração
+média de 33 instantes): os blocos escolhidos nos dados de $X$ ficam no limite do necessário.
+\end{reading}
+
+\subsection{Estrutura do grafo (S13)}
+
+Dez variáveis binárias em dois blocos com triângulos ligados por uma única aresta x4--x5 (Ising $J=0{,}9$).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Recuperação de pontes, pontos de articulação e excesso de triângulos (S13).}\label{tab:s13}
+\begin{adjustbox}{max width=\linewidth}\input{gen/tab_s13.tex}\end{adjustbox}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} A ponte verdadeira é encontrada em \SXIIIbridge{} dos grafos estimados, quase sempre como única
+ponte, e seus extremos aparecem como pontos de articulação. O excesso de triângulos em relação a grafos com os mesmos
+graus aparece em cerca de metade das réplicas com o nulo de 50 grafos: com 10 nós e graus fixos, o número de
+triângulos possíveis é pequeno e o nulo é discreto.
+\end{reading}

@@ -1,0 +1,43 @@
+==============================================================================
+ tangara | Graph estimate
+ global penalised pseudo-likelihood (Leonardi & Severino, 2023); parameter c
+==============================================================================
+ method .................. global
+ parameters .............. c = 0.5, max_degree = 4, tuned = False
+ observations (n) ........ 360
+ variables (p) ........... 11
+ ! Warning: the penalty was not tuned (c = 0.5, the default); with strong
+   serial dependence the default can add false edges. Use fit_graph(X,
+   tune=True).
+ states per variable ..... GK:2, LB:2, CB1:2, CB2:2, RB:2, DM:2, CM:2, AM:2,
+                           LW:2, ST:2, RW:2
+ edges ................... 12
+ density ................. 0.218
+ degree .................. mean 2.18, max 3
+------------------------------------------------------------------------------
+ Edge list (strongest first)
+------------------------------------------------------------------------------
+   u    v    LL drop  CMI (nats)  assoc.  sign
+   ---  ---  -------  ----------  ------  ----
+   DM   CM     149.5      0.2076  +0.664  +
+   ST   RW      75.0      0.1041  +0.772  +
+   CB1  CB2     73.9      0.1026  +0.645  +
+   AM   ST      69.7      0.0968  +0.780  +
+   GK   CB2     67.7      0.0940  +0.654  +
+   CM   AM      53.0      0.0736  +0.542  +
+   GK   CB1     32.6      0.0453  +0.356  +
+   LW   ST      30.7      0.0427  +0.446  +
+   LB   LW      28.1      0.0390  +0.360  +
+   RB   CM      25.6      0.0356  +0.372  +
+   RB   RW      23.4      0.0325  +0.447  +
+   CB1  DM      22.8      0.0316  +0.422  +
+ > Reading: an edge u - v means that u and v are dependent given all the
+   other variables (conditional dependence). 'LL drop' = loss in pseudo-
+   log-likelihood when the edge is removed: how much the data support the
+   edge (it grows with n). 'CMI' = conditional mutual information per
+   observation, an effect size comparable across data sets. 'assoc.' =
+   conditional rank correlation of the codes (+ the two tend to be high
+   together, - one high when the other is low; only meaningful for ordered
+   codes). For the full conditional probabilities use
+   result.conditional_table(variable).
+==============================================================================

@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tangara"
+version = "0.6.1"
+description = "Discrete Markov random fields on graphs: structure selection, temporal diagnostics, graph-change tests and communities."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Marcos Junior" }]
+requires-python = ">=3.9"
+keywords = ["markov random field", "structure learning", "neighbourhood selection", "time series", "eeg", "scikit-learn"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "numpy>=1.22",
+    "pandas>=1.4",
+    "scipy>=1.9",
+    "scikit-learn>=1.1",
+    "joblib>=1.3",
+    "statsmodels>=0.13",
+    "networkx>=2.8",
+    "tqdm>=4.60",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+diagnostics = []  # kept for compatibility: statsmodels is now a core dependency
+all = ["matplotlib>=3.5"]
+dev = ["pytest>=7", "matplotlib>=3.5", "arch>=5", "ruff"]
+docs = ["sphinx>=7", "pydata-sphinx-theme>=0.15", "numpydoc>=1.6", "myst-parser>=2", "sphinx-design",
+        "sphinx-copybutton"]
+
+[project.urls]
+Source = "https://github.com/MarcosSalvadorWeb/tangara"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tangara", "src/mrfselect"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["tests/_legacy_core.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# report and site builders hold long LaTeX/Markdown strings
+"docs/**/*.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["tangara", "_legacy_core"]

@@ -1,0 +1,53 @@
+[birds_traits | mode FULL | tangara 0.5.0 | 2026-12-13T08:32:14]
+==============================================================================
+ tangara | Edge permutation tests
+ H0: u and v are independent given the neighbours of v (each edge tested in
+ both directions)
+==============================================================================
+ method .................. conditional
+ edges selected on ....... a random half
+ block size .............. -
+ permutations ............ 999
+ smallest p possible ..... 0.002
+ significant (BH 5%) ..... 25 of 25 pairs
+------------------------------------------------------------------------------
+ Tests (sorted by p-value)
+------------------------------------------------------------------------------
+   u           v             CMI  p-value    BH q
+   ----------  ---------  ------  ---------  -----  --
+   BeakLength  BeakDepth  0.0940  <= 0.0020  0.002  **
+   BeakLength  Wing       0.0355  <= 0.0020  0.002  **
+   BeakLength  Mass       0.0565  <= 0.0020  0.002  **
+   BeakLength  Habitat    0.0555  <= 0.0020  0.002  **
+   BeakLength  Diet       0.0953  <= 0.0020  0.002  **
+   BeakWidth   BeakDepth  0.2860  <= 0.0020  0.002  **
+   BeakWidth   Wing       0.0329  <= 0.0020  0.002  **
+   BeakWidth   Tail       0.0383  <= 0.0020  0.002  **
+   BeakWidth   Lifestyle  0.1022  <= 0.0020  0.002  **
+   BeakDepth   Mass       0.0689  <= 0.0020  0.002  **
+   BeakDepth   Diet       0.1296  <= 0.0020  0.002  **
+   Tarsus      HWI        0.0802  <= 0.0020  0.002  **
+   Tarsus      Tail       0.0549  <= 0.0020  0.002  **
+   Tarsus      Mass       0.1730  <= 0.0020  0.002  **
+   Tarsus      Diet       0.0751  <= 0.0020  0.002  **
+   Tarsus      Lifestyle  0.1515  <= 0.0020  0.002  **
+   Wing        HWI        0.1855  <= 0.0020  0.002  **
+   Wing        Tail       0.1415  <= 0.0020  0.002  **
+   Wing        Mass       0.1861  <= 0.0020  0.002  **
+   HWI         Habitat    0.0663  <= 0.0020  0.002  **
+   HWI         Diet       0.1003  <= 0.0020  0.002  **
+   HWI         Lifestyle  0.1419  <= 0.0020  0.002  **
+   Tail        Lifestyle  0.0692  <= 0.0020  0.002  **
+   Habitat     Diet       0.0765  <= 0.0020  0.002  **
+   Habitat     Lifestyle  0.1762  <= 0.0020  0.002  **
+ Signif. codes (BH q): *** 0.001  ** 0.01  * 0.05  . 0.1
+ > Reading: CMI is the conditional mutual information (nats) between u and
+   v given the other neighbours (the larger of the two directions); the
+   test permutes u within strata of the neighbours (rows assumed
+   independent), and takes twice the smaller of the two directional
+   p-values (Bonferroni). BH q controls the false discovery rate
+   (report(details=True) adds both directions and Holm). The graph was
+   estimated on a random half of the rows and its edges tested on the other
+   half (honest tests; a missing edge may just mean that half the data had
+   too little power).
+==============================================================================

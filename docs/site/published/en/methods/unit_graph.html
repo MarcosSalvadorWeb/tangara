@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Graphs between units &#8212; tangara 0.6.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../static/custom.css?v=59b2c633" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../static/documentation_options.js?v=3437f9b5"></script>
+    <script src="../../static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"R": "\\mathbb{R}", "P": "\\mathbb{P}", "E": "\\mathbb{E}", "ind": "\\mathbf{1}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'en/methods/unit_graph';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Reports, figures, seeds and export" href="outputs.html" />
+    <link rel="prev" title="Graph structure" href="structure.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.6.1" />
+  
+    
+    <script src="../../static/searchtools.js"></script>
+    <script src="../../static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">tangara 0.6.1</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Five-minute tour</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guide/formatting.html">Data format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/data.html">Coding and discretisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/temporal.html">Serial dependence and mixing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/graphs.html">Graph estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/adjust.html">Covariate adjustment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/validation.html">Graph validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/change.html">Graph change over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/interaction.html">Edge interaction and dependence change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/communities.html">Communities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/structure.html">Graph structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/units.html">Graphs between units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/outputs.html">Reports, figures and export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/examples.html">Examples and tutorial: has the dependence changed?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/missing.html">Extra: can I use tangara for missing data?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/performance.html">Performance and colours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/building_blocks.html">Building blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guide/pitfalls.html">Pitfalls and limitations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Methods</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="fit_graph.html">Graph estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tuning.html">Penalty selection by cross-validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adjust_for.html">Covariate adjustment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check_data.html">Data check, coding and state labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="check_mixing.html">Serial dependence and mixing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bootstrap.html">Bootstrap concordance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convergence.html">Convergence curve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="test_edges.html">Edge permutation tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="test_interaction.html">Interaction test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="test_dependence_change.html">Dependence change test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graph_change.html">Graph change over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="communities.html">Communities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structure.html">Graph structure</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Graphs between units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outputs.html">Reports, figures, seeds and export</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../applications.html">Applications with public data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes.html">What’s new in 0.6.1</a></li>
+
+
+
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">tangara — English documentation</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Methods</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Graphs between units</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="graphs-between-units">
+<h1>Graphs between units<a class="headerlink" href="#graphs-between-units" title="Link to this heading">#</a></h1>
+<p>Which units (species, regions, people) have similar profiles?</p>
+<div class="signature">tg.fit_unit_graph(Z, features=None, metric='euclidean', rule='mutual')</div>
+<section id="what-it-computes">
+<h2>What it computes<a class="headerlink" href="#what-it-computes" title="Link to this heading">#</a></h2>
+<div class="definition-box"><div class="box-title">Definition</div>
+<p><span class="math notranslate nohighlight">\(k\)</span>-nearest-neighbour graph on standardised covariates <span class="math notranslate nohighlight">\(z_i\in\mathbb R^q\)</span> with a distance <span class="math notranslate nohighlight">\(\delta\)</span>; <span class="math notranslate nohighlight">\(k\)</span> minimises the
+leave-one-out reconstruction error <span class="math notranslate nohighlight">\(E(k)=\frac1{nq}\sum_i\|z_i-\frac1k\sum_{j\in N_k(i)}z_j\|^2\)</span>. Comparisons:
+homophily and assortativity, Mantel test, Moran’s <span class="math notranslate nohighlight">\(I\)</span>, communities.</p>
+</div>
+</section>
+<section id="how-the-package-computes-it">
+<h2>How the package computes it<a class="headerlink" href="#how-the-package-computes-it" title="Link to this heading">#</a></h2>
+<div class="how-box"><div class="box-title">In the package</div>
+<p>Mutual or union rule; Euclidean, Mahalanobis or Gower distance; bootstrap stability of the edges; Mantel and Moran tests are one-sided.</p>
+</div>
+</section>
+<section id="why-it-is-a-good-method">
+<h2>Why it is a good method<a class="headerlink" href="#why-it-is-a-good-method" title="Link to this heading">#</a></h2>
+<div class="why-box"><div class="box-title">Why it works</div>
+<p>Aggregate questions (homophily, correlograms, communities) are stable even when single edges are not.</p>
+</div>
+<div class="caveat-box"><div class="box-title">When it fails</div>
+<p>The Mantel test is liberal under spatial autocorrelation (Legendre et al., 2015).</p>
+</div>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">#</a></h2>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>====================================================================================
+ tangara | Graph between units
+ nodes = units, edge = covariate profiles among each other's k nearest
+ (mutual rule)
+====================================================================================
+ units ................... 553
+ covariates .............. 7: Beak.Length_Culmen, Beak.Width, Beak.Depth,
+                           Tarsus.Length, Wing.Length, Tail.Length, Mass
+ distance ................ euclidean on zscore-standardised covariates
+ k (neighbours) .......... 3  (chosen by min)
+ edges ................... 451
+ degree .................. mean 1.63, max 3, isolated 96
+------------------------------------------------------------------------------------
+ Choice of k: leave-one-out reconstruction error E(k)
+------------------------------------------------------------------------------------
+   metric     k   error      se
+   ---------  -  ------  ------
+   euclidean  3  0.0251  0.0015
+   manhattan  4  0.0272  0.0018
+ &gt; Reading: best k and minimum error for each distance (see the note below
+   on comparing distances).
+  E(k) for the chosen distance (euclidean):
+    k   error      se  chosen
+   --  ------  ------  ------
+    1  0.0316  0.0015
+    2  0.0261  0.0014
+    3  0.0251  0.0015  &lt;--
+    4  0.0253  0.0016
+    5  0.0255  0.0016
+    7  0.0271  0.0018
+    9  0.0286  0.0018
+   12  0.0311  0.0020
+   15  0.0333  0.0021
+   20  0.0370  0.0023
+   26  0.0415  0.0025
+   35  0.0482  0.0029
+   46  0.0567  0.0034
+   60  0.0677  0.0042
+ &gt; Reading: E(k) measures how well the k nearest units reconstruct each
+   unit's standardised covariates. It is computed in standardised Euclidean
+   space, so it favours the Euclidean distance when distances are compared;
+   choose the distance on substantive grounds when they differ little. E(k)
+   always has a minimum, even without group structure: use stability() and
+   the comparisons below to judge whether the neighbourhoods are
+   meaningful.
+------------------------------------------------------------------------------------
+ Stability
+------------------------------------------------------------------------------------
+ scheme .................. features (50 replicates)
+ mean Jaccard ............ 0.338
+ share of edges, support&gt;=0.7 .. 28.8%
+ ! Warning: low stability (mean Jaccard 0.34): many individual edges would
+   change with slightly different covariates; interpret groups of edges
+   (communities, homophily), not single links.
+------------------------------------------------------------------------------------
+ Comparison with external structure
+------------------------------------------------------------------------------------
+   structure  test               observed  expected  ratio  extra      p-value
+   ---------  -----------------  --------  --------  -----  ---------  ---------  --
+   order      homophily             0.900  0.404     2.230  r = 0.833  &lt;= 0.0010  **
+   family     homophily             0.896  0.377     2.375  r = 0.832  &lt;= 0.0010  **
+   habitat    homophily             0.590  0.410     1.437  r = 0.331  &lt;= 0.0010  **
+   taxonomy   Mantel (spearman)     0.262  -         -      n = 553    &lt;= 0.0010  **
+ &gt; Reading: homophily: share of edges joining units with the same label;
+   ratio &gt; 1 means neighbours share the label more often than under random
+   relabelling (p-value); r is Newman's assortativity (0 = none, 1 = edges
+   only within labels). Mantel: rank correlation between covariate distance
+   and the external distance over all pairs (a global, large-scale
+   association).
+====================================================================================
+</pre></div>
+</div>
+</section>
+<section id="figure">
+<h2>Figure<a class="headerlink" href="#figure" title="Link to this heading">#</a></h2>
+<figure class="align-default" id="id1">
+<a class="framed reference internal image-reference" href="../../images/units_raptors.png"><img alt="../../images/units_raptors.png" class="framed" src="../../images/units_raptors.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Raptors: unit graph coloured by order and the choice of <span class="math notranslate nohighlight">\(k\)</span>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>API: <a class="reference internal" href="../../generated/tangara.fit_unit_graph.html#tangara.fit_unit_graph" title="tangara.fit_unit_graph"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tangara.fit_unit_graph</span></code></a></p></li>
+<li><p>Methods manual (PDF, Portuguese): every formula with its proof sketch and references.</p></li>
+<li><p><a class="reference internal" href="../theory.html"><span class="std std-doc">Theory</span></a> and the <a class="reference internal" href="../guide/index.html"><span class="std std-doc">user guide</span></a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="structure.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Graph structure</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="outputs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Reports, figures, seeds and export</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-it-computes">What it computes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-package-computes-it">How the package computes it</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-it-is-a-good-method">Why it is a good method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#output">Output</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#figure">Figure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Marcos Salvador.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

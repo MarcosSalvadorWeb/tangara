@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Applications with public data &#8212; tangara 0.6.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../static/custom.css?v=59b2c633" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../static/documentation_options.js?v=3437f9b5"></script>
+    <script src="../static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'en/applications';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Theory" href="theory.html" />
+    <link rel="prev" title="Reports, figures, seeds and export" href="methods/outputs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.6.1" />
+  
+    
+    <script src="../static/searchtools.js"></script>
+    <script src="../static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">tangara 0.6.1</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Five-minute tour</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/formatting.html">Data format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/data.html">Coding and discretisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/temporal.html">Serial dependence and mixing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/graphs.html">Graph estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/adjust.html">Covariate adjustment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/validation.html">Graph validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/change.html">Graph change over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/interaction.html">Edge interaction and dependence change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/communities.html">Communities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/structure.html">Graph structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/units.html">Graphs between units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/outputs.html">Reports, figures and export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/examples.html">Examples and tutorial: has the dependence changed?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/missing.html">Extra: can I use tangara for missing data?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/performance.html">Performance and colours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/building_blocks.html">Building blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/pitfalls.html">Pitfalls and limitations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="methods/index.html">Methods</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="methods/fit_graph.html">Graph estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods/tuning.html">Penalty selection by cross-validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods/adjust_for.html">Covariate adjustment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods/check_data.html">Data check, coding and state labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods/check_mixing.html">Serial dependence and mixing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods/bootstrap.html">Bootstrap concordance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods/convergence.html">Convergence curve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods/test_edges.html">Edge permutation tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods/test_interaction.html">Interaction test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods/test_dependence_change.html">Dependence change test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods/graph_change.html">Graph change over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods/communities.html">Communities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods/structure.html">Graph structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods/unit_graph.html">Graphs between units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods/outputs.html">Reports, figures, seeds and export</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Applications with public data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changes.html">What’s new in 0.6.1</a></li>
+
+
+
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">tangara — English documentation</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Applications with public data</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="applications-with-public-data">
+<h1>Applications with public data<a class="headerlink" href="#applications-with-public-data" title="Link to this heading">#</a></h1>
+<p>Three analyses done the way a researcher would use the package. Each script is in <code class="docutils literal notranslate"><span class="pre">applications/</span></code> and writes every report and figure shown here (<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">applications/&lt;name&gt;.py</span></code>). The full discussion, in Portuguese, is in the article-style report <code class="docutils literal notranslate"><span class="pre">docs/report/v05/tangara_v0.5.0_artigo.pdf</span></code>.</p>
+<section id="which-currencies-move-together-time-series">
+<h2>1. Which currencies move together? (time series)<a class="headerlink" href="#which-currencies-move-together-time-series" title="Link to this heading">#</a></h2>
+<p>Daily rates of 16 currencies against the US dollar, 1999–2026 (Federal Reserve H.10). Returns are devolatilised (divided by the previous 60-day standard deviation) and compared with the basket of the 16 currencies; tertiles give three states per day.</p>
+<p><img alt="paths" src="../images/01_currency_paths.png" /></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+==============================================================================
+ tangara | Graph estimate
+ global penalised pseudo-likelihood (Leonardi &amp; Severino, 2023); parameter c
+==============================================================================
+ method .................. global
+ parameters .............. c = 1.0, max_degree = 4
+ observations (n) ........ 6940
+ variables (p) ........... 16
+ states per variable ..... EUR:3, GBP:3, CHF:3, SEK:3, NOK:3, DKK:3, JPY:3,
+                           KRW:3, SGD:3, INR:3, AUD:3, NZD:3 ...
+ edges ................... 14
+ density ................. 0.117
+ degree .................. mean 1.75, max 3
+------------------------------------------------------------------------------
+ Tuning of c by cross-validation (pseudo_loglik_mean)
+------------------------------------------------------------------------------
+   value  pseudo_loglik_mean  n_edges_mean  chosen
+   -----  ------------------  ------------  ------
+   0.100             -15.738        37.000
+   0.200             -15.380        26.200
+   0.350             -15.295        18.600
+   0.500             -15.329        16.200
+   0.750             -15.331        14.000
+   1.000             -15.340        11.800  &lt;--
+   1.500             -15.386        10.000
+   2.000             -15.425         8.400
+ chosen c ................ 1.000
+------------------------------------------------------------------------------
+ Edge list (strongest first)
+------------------------------------------------------------------------------
+   u    v    LL drop  CMI (nats)  assoc.  sign
+   ---  ---  -------  ----------  ------  ----
+   EUR  DKK   9721.0      0.7004  +0.903  +
+   AUD  NZD   1451.1      0.1045  +0.433  +
+   EUR  CHF   1313.9      0.0947  +0.128  +
+   SEK  NOK    748.3      0.0539  +0.270  +
+   MXN  BRL    517.7      0.0373  +0.249  +
+   SEK  DKK    449.3      0.0324  +0.065  +
+   CHF  JPY    350.3      0.0252  +0.223  +
+   EUR  INR    343.3      0.0247  -0.062  -
+   MXN  ZAR    250.5      0.0181  +0.167  +
+   NOK  JPY    210.1      0.0151  -0.140  -
+   GBP  BRL    174.9      0.0126  -0.132  -
+   INR  AUD    151.8      0.0109  -0.131  -
+   GBP  KRW    132.9      0.0096  -0.120  -
+   KRW  SGD    112.7      0.0081  +0.108  +
+ isolated variables ...... CAD
+ &gt; Reading: an edge u - v means that u and v are dependent given all the
+   other variables (conditional dependence). 'LL drop' = loss in pseudo-
+   log-likelihood when the edge is removed: how much the data support the
+   edge (it grows with n). 'CMI' = conditional mutual information per
+   observation, an effect size comparable across data sets. 'assoc.' =
+   conditional rank correlation of the codes (+ the two tend to be high
+   together, - one high when the other is low; only meaningful for ordered
+   codes). For the full conditional probabilities use
+   result.conditional_table(variable).
+==============================================================================
+</pre></div>
+</div>
+<p><img alt="graph" src="../images/05_graph.png" /></p>
+<p><strong>Reading.</strong> EUR–DKK (the krone is pegged to the euro) is a built-in positive control. AUD–NZD, SEK–NOK, EUR–CHF, MXN–BRL and the safe-haven pair CHF–JPY follow; half of the edges are within a region (2.4 times chance). A null calibration with time-shifted surrogates shows that the basket alone creates about 3 weak edges; all real edges are stronger. Only EUR–DKK, SEK–NOK and AUD–NZD survive every way of removing the dollar:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+==============================================================================
+ tangara | Sensitivity of the currency graph to modelling choices
+ same penalty c = 1
+==============================================================================
+   variant                                      n  edges  Jaccard with main
+   ----------------------------------------  ----  -----  -----------------
+   main: devolatilised, basket of the 16     6940     14              1.000
+   not devolatilised                         6940     15              0.318
+   residuals of the first 2 principal co...  6940     16              0.154
+   weekly returns                            1456     10              0.200
+   external numeraire (THB+TWD basket)       6940     18              0.280
+   raw returns against the dollar            6940     19              0.375
+ edges in &gt;= 4 of 5 ...... EUR-DKK, SEK-NOK, AUD-NZD
+ &gt; Reading: the 'relative' variants remove the dollar in different ways;
+   edges found in (almost) all of them do not depend on that choice. The
+   raw-returns graph answers a different question (co-movement against the
+   dollar, dominated by the common dollar factor) and is shown only for
+   contrast.
+==============================================================================
+</pre></div>
+</div>
+<p><strong>Did the graph change?</strong> One graph per trading year (gaps of 46 days):</p>
+<p><img alt="scan" src="../images/07_change_scan.png" /></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+==============================================================================
+ tangara | Graph change-point scan
+ standardised Cerqueira statistic T(k) over all split points k of a sequence
+ of window graphs
+==============================================================================
+ windows ................. 23 x 250 rows (gap 46)
+ first / last window ..... 1999  -&gt;  2025
+ Jaccard consecutive ..... mean 0.454, min 0.200
+------------------------------------------------------------------------------
+ Most likely change point
+------------------------------------------------------------------------------
+ split before window ..... 10 (label 2011)
+ max T(k) ................ 9.107
+ 95% null quantile ....... 9.080
+ p-value (max-type) ...... 0.048  *  [exchangeable null, 999 draws]
+ p-value, block null ..... 0.011
+ window dependence ....... Jaccard lag 1 0.458 vs lag&gt;=2 0.409, p = 0.054
+ other local maxima ...... 2007 (T = 9.04), 2005 (T = 8.40)
+ ! Warning: another split has almost the same T(k): the location of the
+   change is poorly identified (there may be several changes, or a gradual
+   one).
+ W before vs after ....... 3.831 (descriptive)
+------------------------------------------------------------------------------
+ Edges that differ most before / after (descriptive)
+------------------------------------------------------------------------------
+   u    v    freq_before  freq_after  difference
+   ---  ---  -----------  ----------  ----------
+   MXN  BRL        0.600       0.154       0.446
+   JPY  SGD        0.400       0.000       0.400
+   CHF  JPY        0.100       0.385       0.285
+   EUR  CHF        0.500       0.231       0.269
+   CHF  DKK        0.300       0.077       0.223
+   MXN  ZAR        0.100       0.308       0.208
+ marginal shift (TV) ..... 0.103 (SGD)
+ ! Warning: the state distributions differ before and after the split; the
+   change in the estimated graphs may reflect changed marginals rather than
+   a changed dependence structure.
+ These frequencies compare the windows before and after the split that
+ maximises T(k); because the split was chosen from the same data, they
+ describe the change but are not tests (no p-values are shown). Test a pre-
+ specified date with test_change().
+ &gt; Reading: T(k) compares the windows before k with the windows after k,
+   scaled by sqrt(k(m-k)/m) so that early and late splits are comparable.
+   The p-value accounts for scanning all k (the null distribution is that
+   of the maximum). A small p-value says the distribution of the estimated
+   window graphs is not the same along the series: a change in the
+   dependence structure, or in the marginal distributions (which change
+   what the estimator can detect). The location is the argmax.
+==============================================================================
+</pre></div>
+</div>
+<p>The evidence is moderate and the date is not identified (2011 and 2007 almost tie); pre-specified comparisons of 1999–2007, 2010–2019 and 2020–2026 are not significant after Holm. An earlier version of this analysis claimed a clear 2007 break; the review council showed it was over-optimistic.</p>
+<p><strong>Communities.</strong> Do the regions form blocks? Not detectably: with 14 edges the modularity of the currency graph
+is what random graphs with the same degrees reach, and the partition is unstable under re-estimation.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+===============================================================================================
+ tangara | Communities of the graph
+ groups of nodes with more edges inside than to the rest
+===============================================================================================
+ graph ................... Markov graph of the variables
+ method .................. louvain (best of 25 starts)
+ weights ................. strength
+ communities ............. 5 (sizes 6, 4, 3, 2, 1)
+ modularity Q ............ 0.373
+ Q of the 0/1 graph ...... 0.554
+ Q in random graphs ...... 0.556 ± 0.039 (same degrees, 0/1)
+ p-value (Q) ............. 0.460
+ stability (mean ARI) .... 0.343 over 100 replicates
+ co-assignment ........... within 0.36, between 0.07
+-----------------------------------------------------------------------------------------------
+ Communities
+-----------------------------------------------------------------------------------------------
+   community  size  edges_inside  edges_out  density  conductance  members
+   ---------  ----  ------------  ---------  -------  -----------  ----------------------------
+   C1            6             5          0     0.33         0.00  GBP, KRW, SGD, MXN, BRL, ZAR
+   C2            4             3          2     0.50         0.25  CHF, SEK, NOK, JPY
+   C3            3             2          1     0.67         0.20  INR, AUD, NZD
+   C4            2             1          3     1.00         0.60  EUR, DKK
+   C5            1             0          0      nan         0.00  CAD
+ vs regions .............. ARI 0.091, NMI 0.481 (n = 16)
+ &gt; Reading: Q = 0.37 is moderate in absolute terms (Q above about 0.3 is
+   often read as clear structure). On the 0/1 graph Q = 0.55, but random
+   graphs with the same degrees reach 0.56 ± 0.04: with this few edges the
+   partition is not clearly better than chance, so read it as a
+   description, not as evidence of modules. In a Markov graph, variables of
+   one community are conditionally dependent mostly on each other; the
+   conductance column is the share of each community's edges that leave it
+   (low = well separated). Connectors link communities and are the
+   variables through which dependence spreads from one block to another.
+   Under re-estimation the partition is unstable (mean ARI 0.34); the co-
+   assignment matrix shows which nodes move.
+===============================================================================================
+</pre></div>
+</div>
+<p><strong>Did the interactions change? (marginals held fixed)</strong> Five of the edges changed their interaction between
+1999–2007, 2010–2019 and 2020–2026; EUR–DKK cannot be tested (the peg is so tight that discordant moves are
+almost never observed).</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+========================================================================================================
+ tangara | Dependence change test (marginals held fixed)
+ H0: the interaction lambda of each edge is the same in every period/group;
+ marginals free
+========================================================================================================
+ periods / groups ........ 1999-2007: 2204 rows, 2010-2019: 2501 rows,
+                           2020-2026: 1731 rows
+ edges tested ............ 14
+ conditioning set S ...... other neighbours of u and v
+ calibration ............. Wald test with block-bootstrap covariances (300
+                           replicates, blocks of 8 rows, within each period)
+ marginal shift (TV) ..... 0.165 (SGD) - absorbed by the nuisance terms
+ global test (Simes) ..... p 0.043  *  (any edge changed?)
+ changed edges (BH 5%) ... 5 of 14
+ ! Warning: 1 edge(s) not estimable (in some period every log odds ratio
+   has a Mantel-Haenszel sum below 2 effective counts: interaction too
+   strong or period too short) and not tested: EUR-DKK
+--------------------------------------------------------------------------------------------------------
+ Edges (sorted by p-value)
+--------------------------------------------------------------------------------------------------------
+   u    v          lambda_1999-2007  lambda_2010-2019  lambda_2020-2026   wald  df  p_value  q_bh
+   ---  ---------  ----------------  ----------------  ----------------  -----  --  -------  -----  ----
+   MXN  ZAR (rms)            +0.444            +0.897            +0.788  21.59   8  0.006    0.043  *
+   AUD  NZD (rms)            +1.950            +1.563            +2.212  20.85   8  0.008    0.043  *
+   KRW  SGD (rms)            +0.462            +0.642            +0.132  19.60   8  0.012    0.043  *
+   MXN  BRL (rms)            +1.230            +0.943            +0.738  19.03   8  0.015    0.043  *
+   SEK  NOK (rms)            +1.045            +1.252            +0.814  18.71   8  0.016    0.043  *
+   EUR  CHF (rms)            +1.581            +0.820            +0.677   6.41   2  0.041    0.088  .
+   INR  AUD (rms)            +0.611            +0.352            +0.903  14.67   8  0.066    0.122
+   NOK  JPY (rms)            +0.412            +0.557            +0.629   9.39   8  0.311    0.505
+   GBP  BRL (rms)            +0.460            +0.587            +0.495   7.32   8  0.503    0.726
+   EUR  INR (rms)            +0.621            +0.683            +0.857   2.90   4  0.574    0.747
+   GBP  KRW (rms)            +0.583            +0.361            +0.465   5.26   8  0.729    0.806
+   CHF  JPY (rms)            +0.879            +1.150            +0.972   5.13   8  0.744    0.806
+   SEK  DKK (rms)            +0.582            +0.643            +0.330   1.45   4  0.835    0.835
+   EUR  DKK (rms)               nan               nan               nan    nan   0  -        -      n.e.
+ Signif. codes (BH q): *** 0.001  ** 0.01  * 0.05  . 0.1
+ &gt; Reading: lambda_&lt;group&gt; is the conditional log odds ratio of the edge in
+   that period or group. For pairs with more than two states (marked rms)
+   there are (K_u-1)(K_v-1) log odds ratios; the table shows their root
+   mean square (a size, without sign) and the test uses all of them, so a
+   pair can change while its rms stays put (the full vectors are in
+   table['all_lambda_&lt;group&gt;']). The marginal distribution of every
+   variable and its dependence on the other neighbours may change between
+   periods; only the interaction is compared. A significant edge changed
+   its dependence, not only its frequency of states, PROVIDED that (i) the
+   conditioning set S contains every neighbour of u and v (an edge missed
+   by the graph can carry a marginal change into lambda), (ii) each period
+   is homogeneous (a split that does not fall where the change happens
+   mixes regimes) and (iii) the periods are long enough for the strata of
+   S. The global test is Simes' test on the edge p-values (valid when the
+   edge statistics are positively dependent). report(details=True) adds the
+   likelihood-ratio p-value that assumes independent rows.
+========================================================================================================
+</pre></div>
+</div>
+<p><img alt="dependence" src="../images/07_dependence_change.png" /></p>
+</section>
+<section id="bird-traits-ecology-and-evolution-independent-units">
+<h2>2. Bird traits, ecology and evolution (independent units)<a class="headerlink" href="#bird-traits-ecology-and-evolution-independent-units" title="Link to this heading">#</a></h2>
+<p>AVONET (Tobias et al. 2022): 10 906 species, eight body measurements, habitat, diet and lifestyle. Kipp’s distance is dropped (the hand-wing index is computed from it).</p>
+<p><img alt="data" src="../images/01_data.png" /></p>
+<p><img alt="graph" src="../images/03_graph.png" /></p>
+<p><strong>Songbirds against the other orders.</strong> The graph-change test of Cerqueira et al. rejects, but with the
+marginals held fixed none of the testable interactions differs between the clades: the difference between the
+graphs comes mostly from the distributions of the measurements (songbirds are almost all small).</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[birds_traits | mode FULL | tangara 0.5.0 | 2026-12-13T08:32:14]
+=========================================================================================================
+ tangara | Dependence change test (marginals held fixed)
+ H0: the interaction lambda of each edge is the same in every period/group;
+ marginals free
+=========================================================================================================
+ periods / groups ........ other orders: 4353 rows, Passeriformes: 6553 rows
+ edges tested ............ 26
+ conditioning set S ...... other neighbours of u and v
+ calibration ............. Wald test with block-bootstrap covariances (300
+                           replicates, blocks of 168 rows, within each period)
+ marginal shift (TV) ..... 0.599 (Wing) - absorbed by the nuisance terms
+ global test (Simes) ..... p 0.336    (any edge changed?)
+ changed edges (BH 5%) ... 0 of 26
+ ! Warning: 13 edge(s) not estimable (in some period every log odds ratio
+   has a Mantel-Haenszel sum below 2 effective counts: interaction too
+   strong or period too short) and not tested: BeakLength-Wing, BeakLength-
+   Habitat, BeakWidth-Wing, BeakWidth-Lifestyle, BeakDepth-Mass, Tarsus-
+   Mass, Tarsus-Lifestyle, Wing-HWI, Wing-Mass, HWI-Lifestyle, Mass-Diet,
+   Habitat-Lifestyle, Diet-Lifestyle
+---------------------------------------------------------------------------------------------------------
+ Edges (sorted by p-value)
+---------------------------------------------------------------------------------------------------------
+   u           v                lambda_other orders  lambda_Passeriformes  wald  df  p_value  q_bh
+   ----------  ---------------  -------------------  --------------------  ----  --  -------  -----  ----
+   Tarsus      Tail (rms)                    +0.323                +1.094  6.69   2  0.035    0.336
+   BeakDepth   Diet (rms)                    +0.964                +1.673  7.74   3  0.052    0.336
+   Tail        Lifestyle (rms)               +1.255                +0.504  1.97   1  0.160    0.694
+   BeakLength  Mass (rms)                    +0.687                +1.473  2.96   2  0.228    0.739
+   BeakWidth   BeakDepth (rms)               +1.859                +2.470  0.80   1  0.371    0.739
+   Habitat     Diet (rms)                    +1.610                +0.568  5.83   6  0.442    0.739
+   BeakLength  Tarsus (rms)                  +0.770                +0.820  1.55   2  0.461    0.739
+   HWI         Habitat (rms)                 +0.792                +0.787  3.51   4  0.477    0.739
+   BeakWidth   Tail (rms)                    +0.386                +0.239  1.34   2  0.511    0.739
+   Wing        Tail (rms)                    +1.674                +2.048  0.28   1  0.598    0.777
+   Tarsus      HWI (rms)                     +0.809                +0.963  0.09   1  0.764    0.837
+   BeakLength  Diet (rms)                    +0.669                +0.559  1.80   4  0.772    0.837
+   BeakLength  BeakDepth (rms)               +0.813                +0.891  0.03   2  0.987    0.987
+   BeakLength  Wing (rms)                       nan                   nan   nan   0  -        -      n.e.
+   BeakLength  Habitat (rms)                    nan                   nan   nan   0  -        -      n.e.
+   BeakWidth   Wing (rms)                       nan                   nan   nan   0  -        -      n.e.
+   BeakWidth   Lifestyle (rms)                  nan                   nan   nan   0  -        -      n.e.
+   BeakDepth   Mass (rms)                       nan                   nan   nan   0  -        -      n.e.
+   Tarsus      Mass (rms)                       nan                   nan   nan   0  -        -      n.e.
+   Tarsus      Lifestyle (rms)                  nan                   nan   nan   0  -        -      n.e.
+   Wing        HWI (rms)                        nan                   nan   nan   0  -        -      n.e.
+   Wing        Mass (rms)                       nan                   nan   nan   0  -        -      n.e.
+   HWI         Lifestyle (rms)                  nan                   nan   nan   0  -        -      n.e.
+   Mass        Diet (rms)                       nan                   nan   nan   0  -        -      n.e.
+   Habitat     Lifestyle (rms)                  nan                   nan   nan   0  -        -      n.e.
+   ... 1 more rows (see the DataFrame attribute for the full table)
+ Signif. codes (BH q): *** 0.001  ** 0.01  * 0.05  . 0.1
+ &gt; Reading: lambda_&lt;group&gt; is the conditional log odds ratio of the edge in
+   that period or group. For pairs with more than two states (marked rms)
+   there are (K_u-1)(K_v-1) log odds ratios; the table shows their root
+   mean square (a size, without sign) and the test uses all of them, so a
+   pair can change while its rms stays put (the full vectors are in
+   table['all_lambda_&lt;group&gt;']). The marginal distribution of every
+   variable and its dependence on the other neighbours may change between
+   periods; only the interaction is compared. A significant edge changed
+   its dependence, not only its frequency of states, PROVIDED that (i) the
+   conditioning set S contains every neighbour of u and v (an edge missed
+   by the graph can carry a marginal change into lambda), (ii) each period
+   is homogeneous (a split that does not fall where the change happens
+   mixes regimes) and (iii) the periods are long enough for the strata of
+   S. The global test is Simes' test on the edge p-values (valid when the
+   edge statistics are positively dependent). report(details=True) adds the
+   likelihood-ratio p-value that assumes independent rows.
+=========================================================================================================
+</pre></div>
+</div>
+<p><strong>Graph between species.</strong> Each species is linked to its mutual nearest neighbours in body measurements:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[birds_traits | mode FULL | tangara 0.5.0 | 2026-12-13T08:32:14]
+===============================================================================================
+ tangara | Graph between units
+ nodes = units, edge = covariate profiles among each other's k nearest
+ (mutual rule)
+===============================================================================================
+ units ................... 10906
+ covariates .............. 8: BeakLength, BeakWidth, BeakDepth, Tarsus, Wing,
+                           HWI, Tail, Mass
+ distance ................ euclidean on zscore-standardised covariates
+ k (neighbours) .......... 3  (chosen by min)
+ edges ................... 9626
+ degree .................. mean 1.77, max 3, isolated 1486
+-----------------------------------------------------------------------------------------------
+ Choice of k: leave-one-out reconstruction error E(k)
+-----------------------------------------------------------------------------------------------
+   metric       k   error        se
+   -----------  -  ------  --------
+   euclidean    3  0.0131  3.01e-04
+   manhattan    3  0.0145  4.67e-04
+   mahalanobis  4  0.0292  6.77e-04
+ &gt; Reading: best k and minimum error for each distance (see the note below
+   on comparing distances).
+  E(k) for the chosen distance (euclidean):
+    k   error        se  chosen
+   --  ------  --------  ------
+    1  0.0171  2.75e-04
+    2  0.0137  2.71e-04
+    3  0.0131  3.01e-04  &lt;--
+    4  0.0131  3.22e-04
+    5  0.0138  4.25e-04
+    7  0.0166    0.0012
+    9  0.0193    0.0021
+   12  0.0228    0.0031
+   15  0.0258    0.0037
+   20  0.0298    0.0045
+   26  0.0336    0.0052
+   35  0.0380    0.0058
+   46  0.0423    0.0062
+   60  0.0468    0.0066
+ &gt; Reading: E(k) measures how well the k nearest units reconstruct each
+   unit's standardised covariates. It is computed in standardised Euclidean
+   space, so it favours the Euclidean distance when distances are compared;
+   choose the distance on substantive grounds when they differ little. E(k)
+   always has a minimum, even without group structure: use stability() and
+   the comparisons below to judge whether the neighbourhoods are
+   meaningful.
+-----------------------------------------------------------------------------------------------
+ Stability
+-----------------------------------------------------------------------------------------------
+ scheme .................. features (50 replicates)
+ mean Jaccard ............ 0.252
+ share of edges, support&gt;=0.7 .. 17.0%
+ ! Warning: low stability (mean Jaccard 0.25): many individual edges would
+   change with slightly different covariates; interpret groups of edges
+   (communities, homophily), not single links.
+-----------------------------------------------------------------------------------------------
+ Comparison with external structure
+-----------------------------------------------------------------------------------------------
+   structure           test               observed  expected  ratio    extra      p-value
+   ------------------  -----------------  --------  --------  -------  ---------  ---------  --
+   order               homophily             0.973  0.373     2.611    r = 0.957  &lt;= 0.0010  **
+   family              homophily             0.768  0.016     48.388   r = 0.764  &lt;= 0.0010  **
+   genus               homophily             0.526  0.001     367.079  r = 0.525  &lt;= 0.0010  **
+   habitat             homophily             0.678  0.403     1.685    r = 0.466  &lt;= 0.0010  **
+   diet niche          homophily             0.788  0.288     2.740    r = 0.704  &lt;= 0.0010  **
+   lifestyle           homophily             0.822  0.417     1.973    r = 0.696  &lt;= 0.0010  **
+   taxonomic distance  Mantel (spearman)     0.553  -         -        n = 2000   &lt;= 0.0010  **
+ &gt; Reading: homophily: share of edges joining units with the same label;
+   ratio &gt; 1 means neighbours share the label more often than under random
+   relabelling (p-value); r is Newman's assortativity (0 = none, 1 = edges
+   only within labels). Mantel: rank correlation between covariate distance
+   and the external distance over all pairs (a global, large-scale
+   association).
+===============================================================================================
+</pre></div>
+</div>
+<p><img alt="species" src="../images/05_species_graph.png" /></p>
+<p>Morphological neighbours follow evolution (97% of edges within an order, 77% within a family) far more than ecology. Cross-order links include hawks–falcons and hawks–owls.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[birds_traits | mode FULL | tangara 0.5.0 | 2026-12-13T08:32:14]
+==============================================================================================
+ tangara | Links between different orders (cross-order morphological neighbours)
+ 261 of 9626 edges (2.7%) join species of different orders
+==============================================================================================
+----------------------------------------------------------------------------------------------
+ Most similar cross-order pairs
+----------------------------------------------------------------------------------------------
+   u                        order_u          v                         order_v        distance
+   -----------------------  ---------------  ------------------------  -------------  --------
+   Saltator_coerulescens    Passeriformes    Trachyphonus_vaillantii   Piciformes        0.223
+   Oriolus_xanthornus       Passeriformes    Dendrocopos_himalayensis  Piciformes        0.230
+   Megabyas_flammulatus     Passeriformes    Veniliornis_lignarius     Piciformes        0.231
+   Oriolus_xanthornus       Passeriformes    Leuconotopicus_villosus   Piciformes        0.240
+   Edolisoma_dispar         Passeriformes    Dendrocopos_major         Piciformes        0.244
+   Butastur_rufipennis      Accipitriformes  Phalcoboenus_chimango     Falconiformes     0.249
+   Oriolus_larvatus         Passeriformes    Melanerpes_formicivorus   Piciformes        0.252
+   Oriolus_phaeochromus     Passeriformes    Dinopium_rafflesii        Piciformes        0.257
+   Oriolus_traillii         Passeriformes    Chrysophlegma_mentale     Piciformes        0.258
+   Prionochilus_olivaceus   Passeriformes    Picumnus_squamulatus      Piciformes        0.270
+   Oriolus_auratus          Passeriformes    Dendrocopos_major         Piciformes        0.272
+   Saltator_olivascens      Passeriformes    Trachyphonus_vaillantii   Piciformes        0.272
+   Morococcyx_erythropygus  Cuculiformes     Garrulax_sannio           Passeriformes     0.275
+   Prionochilus_maculatus   Passeriformes    Picumnus_castelnau        Piciformes        0.276
+   Lepidothrix_iris         Passeriformes    Pogoniulus_coryphaea      Piciformes        0.278
+----------------------------------------------------------------------------------------------
+ Order pairs with most cross-order links
+----------------------------------------------------------------------------------------------
+   orders                               edges
+   -----------------------------------  -----
+   Passeriformes &amp; Piciformes              77
+   Cuculiformes &amp; Passeriformes            32
+   Accipitriformes &amp; Falconiformes         19
+   Accipitriformes &amp; Strigiformes          18
+   Charadriiformes &amp; Gruiformes            11
+   Ciconiiformes &amp; Pelecaniformes          10
+   Charadriiformes &amp; Procellariiformes      8
+   Columbiformes &amp; Passeriformes            6
+   Passeriformes &amp; Strigiformes             6
+   Accipitriformes &amp; Cathartiformes         5
+ raptor links ............ hawks-falcons 19, hawks-owls 18, falcons-owls 3
+ swift-swallow links ..... 0 (Apodidae-Hirundinidae)
+ &gt; Reading: pairs of species from different orders whose body measurements
+   are mutual nearest neighbours. The most frequent order pairs are
+   Passeriformes &amp; Piciformes, Cuculiformes &amp; Passeriformes,
+   Accipitriformes &amp; Falconiformes. Known convergences found among them:
+   hawks-falcons, hawks-owls, falcons-owls. Swifts and swallows, a classic
+   convergence in flight style, are not linked in this graph: a graph built
+   from these eight measurements does not capture every convergence.
+   Similar measurements alone do not prove convergent evolution: that needs
+   a phylogenetic analysis showing that the similarity arose independently.
+==============================================================================================
+</pre></div>
+</div>
+</section>
+<section id="do-communities-with-similar-profiles-sit-together-geostatistics">
+<h2>3. Do communities with similar profiles sit together? (geostatistics)<a class="headerlink" href="#do-communities-with-similar-profiles-sit-together-geostatistics" title="Link to this heading">#</a></h2>
+<p>20 323 Californian block groups (1990 census), six socio-economic covariates; the graph of similar profiles is built without using location and then compared with the map.</p>
+<p><img alt="maps" src="../images/01_maps.png" /></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[california_communities | mode FULL | tangara 0.5.0 | 2026-12-13T08:13:32]
+==============================================================================
+ tangara | Can a block group be approximated by its neighbours?
+ share of variance (R2) of each covariate recovered by the mean of 8
+ neighbours
+==============================================================================
+   covariate             geographic  profile
+   --------------------  ----------  -------
+   median_income              0.586    0.978
+   median_house_value         0.826    0.979
+   housing_median_age         0.555    0.982
+   rooms_per_household        0.532    0.983
+   bedrooms_per_room          0.523    0.984
+   people_per_household       0.497    0.986
+ best geographic k ....... 8 (error 0.472)
+ profile neighbours ...... k = 5 (error 0.019)
+ &gt; Reading: the profile neighbours are an upper bound (they are chosen to
+   be similar). Geographic neighbours recover between 50%
+   (people_per_household) and 83% (median_house_value) of the variance: the
+   map approximates a community's profile well for the best-recovered
+   covariates and only partly for the others.
+==============================================================================
+</pre></div>
+</div>
+<p><img alt="correlogram" src="../images/04_correlogram.png" /></p>
+<p><img alt="communities" src="../images/06_communities_map.png" /></p>
+<p>Geographic neighbours recover 50–83% of the variance of each covariate (house value best). Communities found only from covariates occupy contiguous regions (30% of geographic-neighbour pairs share a community against 4% at random). Similarity is local: Moran’s I falls from 0.85 at about 1 km to 0.62 at about 10 km for house value.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="methods/outputs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Reports, figures, seeds and export</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="theory.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Theory</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-currencies-move-together-time-series">1. Which currencies move together? (time series)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bird-traits-ecology-and-evolution-independent-units">2. Bird traits, ecology and evolution (independent units)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-communities-with-similar-profiles-sit-together-geostatistics">3. Do communities with similar profiles sit together? (geostatistics)</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Marcos Salvador.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

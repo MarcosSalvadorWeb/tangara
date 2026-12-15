@@ -1,0 +1,38 @@
+==============================================================================
+ tangara | Interaction test: Ana - Bruno
+ H0: u and v are conditionally independent given S (lambda = 0), log-linear
+ model [uS][vS][uv]
+==============================================================================
+ conditioning set S ...... Carla
+ observations ............ 3000
+ states .................. Ana: 2, Bruno: 2
+ rows treated as ......... serially dependent (bootstrap and permutation
+                           blocks of 98 rows)
+------------------------------------------------------------------------------
+ Tests
+------------------------------------------------------------------------------
+   test                             statistic  df  p-value
+   -------------------------------  ---------  --  ---------  ---
+   LR G2 (chi-square, indep. rows)     260.80  1   < 0.001    ***
+   block permutation within S          260.80  -   <= 0.0010  **
+   Wald, bootstrap covariance           71.37  1   < 0.001    ***
+ conclusion based on ..... bootstrap Wald (p < 0.001)
+ CMI (nats) .............. 0.0436
+------------------------------------------------------------------------------
+ Interaction lambda (conditional log odds ratio; reference Ana = 0, Bruno = 0)
+------------------------------------------------------------------------------
+   Ana  Bruno  lambda  odds ratio  95% CI low  95% CI high
+   ---  -----  ------  ----------  ----------  -----------
+   1    1       1.620        5.05       1.244        1.996
+ > Reading: lambda is the log odds ratio between Ana and Bruno inside each
+   stratum of S (the model takes it equal in every stratum, as in a
+   pairwise MRF): lambda > 0 means the two tend to take the given states
+   together, < 0 that they avoid each other, 0 no direct interaction. The
+   interval is lambda +- 1.96 standard errors from a circular block
+   bootstrap (200 replicates). Using the bootstrap Wald p-value, the
+   interaction is significant: this edge carries dependence that the other
+   neighbours do not explain. The chi-square p-value assumes independent
+   rows and is too small under serial dependence, and the block permutation
+   within strata can also be somewhat liberal; both are shown for reference
+   only.
+==============================================================================

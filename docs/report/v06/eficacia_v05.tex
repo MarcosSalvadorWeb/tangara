@@ -1,0 +1,115 @@
+% ---------------------------------------------------------------------------------------------
+\section{Interações e mudança de dependência}\label{sec:interacoes}
+
+\subsection{O teste de uma interação (S9)}
+
+Simulamos o modelo de Potts binário do estudo S1 ($p=8$, acoplamento $J=0{,}8$, portanto $\lambda=2J=1{,}6$ em
+cada aresta, metade das variáveis atualizada por passo) e testamos dois pares, sempre com o grafo verdadeiro
+para definir $S$: um par \emph{sem} aresta ($\lambda=0$, tamanho) e um par com aresta (poder e cobertura).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Teste de interação: média e desvio-padrão de $\hat\lambda$, taxas de rejeição a 5\% (Wald com
+covariância bootstrap, permutação em blocos quando disponível e qui-quadrado) e cobertura do intervalo de
+95\%.}\label{tab:s9}
+\begin{adjustbox}{max width=\linewidth}\input{gen/tab_s9.tex}\end{adjustbox}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} Para o par sem aresta, o teste de Wald com covariância bootstrap em blocos, que o pacote usa
+para decidir em séries temporais, rejeita no máximo \SNineWaldMax{} das vezes em 50 réplicas (erro de Monte
+Carlo de cerca de 0,03); com 300 réplicas, a revisão teórica obteve 6,3\% com $n=4000$, e a versão 0.6 corrigiu o
+comprimento de bloco (estudo S9b, Seção~\ref{sec:v06}). A permutação em blocos dentro dos
+estratos de $S$ chega a \SNinePermMax{} e o qui-quadrado, que ignora a dependência serial, a \SNineChiMax: por
+isso ambos aparecem no relatório só como referência. (Uma primeira versão decidia pela permutação; esta
+simulação mostrou que ela era um pouco liberal com $n$ grande.) A cobertura do intervalo
+$\hat\lambda\pm1{,}96\,\widehat{\mathrm{ep}}$ fica entre \SNineCoverMin{} e \SNineCoverMax; o intervalo de
+percentis do bootstrap em blocos, usado antes, cobria só cerca de 80\% com $n=4000$. O estimador de
+Mantel--Haenszel fica próximo do valor verdadeiro $1{,}6$ (\SNineLamBig{} no maior $n$).
+\end{reading}
+
+\subsection{Mudança de dependência com marginais livres (S8)}
+
+Dois períodos de 1500 observações do mesmo modelo, em quatro cenários: nada muda; nada muda, mas os períodos
+têm 300 e 2700 observações; só as marginais mudam (os campos externos de dois nós de grau 3 passam a favorecer
+um dos estados, $h=\pm0{,}8$); uma interação muda ($J_{23}$ cai de $0{,}8$ para $0{,}1$). Comparamos o teste de
+mudança de dependência, com o grafo verdadeiro, com o grafo estimado dos dados e com o grafo verdadeiro sem a
+aresta x0--x4 (que liga os dois nós cujas marginais mudam), com o teste $W$ de Cerqueira aplicado a 10 janelas
+por período.
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Taxas de rejeição a 5\% em \SEightReps{} réplicas. ``Global'': teste global de Simes ou $W$;
+``alguma aresta'': alguma aresta com $q<0{,}05$ (ou $D_J$ para $W$); ``por aresta'': fração média de arestas com
+$p<0{,}05$; ``aresta mudada'': rejeição para a aresta cuja interação mudou; VT: maior variação total entre as
+marginais dos períodos.}\label{tab:s8}
+\begin{adjustbox}{max width=\linewidth}\input{gen/tab_s8.tex}\end{adjustbox}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} O resultado principal está na última linha da tabela: quando \emph{uma} interação muda, o novo
+teste a detecta em \SEightPow{} das réplicas com o grafo verdadeiro e \SEightPowEst{} com o grafo estimado,
+enquanto o teste $W$ sobre grafos de janelas rejeita só \SEightPowW{} das vezes. Comparar o parâmetro que
+carrega a dependência é muito mais poderoso que comparar grafos estimados. Quando só as marginais mudam (campos
+de $\pm0{,}8$ em dois nós, variação total de cerca de 0,15), o teste rejeita \SEightMargDep{} das vezes com o
+grafo verdadeiro, \SEightMargDepEst{} com o estimado e \SEightMargMiss{} com o grafo sem a aresta x0--x4. Neste
+desenho a mudança de marginais também não afetou o teste $W$ (\SEightMargW), de modo que o estudo não mostra a
+vantagem do novo teste nesse cenário; o estudo do revisor R1, com um vizinho comum omitido e um campo mais forte,
+mostrou o vazamento esperado (17\%), que a documentação descreve. Quando nada muda, o teste global de Simes
+rejeita \SEightNullDep{} das vezes e \SEightUneqDep{} com períodos de 300 e 2700 observações; com 50 réplicas o
+erro de Monte Carlo é de cerca de 0,04, mas a taxa por aresta (5--8\%) sugere que o Wald com bootstrap é
+ligeiramente liberal com 1500 observações por período. Como o teste de Simes rejeita exatamente quando alguma
+aresta tem $q<0{,}05$, as colunas ``global'' e ``alguma aresta'' coincidem por construção; a taxa sob $H_0$ vem
+do Wald ligeiramente liberal, corrigido na versão 0.6 (S8b).
+\end{reading}
+
+% ---------------------------------------------------------------------------------------------
+\section{Comunidades (S11)}\label{sec:com}
+
+Um grafo de 15 variáveis em três blocos de 5 (probabilidade de aresta 0,6 dentro e 0,04 entre os blocos),
+modelo de Potts binário com $J=0{,}8$. Para cada $n$, estimamos o grafo, encontramos as comunidades e as
+comparamos com os blocos verdadeiros.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Recuperação de comunidades: Jaccard entre o grafo estimado e o verdadeiro, índice de Rand ajustado
+(ARI) com os blocos, proporção de réplicas com três comunidades, modularidade média e taxa de rejeição do teste
+de modularidade (49 grafos religados).}\label{tab:s11}
+\begin{adjustbox}{max width=\linewidth}\input{gen/tab_s11.tex}\end{adjustbox}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} O ARI sobe de \SElevenAriSmall{} para \SElevenAriBig{} à medida que o grafo é estimado com
+mais precisão: as comunidades herdam a qualidade do grafo. O teste de
+modularidade contra grafos com os mesmos graus rejeita em \SElevenRejBig{} das réplicas no maior $n$. A revisão
+teórica mostrou que o grafo plantado (uma única realização, 20 arestas) é pouco modular: mesmo o grafo verdadeiro
+não rejeita ($p\approx0{,}13$; ARI 0,70 com os blocos), e em novos grafos plantados do mesmo tipo o teste deu $p$
+de 0,02 a 0,06. O estudo não separa o tamanho do grafo da fraqueza do desenho; a falta de rejeição não prova
+ausência de blocos.
+\end{reading}
+
+% ---------------------------------------------------------------------------------------------
+\section{Velocidade (S10)}\label{sec:speed}
+
+A Tabela~\ref{tab:s10} e a Figura~\ref{fig:speed} comparam o fluxo de trabalho principal nas versões 0.4 e 0.5
+(mesma máquina, dois núcleos, melhor de duas execuções).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figs/ef_speed.pdf}
+\caption{Tempo das tarefas principais nas versões 0.4 e 0.5.}\label{fig:speed}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Segundos por tarefa e ganho em relação à versão 0.4.}\label{tab:s10}
+\begin{adjustbox}{max width=\linewidth}\input{gen/tab_s10.tex}\end{adjustbox}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} O fluxo completo caiu de \STenTotOld{} s para \STenTotOne{} s com um processo
+(\STenGainOne{} vezes mais rápido) e \STenTotTwo{} s com dois (\STenGainTwo{} vezes). O maior ganho está no
+ajuste da penalização, que reaproveita os caminhos de vizinhanças entre valores de $c$, e nos testes de
+permutação vetorizados. O paralelismo rende quase o número de núcleos nas tarefas com muitas réplicas
+independentes (bootstrap, convergência) e menos nas tarefas curtas, em que o custo de iniciar os processos pesa.
+\end{reading}

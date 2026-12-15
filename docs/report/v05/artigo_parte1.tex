@@ -1,0 +1,366 @@
+% ---------------------------------------------------------------------------------------------
+\section{Introdução}\label{sec:intro}
+
+Em muitos problemas aplicados queremos saber \emph{quem depende diretamente de quem}: quais
+moedas se movem juntas depois de descontado o mercado, quais medidas corporais de aves estão
+ligadas mesmo após levar em conta todas as outras, quais regiões de canais de EEG interagem.
+Os campos aleatórios de Markov (\emph{Markov random fields}, MRF) discretos respondem a essa
+pergunta por meio de um grafo: há uma aresta entre duas variáveis quando elas são
+\emph{condicionalmente dependentes} dadas todas as demais.
+
+O pacote \pkg{tangara} implementa, em Python, a estimação desse grafo a partir de dados
+discretos --- possivelmente uma série temporal --- seguindo os critérios de verossimilhança
+penalizada de \citet{leonardi2023structure} e o estimador global de \citet{leonardi2023psi},
+consistente sob condições de $\psi$-mixing. Em torno do estimador o pacote oferece o que um
+pesquisador precisa para usar o resultado com segurança:
+\begin{enumerate}[label=(\roman*)]
+  \item diagnósticos de dependência temporal e de mistura;
+  \item escolha da penalização por validação cruzada temporal;
+  \item validação do grafo por bootstrap em blocos (concordância de Jaccard), testes de
+        permutação condicionais por aresta e curvas de convergência;
+  \item testes de mudança do grafo ao longo do tempo, baseados na estatística de
+        \citet{cerqueira2017test} para amostras de grafos;
+  \item grafos \emph{entre unidades} (indivíduos, espécies, regiões) construídos a partir de
+        covariáveis, com testes de comparação com estruturas externas (taxonomia, mapa);
+  \item \textbf{(novo na versão 0.5)} a interação de cada aresta (log da razão de chances condicional) com
+        testes próprios, e um teste de mudança da dependência com as marginais fixas;
+  \item \textbf{(novo na versão 0.5)} comunidades de variáveis ou de unidades sobre o grafo estimado;
+  \item \textbf{(novo na versão 0.5)} execução em paralelo com barras de progresso, cálculos reaproveitados
+        entre ajustes e uma paleta de cores de aves brasileiras.
+\end{enumerate}
+
+Até a versão 0.4 o pacote se chamava \pkg{mrfselect}. O novo nome vem do gênero \emph{Tangara}, da
+saíra-sete-cores, uma das aves que inspiram a paleta de cores (Seção~\ref{sec:paleta}).
+
+Este artigo descreve o pacote (Seções~\ref{sec:modelo}--\ref{sec:pacote}), aplica-o a três
+conjuntos de dados públicos como faria um pesquisador da área (Seções~\ref{sec:fx}--\ref{sec:ca})
+e discute limitações e próximos passos (Seção~\ref{sec:discussao}). Um relatório separado
+\citep{tangara_eficacia} traz os estudos de simulação de eficácia e convergência e o parecer do
+conselho de revisores que avaliou esta versão.
+
+% ---------------------------------------------------------------------------------------------
+\section{Modelo e notação}\label{sec:modelo}
+
+Seja $V=\{1,\dots,p\}$ um conjunto de variáveis. Cada variável $v$ assume valores num conjunto
+finito $A_v$ com $|A_v|$ estados. Observamos $X_1,\dots,X_n$, com $X_t=(X^1_t,\dots,X^p_t)$; o índice
+$t$ é o tempo (séries temporais) ou o número da unidade (dados independentes). Para
+$W\subset V$ escrevemos $X^W_t$ para o subvetor correspondente e $|A_W|=\prod_{u\in W}|A_u|$ para o
+número de configurações de $X^W$. A Tabela~\ref{tab:notacao} resume a notação.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Notação usada no artigo.}\label{tab:notacao}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Símbolo & Significado \\
+\midrule
+$V=\{1,\dots,p\}$ & variáveis (nós do grafo) \\
+$A_v$, $|A_v|$ & estados da variável $v$ e seu número \\
+$N(v)$ & vizinhança de $v$ no grafo $G$ \\
+$|A_W|=\prod_{u\in W}|A_u|$ & número de configurações das variáveis em $W$ \\
+$N_n(a,w)$ & número de observações com $X^v_t=a$ e $X^W_t=w$ \\
+$\hat p(a\mid w)=N_n(a,w)/N_n(w)$ & probabilidade condicional empírica \\
+$\bar g_{ij}$ & proporção de grafos de uma amostra que contêm a aresta $ij$ \\
+$J(G,H)$ & índice de Jaccard entre os conjuntos de arestas \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{definition}{Grafo de Markov}{markov}
+O grafo $G=(V,E)$ é o grafo de Markov do processo se, para todo $v\in V$, todo estado $a$ e todo $t$,
+\[
+\Prob\bigl(X^v_t=a \mid X^{V\setminus\{v\}}_t\bigr)=\Prob\bigl(X^v_t=a \mid X^{N(v)}_t\bigr),
+\]
+sendo $N(v)$ o menor conjunto com essa propriedade. Uma aresta $u-v$ significa $u\in N(v)$
+(equivalentemente, $v\in N(u)$): conhecer $X^u$ muda a distribuição de $X^v$ mesmo depois de conhecidas
+todas as outras variáveis.
+\end{definition}
+
+\begin{definition}{Pseudo-verossimilhança}{pseudo}
+Para um grafo candidato $G$ com vizinhanças $N(v)$,
+\[
+\log \hat L(G)=\sum_{v\in V}\sum_{t=1}^{n}\log \hat p\bigl(X^v_t\mid X^{N(v)}_t\bigr).
+\]
+É a soma, sobre as variáveis, do logaritmo da probabilidade estimada do estado observado dados os vizinhos.
+\end{definition}
+
+% ---------------------------------------------------------------------------------------------
+\section{Estimação do grafo}\label{sec:estimacao}
+
+\subsection{Estimador global}
+
+\begin{definition}{Estimador global \citep{leonardi2023psi}}{global}
+\[
+\Ghat=\argmax_{G}\Bigl\{\log\hat L(G)-c\,\log n\sum_{v\in V}|A_{N(v)}|\Bigr\}.
+\]
+A penalização conta as probabilidades condicionais livres: mais vizinhos implicam mais
+configurações e maior penalização. A busca é gulosa sobre inclusões e remoções de arestas (ou por
+recozimento simulado), a partir do grafo por nó com regra OU.
+\end{definition}
+
+\begin{theorem}{Consistência \citep[Teorema 4]{leonardi2023psi}, versão informal}{consist}
+Se o processo é estacionário, satisfaz a propriedade de interseção de Markov e é $\psi$-mixing com
+$\psi(\ell)=O(\ell^{-(1+\varepsilon)})$ para algum $\varepsilon>0$, então, para qualquer constante
+$c>0$, $\Prob(\Ghat=G)\to1$ quando $n\to\infty$.
+\end{theorem}
+
+\begin{remark}{Amostras finitas}{finite}
+O teorema vale para qualquer $c>0$, mas em amostras finitas o valor de $c$ que recupera o grafo depende
+da dependência serial: nos nossos estudos, cerca de $0{,}5$--$1$ para a rede social binária e cerca de $2$
+para o exemplo tipo EEG, que mistura devagar \citep{tangara_eficacia}. Por isso o pacote escolhe $c$ por
+validação cruzada. O valor de $c$ não é comparável entre métodos: a penalização global conta
+$|A_{N(v)}|$ e a por nó, $|A_W|(|A_v|-1)$.
+\end{remark}
+
+\subsection{Estimador por nó e seleção gulosa}
+
+O estimador por nó \citep{leonardi2023structure} escolhe, para cada $v$,
+$\Nhat(v)=\argmax_W\{\log\hat L_v(W)-c\,|A_W|(|A_v|-1)\log n\}$ e combina as vizinhanças pela regra E
+($u\in\Nhat(v)$ \emph{e} $v\in\Nhat(u)$) ou OU (\emph{ou}). A seleção gulosa por influência
+condicional, inspirada no algoritmo de \citet{bresler2015} implementado no pacote R \pkg{mrfse} \citep{carvalho2024mrfse}, inclui vizinhos enquanto a
+informação mútua condicional for significativa; é a mais rápida, mas perde arestas fracas.
+
+\subsection{Escolha da penalização}
+
+Com \code{fit\_graph(X, tune=True)}, o grafo é estimado na parte de treino de cada dobra para cada
+valor de $c$ numa grade, e a pseudo-log-verossimilhança é avaliada na parte de teste. A dobra é temporal
+(janela expansiva) para séries temporais e aleatória para dados independentes. A regra
+\code{"one\_se"} escolhe o grafo mais esparso a um erro-padrão do melhor escore. O relatório avisa
+quando o melhor valor está na borda da grade.
+
+% ---------------------------------------------------------------------------------------------
+\section{Diagnósticos temporais e de mistura}\label{sec:temporal}
+
+A função \code{analyze\_temporal} reúne, para cada variável, a autocorrelação com bandas de
+Bartlett, o teste de Ljung--Box \citep{ljung1978} sobre os códigos e sobre o afastamento do estado
+mediano $|x-\mathrm{med}(x)|$ (que detecta agrupamento de volatilidade), o teste de sequências, a ordem
+de Markov por razão de verossimilhanças e BIC, o tamanho de bloco automático de
+\citet{politis2004block} e o decaimento dos coeficientes de mistura.
+
+\begin{definition}{Coeficiente de $\psi$-mixing}{psi}
+\[
+\psi(\ell)=\sup\left|\frac{\Prob(\text{evento futuro}\mid\text{evento passado})}{\Prob(\text{evento futuro})}-1\right|,
+\]
+com o supremo sobre eventos do passado até $t$ e do futuro a partir de $t+\ell$. O pacote estima
+$\hat\psi(\ell)$ para cada variável, compara-o com um piso de ruído por permutação e ajusta
+$\hat\psi(\ell)\approx C\rho^{\ell}$.
+\end{definition}
+
+\begin{remark}{O que o diagnóstico mostra}{psiremark}
+Um $\hat\psi$ marginal que decai não \emph{prova} a condição do Teorema~\ref{thm:consist}: ela se refere ao
+processo conjunto, e o teorema exige também estacionariedade e a propriedade de interseção. O diagnóstico
+detecta, isso sim, variáveis cuja dependência decai devagar demais para ser compatível com a condição.
+\end{remark}
+
+% ---------------------------------------------------------------------------------------------
+\section{Validação do grafo}\label{sec:validacao}
+
+\paragraph{Concordância por bootstrap.} O grafo é reestimado em $B$ reamostras e comparado com o grafo
+original pelo índice de Jaccard $J(G,H)=|E_G\cap E_H|/|E_G\cup E_H|$. Os esquemas são: blocos móveis,
+circulares e estacionário \citep{politis1994stationary} para séries temporais; iid para dados
+independentes; e \emph{por grupos} (por exemplo, famílias de espécies), quando as linhas dentro de um grupo
+são dependentes. O relatório separa as duas causas de um Jaccard baixo: arestas de referência perdidas e
+arestas extras.
+
+\paragraph{Teste de permutação por aresta.} Para a aresta $u-v$, com $S=N(v)\setminus\{u\}$, a estatística é
+a informação mútua condicional
+\[
+I(X^u;X^v\mid X^S)=\sum_{a,b,s}\hat p(a,b,s)\log\frac{\hat p(a,b\mid s)}{\hat p(a\mid s)\,\hat p(b\mid s)}.
+\]
+Sob $H_0\colon X^u\perp X^v\mid X^S$, permuta-se $X^u$ dentro dos estratos de $X^S$, em blocos de observações
+consecutivas para séries temporais. Cada aresta é testada nas duas direções (Bonferroni), com ajustes de
+Holm e Benjamini--Hochberg. Como testar arestas escolhidas nos mesmos dados é otimista, a opção
+\code{split=True} estima o grafo em metade dos dados e testa na outra metade.
+
+\paragraph{Convergência.} \code{convergence\_curve} reestima o grafo em subamostras de tamanho
+crescente $m$ e acompanha o Jaccard com o grafo completo.
+
+% ---------------------------------------------------------------------------------------------
+\section{Mudança do grafo ao longo do tempo}\label{sec:mudanca}
+
+\citet{cerqueira2017test} propuseram testar se duas \emph{amostras de grafos} vêm da mesma distribuição. Usamos
+essa ideia para séries temporais: dividimos a série em janelas consecutivas e disjuntas (opcionalmente
+separadas por um intervalo), estimamos um grafo por janela com a \emph{mesma} penalização e comparamos os
+grafos de dois períodos.
+
+\begin{definition}{Grafo médio e estatísticas de comparação}{change}
+Para uma amostra de grafos $g^1,\dots,g^m$, o grafo médio é $\bar g_{ij}=\frac1m\sum_{k}g^k_{ij}$. Para duas
+amostras $A$ e $B$:
+\begin{align*}
+W &=\sum_{i<j}\bigl|\bar g^A_{ij}-\bar g^B_{ij}\bigr| \quad\text{\citep{cerqueira2017test}},\\
+M &=\max_{i<j}\bigl|\bar g^A_{ij}-\bar g^B_{ij}\bigr| \quad\text{(mudanças esparsas)},\\
+D_J &=\overline{J}_{\text{dentro}}-\overline{J}_{\text{entre}} \quad\text{(contraste de Jaccard)}.
+\end{align*}
+Para localizar a mudança numa sequência de $m$ janelas,
+$T(k)=\sqrt{k(m-k)/m}\,\sum_{i<j}|\bar g^{1:k}_{ij}-\bar g^{k+1:m}_{ij}|$ e $\hat k=\argmax_k T(k)$.
+\end{definition}
+
+\begin{theorem}{Exatidão do teste de permutação}{perm}
+Se, sob $H_0$, os $m_A+m_B$ grafos são permutáveis (por exemplo, independentes e identicamente
+distribuídos), o p-valor $p=(1+\#\{T^*\geq T\})/(1+B)$, com $T^*$ calculado em redivisões aleatórias,
+satisfaz $\Prob(p\leq\alpha)\leq\alpha$ para todo $\alpha$.
+\end{theorem}
+
+\begin{remark}{Janelas dependentes e marginais}{depwin}
+O Teorema~\ref{thm:perm} exige grafos de janelas permutáveis. Se o processo mistura devagar, janelas
+vizinhas produzem grafos parecidos e o teste usual fica liberal. O pacote mede isso
+(\code{window\_dependence}: Jaccard entre janelas vizinhas contra janelas distantes, \emph{dentro} de cada
+período, para que uma mudança verdadeira não pareça dependência) e, quando há dependência, usa um nulo que
+\emph{embaralha blocos} de janelas consecutivas, preservando a dependência de curto alcance entre janelas. Além disso, o teste
+compara grafos \emph{estimados}: se as distribuições marginais dos estados mudam entre períodos, o poder para
+detectar cada aresta muda e o teste pode rejeitar sem que a estrutura de dependência tenha mudado. O
+relatório mostra a maior distância de variação total entre as marginais dos grupos e avisa quando ela passa
+de $0{,}1$.
+\end{remark}
+
+\input{artigo_interacao.tex}
+
+% ---------------------------------------------------------------------------------------------
+\section{Grafos entre unidades}\label{sec:unidades}
+
+Na Seção~\ref{sec:estimacao}, os nós são variáveis. Aqui os nós são as \emph{unidades} (linhas): duas
+unidades são ligadas quando seus perfis de covariáveis são próximos.
+
+\begin{definition}{Grafos de $k$ vizinhos mais próximos}{knn}
+Com covariáveis padronizadas $z_i$ e uma distância $d$, seja $N_k(i)$ o conjunto das $k$ unidades mais
+próximas de $i$. No grafo \emph{mútuo}, $i\sim j$ se $j\in N_k(i)$ e $i\in N_k(j)$; no grafo \emph{união}, se
+$j\in N_k(i)$ ou $i\in N_k(j)$. O número de vizinhos minimiza o erro de reconstrução deixa-um-fora
+\[
+E(k)=\frac{1}{nd}\sum_{i=1}^{n}\Bigl\lVert z_i-\frac1k\sum_{j\in N_k(i)}z_j\Bigr\rVert^2 .
+\]
+\end{definition}
+
+O erro $E(k)$ é medido no espaço euclidiano padronizado e, por isso, favorece a distância euclidiana
+quando se comparam distâncias; ele tem sempre um mínimo, mesmo sem estrutura de grupos. A existência de
+estrutura é julgada pelas comparações com estruturas externas (Tabela~\ref{tab:comparacoes}) e pela
+estabilidade das arestas quando as covariáveis são reamostradas, à maneira do bootstrap de
+\citet{felsenstein1985} para filogenias.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Comparações de um grafo entre unidades com estruturas externas.}\label{tab:comparacoes}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+Método & Pergunta & Nulo \\
+\midrule
+Homofilia e assortatividade \citep{newman2003} & vizinhos têm o mesmo rótulo (ordem, hábitat)? & reetiquetagem aleatória \\
+Jaccard com QAP & o grafo coincide com outro grafo (por exemplo, espacial)? & reetiquetagem dos nós \\
+Teste de Mantel \citep{mantel1967} & distâncias de covariáveis acompanham distâncias externas? & permutação das unidades \\
+$I$ de Moran \citep{moran1950} & uma variável é parecida entre vizinhos? & permutação dos valores \\
+Comunidades de Louvain \citep{blondel2008} & grupos de perfis parecidos coincidem com rótulos? & ARI e NMI \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------------------------------
+\section{O pacote}\label{sec:pacote}
+
+\subsection{Arquitetura e interface}
+
+O pacote segue as convenções do \pkg{scikit-learn}: estimadores com \code{fit} e parâmetros
+inspecionáveis por \code{get\_params}, e divisores de validação cruzada compatíveis. Sobre eles há uma
+camada de funções de alto nível que devolvem \emph{objetos de resultado}. A Tabela~\ref{tab:api} resume a
+interface. Os nomes antigos (inclusive o do pacote, \pkg{mrfselect}) continuam funcionando como aliases.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Principais funções e objetos (versão 0.5).}\label{tab:api}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l X >{\ttfamily}l@{}}
+\toprule
+\textrm{Função} & Faz & \textrm{Devolve} \\
+\midrule
+prepare & dados brutos $\to$ códigos inteiros (quantis, categorias, ausentes) & (X, coding) \\
+analyze\_temporal & diagnósticos de dependência e mistura & TemporalAnalysis \\
+fit\_graph & grafo entre variáveis, com ajuste de $c$ opcional & GraphResult \\
+GraphResult.bootstrap & concordância de Jaccard por bootstrap & GraphBootstrapResult \\
+GraphResult.test\_edges & testes de permutação por aresta & EdgeTestResult \\
+GraphResult.scan\_change & varredura do ponto de mudança & GraphChangeScan \\
+GraphResult.test\_change & teste antes/depois de uma data & GraphChangeTest \\
+test\_graph\_change & teste com 2 ou mais amostras de grafos & GraphChangeTest \\
+GraphResult.test\_interaction & interação de uma aresta e seus testes & InteractionTest \\
+GraphResult.test\_dependence\_change & mudança das interações, marginais fixas & DependenceChangeTest \\
+GraphResult.communities & comunidades, modularidade, papéis & Communities \\
+fit\_unit\_graph & grafo entre unidades a partir de covariáveis & UnitGraph \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Saídas}
+
+Todo objeto de resultado imprime um relatório com a mesma estrutura: cabeçalho entre linhas de
+\code{=}, pares chave--valor alinhados, seções separadas por linhas de \code{-}, tabelas alinhadas (números
+à direita, texto à esquerda) e uma nota \emph{Reading} com a interpretação, calculada a partir dos
+resultados. O usuário escolhe se quer o gráfico:
+
+\begin{codebox}
+\begin{Verbatim}[fontsize=\small]
+result = tg.fit_graph(X, tune=True)
+print(result)                 # relatório
+result.report(plot=True)      # relatório + figura
+text = result.report(show=False)   # só o texto, para arquivos
+result.plot()                 # só a figura
+result.edges                  # os números, como DataFrame
+\end{Verbatim}
+\end{codebox}
+
+O Quadro~\ref{fig:saida} mostra a saída para o exemplo da rede social (12 pessoas, opiniões binárias,
+3000 instantes, grafo verdadeiro com 15 arestas).
+
+\begin{figure}[!htbp]
+\consolefile[\texttt{print(tg.fit\_graph(X, tune=True))} --- exemplo da rede social]{../../site/source/_static/generated/graph_social.txt}
+\caption{Relatório impresso por \code{fit\_graph}. As 15 arestas estimadas são exatamente as 15 arestas
+verdadeiras. \emph{LL drop}: perda de pseudo-log-verossimilhança ao remover a aresta; \emph{CMI}: informação
+mútua condicional por observação; \emph{assoc.}: correlação de postos condicional (sinal da associação).}
+\label{fig:saida}
+\end{figure}
+
+\subsection{Desempenho e execução em paralelo}\label{sec:desempenho}
+
+Ajustar a penalização por validação cruzada exige estimar o grafo para vários valores de $c$ em cada dobra. O
+caminho de vizinhanças (a melhor vizinhança de cada tamanho) e as pseudo-verossimilhanças de cada nó não
+dependem de $c$; desde a versão 0.5 eles ficam num cache e são reaproveitados entre ajustes nos mesmos dados.
+As tabelas de contingência passaram a usar códigos de 32 bits sobre os dados transpostos, e os testes de
+permutação calculam todas as permutações de um lote numa única contagem. Todo laço longo (réplicas de
+bootstrap, permutações, janelas, dobras) aceita \code{n\_jobs} e mostra uma barra de progresso:
+
+\begin{codebox}
+\begin{Verbatim}[fontsize=\small]
+result.bootstrap(n_boot=500, n_jobs=-1)          # todos os núcleos, com barra de progresso
+tg.set_config(n_jobs=-1, progress=True)           # padrão para a sessão
+\end{Verbatim}
+\end{codebox}
+
+Os números aleatórios são sorteados antes da divisão do trabalho (ou vêm de uma semente por tarefa), de modo
+que o resultado é o mesmo para qualquer número de processos. O relatório complementar compara os tempos das
+versões 0.4 e 0.5.
+
+\subsection{Saídas enxutas e detalhadas}
+
+Os relatórios padrão mostram os testes mais usados na literatura (Ljung--Box, $W$ de Cerqueira e contraste de
+Jaccard, testes de permutação com Benjamini--Hochberg). Os diagnósticos secundários (estatística $M$, p-valores
+por aresta, correção de Holm, ordem de Markov, cadeia conjunta, papéis de todos os nós) aparecem com
+\code{report(details=True)}.
+
+\subsection{Paleta de cores de aves brasileiras}\label{sec:paleta}
+
+Inspirada no pacote \pkg{fishualize} \citep{schiettekatte_fishualize}, que constrói escalas de cores a partir
+de peixes de recife, a paleta padrão do \pkg{tangara} vem de aves do Brasil (Figura~\ref{fig:paleta}). A paleta
+categórica tem oito posições em ordem fixa: arara-azul, tucano-toco, saíra-sete-cores, canário-da-terra,
+colhereiro, papagaio-verdadeiro, beija-flor-violeta e guará. A ordem e a luminosidade de cada cor foram
+verificadas com um validador de deficiência de visão de cores: posições vizinhas mantêm distância OKLab de pelo
+menos 8 sob protanopia e deuteranopia e de 15 para visão normal. Há ainda dez paletas por espécie e escalas
+sequenciais e divergentes para mapas de calor (\code{tg.show\_birds()}, \code{tg.use\_birds("tucano\_toco")}).
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=0.82\linewidth]{figs/bird_palettes.pdf}
+\caption{Paletas do \pkg{tangara}. As duas primeiras linhas são a paleta categórica (fundo claro e escuro); as
+seguintes, as paletas por espécie, as escalas sequenciais e as divergentes.}\label{fig:paleta}
+\end{figure}
+
+\subsection{Qualidade de software}
+
+O pacote tem \TESTS{} testes automáticos (incluindo a equivalência numérica com o código original da
+iniciação científica, comparações com \pkg{statsmodels} e \pkg{arch} e testes de regressão para cada falha
+encontrada pelo conselho de revisores) e passa no verificador de estilo \pkg{ruff}. A documentação é um site
+no estilo do \pkg{scikit-learn} (tema \pkg{pydata-sphinx-theme}), em inglês e português, com guia do usuário,
+referência da API gerada das docstrings, teoria, glossário e as aplicações deste artigo.

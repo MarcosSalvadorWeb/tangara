@@ -1,0 +1,736 @@
+\documentclass[11pt]{article}
+\usepackage{mrfstyle}
+\renewcommand{\mrfshorttitle}{tangara 0.6 --- manual de métodos}
+\input{gen/numbers_v06.tex}
+\begin{document}
+% ------------------------------------------------------------------ cover
+\begin{titlepage}
+\mrfcover{Manual de métodos}{tangara}{Todos os métodos do pacote: o que calculam, como são aproximados, em que se baseiam e por que funcionam}
+\begin{coverbody}
+\begin{tcolorbox}[enhanced,colback=ivory,colframe=forest,boxrule=0.6pt,arc=2pt,left=10pt,right=10pt,top=6pt,bottom=6pt,fontupper=\small]
+\textbf{\sffamily Como ler este manual.} Cada método tem a mesma estrutura: uma \emph{definição} com a fórmula exata
+que o código calcula; um quadro \emph{No pacote} com a função, os padrões e as aproximações numéricas; um quadro
+\emph{Por que é um bom método} com o fundamento teórico ou empírico e as condições em que ele vale; e, quando
+necessário, um quadro \emph{Cuidado} com as situações em que o método falha. As fórmulas foram conferidas, uma a
+uma, contra o código por dois revisores independentes (Seção~\ref{sec:revisao}). Os números de desempenho citados
+vêm do relatório de eficácia \citep{tangara_eficacia}.
+
+\medskip
+\textbf{\sffamily O que é o \pkg{tangara}.} Um pacote Python para estimar e analisar o \emph{grafo de dependência
+condicional} de variáveis discretas, possivelmente observadas ao longo do tempo: quais variáveis dependem
+diretamente umas das outras, quão forte é cada dependência, se ela mudou, e como o grafo se organiza.
+\end{tcolorbox}
+\end{coverbody}
+\vfill
+\begin{center}{\small\sffamily\color{mrfgray} Paletas de dados: aves do Brasil \quad·\quad Paleta institucional:
+\textcolor{deepteal}{\rule{8mm}{3mm}}\,\textcolor{forest}{\rule{8mm}{3mm}}\,\textcolor{ochre}{\rule{8mm}{3mm}}\,%
+\textcolor{coral}{\rule{8mm}{3mm}}\,\fcolorbox{mrfgray!40}{ivory}{\rule{0pt}{2.4mm}\hspace{6mm}}}\end{center}
+\mrfendcover
+\end{titlepage}
+
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+\newpage
+
+% =================================================================================================
+\section{Notação e visão geral}\label{sec:notacao}
+
+Observamos $n$ linhas $X_1,\dots,X_n$, cada uma um vetor $X_t=(X^v_t)_{v\in V}$ de $p=|V|$ variáveis discretas; a
+variável $v$ toma valores num alfabeto finito $A_v=\{0,\dots,K_v-1\}$. As linhas podem ser independentes (unidades)
+ou uma série temporal estacionária. Para $W\subseteq V$, $X^W$ é o subvetor e $A_W=\prod_{u\in W}A_u$, com
+$|A_W|=\prod_{u\in W}K_u$ configurações. $N_n(a,w)$ conta as linhas com $X^v=a$ e $X^W=w$, e
+$\hat p(a\mid w)=N_n(a,w)/N_n(w)$. Logaritmos são naturais.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{O fluxo de uma análise e as funções correspondentes.}\label{tab:fluxo}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm} X >{\ttfamily\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Etapa & Pergunta & \textrm{Funções} \\
+\midrule
+Entrada & a tabela está no formato certo? como codificar? & format\_data, check\_data, prepare \\
+Tempo & as linhas são dependentes? quão longe vai a dependência? & check\_mixing, analyze\_temporal, block\_lengths \\
+Estimação & quais variáveis dependem diretamente umas das outras? & fit\_graph (tune, adjust\_for) \\
+Validação & o grafo é estável? cada aresta é significativa? & bootstrap, convergence\_curve, test\_edges \\
+Interação & quão forte é uma dependência? mudou? & test\_interaction, test\_dependence\_change \\
+Mudança do grafo & o grafo mudou ao longo do tempo? & samples, test\_change, scan\_change \\
+Estrutura & quais nós e arestas organizam o grafo? & structure, communities \\
+Unidades & quais unidades se parecem? & fit\_unit\_graph \\
+Saída & relatórios, figuras, exportação & report, plot, save\_report, export \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =================================================================================================
+\section{Dados de entrada}\label{sec:entrada}
+
+\subsection{Formato e verificação}
+
+O pacote espera \emph{uma} tabela (\code{pandas.DataFrame}) com uma linha por observação, em ordem temporal quando
+houver tempo (o índice pode ser de datas), e uma coluna por variável, cada valor um \emph{estado discreto}: inteiro,
+texto, categoria ou booleano, sem valores ausentes.
+
+\begin{definition}{Diagnóstico da tabela}{checkdata}
+Para cada coluna, \code{check\_data} classifica o tipo (estados inteiros, texto, categórica, booleana, contínua,
+identificador ou texto livre --- mais de $\max(20,n/5)$ valores distintos ---, constante), conta valores distintos,
+ausentes e estados raros ($<5$ observações) e diz o que \code{prepare} faria com ela. O veredito é \emph{ok} (o
+ajuste aceita a tabela como está), \emph{precisa de preparo} ou \emph{inutilizável} (menos de 2 variáveis úteis ou
+menos de 30 linhas).
+\end{definition}
+
+\begin{how}
+\code{tg.check\_data(dados)} imprime a tabela de colunas, as ações recomendadas e o veredito; \code{tg.input\_format()}
+mostra o formato esperado com um exemplo. As mensagens de erro de \code{fit\_graph} dizem qual coluna tem qual
+problema e qual comando o resolve (por exemplo, ``coluna \code{'C'} é contínua (valores como 1,08, 1,30); discretize
+com \code{tg.prepare(data, n\_states=3)}'').
+\end{how}
+
+\subsection{Do formato bruto ao formato do pacote}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Formatos comuns de dados e a função que os converte para a tabela do pacote.}\label{tab:formatos}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.6cm} X >{\ttfamily\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+Os dados chegam como & Exemplo & \textrm{Função} \\
+\midrule
+tabela larga com coluna de data & \texttt{data, humor, sono, treino} & format\_data(d, time="data") \\
+números escritos como texto & \texttt{"7,5"}, \texttt{"1.234,5"} & format\_data(d) \\
+respostas sim/não em várias grafias & \texttt{Sim}, \texttt{sim}, \texttt{S}, \texttt{não} & format\_data(d) \\
+tabela longa & \texttt{data, ativo, movimento} (uma linha por data e ativo) & from\_long(d, time, variable, value) \\
+lista de eventos & \texttt{minuto, passador, receptor} & events\_to\_table(e, slot=...) \\
+variáveis contínuas & preços, temperaturas & prepare(d, n\_states=3) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{how}
+\code{tg.format\_data} lê a coluna de tempo como datas (dia primeiro) e a coloca como índice ordenado; converte números
+escritos como texto, inclusive com vírgula decimal; converte respostas sim/não em verdadeiro/falso; unifica espaços e
+maiúsculas/minúsculas de uma mesma categoria; remove colunas de identificador e constantes. Cada mudança é relatada.
+Os avisos (\code{TangaraDataWarning}) nunca interrompem a análise e apontam: linhas fora da ordem do tempo, tempos
+repetidos, grafias diferentes de um mesmo estado, estados com menos de 5 observações, colunas com muitos estados e
+poucas linhas. Os erros dizem a coluna, o problema e o comando que o resolve. Valores ausentes: o pacote precisa de
+linhas completas; remova-as (\code{missing="drop"}) ou trate ``ausente'' como um estado (\code{missing="state"}).
+\end{how}
+
+\subsection{Codificação e rótulos dos estados}
+
+\begin{definition}{Codificação}{codificacao}
+\code{prepare} transforma cada coluna em códigos $0,\dots,K-1$: colunas numéricas com mais de \code{n\_states}
+valores viram faixas de quantis (cortes nos quantis $1/K,\dots,(K-1)/K$ da coluna); texto, categorias e booleanos
+viram códigos na ordem das categorias (alfabética, ou a ordem de um \code{pd.Categorical} ordenado). Valores
+ausentes são removidos (\code{missing="drop"}) ou viram um estado a mais (\code{"state"}). Estados não usados são
+removidos e os códigos observados são renumerados para $0,\dots,K-1$.
+\end{definition}
+
+\begin{how}
+O significado de cada código --- a categoria, o valor original ou a faixa, como \texttt{[0,02; 2,74]} --- fica em
+\code{result.state\_labels} e aparece em todas as tabelas (\code{conditional\_table}, \code{test\_interaction},
+relatório do grafo), nas figuras e na exportação.
+\end{how}
+
+\begin{why}
+Os estimadores tratam os estados como rótulos: a pseudo-verossimilhança é invariante a qualquer renumeração. A
+renumeração para $0,\dots,K-1$ evita que códigos não usados inflem $|A_W|$ e portanto a penalização. A discretização
+por quantis dá estados equiprováveis na marginal, o que maximiza a informação por estado e evita estratos vazios.
+\end{why}
+
+\begin{caveat}{O grafo é o do vetor codificado}{codgrafo}
+Discretizar uma variável contínua em geral destrói independências condicionais e cria interações de ordem maior.
+O grafo estimado é o grafo de Markov do vetor discretizado, não o da variável contínua latente. Convém repetir a
+análise com 2 e 4 estados e comparar os grafos com \code{tg.jaccard}.
+\end{caveat}
+
+% =================================================================================================
+\section{O modelo: campos aleatórios de Markov discretos}\label{sec:modelo}
+
+\begin{definition}{Grafo de Markov}{markov}
+O grafo $G=(V,E)$ é o grafo de Markov do processo se, para todo $v$, todo estado $a$ e todo $t$,
+$\Prob(X^v_t=a\mid X^{V\setminus\{v\}}_t)=\Prob(X^v_t=a\mid X^{N(v)}_t)$, com $N(v)$ o menor conjunto com essa
+propriedade. Sob a \emph{propriedade de interseção} (por exemplo, quando todas as configurações têm probabilidade
+positiva), esse menor conjunto existe, é único e a relação é simétrica: $u\in N(v)\iff v\in N(u)$. $N(v)$ é o
+\emph{cobertor de Markov} de $v$.
+\end{definition}
+
+Num campo par a par, $\pi(x)\propto\exp\{\sum_{\{i,j\}\in E}\phi_{ij}(x_i,x_j)+\sum_ih_i(x_i)\}$, e a distribuição
+condicional de um nó só depende dos vizinhos:
+\[
+\Prob(X^v=a\mid X^{-v})\propto\exp\Bigl\{h_v(a)+\sum_{u\in N(v)}\phi_{uv}(x_u,a)\Bigr\}.
+\]
+No modelo de Potts, $\phi_{uv}(x_u,x_v)=J_{uv}\ind\{x_u=x_v\}$ (Ising quando $K=2$). Os dados simulados do pacote
+(\code{simulate\_glauber}) vêm da dinâmica de Glauber desse modelo: a cada instante, uma fração dos nós é sorteada e
+atualizada pela condicional acima, o que deixa $\pi$ invariante e gera uma cadeia de Markov estacionária e
+$\psi$-mixing.
+
+\begin{definition}{Pseudo-verossimilhança}{pseudo}
+Para um grafo candidato com vizinhanças $N(v)$,
+$\log\hat L(G)=\sum_{v}\sum_{t}\log\hat p(X^v_t\mid X^{N(v)}_t)=\sum_v\sum_{a,w}N_n(a,w)\log\hat p(a\mid w)$.
+\end{definition}
+
+\begin{why}
+A verossimilhança conjunta de um campo de Markov envolve a constante de normalização, uma soma sobre
+$\prod_v K_v$ configurações, inviável já com 30 variáveis binárias. A pseudo-verossimilhança \citep{besag1975}
+troca a conjunta pelo produto das condicionais, que só dependem de contagens locais; ela é maximizada pelas
+proporções empíricas e leva a estimadores consistentes do grafo (Seção~\ref{sec:estimacao}).
+\end{why}
+
+% =================================================================================================
+\section{Estimação do grafo}\label{sec:estimacao}
+
+\subsection{Estimador global de pseudo-verossimilhança penalizada}
+
+\begin{definition}{Estimador global \citep{leonardi2023psi}}{global}
+\[
+\Ghat=\argmax_{G}\Bigl\{\log\hat L(G)-c\log n\sum_{v\in V}|A_{N_G(v)}|\Bigr\},\qquad |A_{\emptyset}|=1.
+\]
+A penalização de cada nó é proporcional ao número de configurações dos seus vizinhos, isto é, ao número de
+distribuições condicionais livres que o grafo exige.
+\end{definition}
+
+\begin{how}
+\code{fit\_graph(X)} (padrão \code{method="global"}, $c=0{,}5$, \code{max\_degree=4}). Como o máximo sobre todos os
+$2^{p(p-1)/2}$ grafos é inviável, a busca parte do grafo por nó com a regra OU (vizinhanças escolhidas
+exaustivamente para $p\le12$, por inclusão progressiva acima disso) e alterna arestas pelo maior ganho do critério
+até nenhuma alternância melhorar (máximo local); \code{search="annealing"} acrescenta recozimento simulado, e
+\code{"exhaustive"} examina todos os grafos para $p\le6$. Só os dois termos dos nós de uma aresta mudam a cada
+alternância, e as log-verossimilhanças de cada nó (que não dependem de $c$) ficam num cache, de modo que ajustar
+vários $c$ nos mesmos dados custa quase o mesmo que um.
+\end{how}
+
+\begin{theorem}{Consistência \citep[Teorema 4]{leonardi2023psi}}{consist}
+Se o processo satisfaz a propriedade de interseção, tem alfabeto finito comum $A$ e é $\psi$-mixing com
+$\psi(\ell)=O(\ell^{-(1+\varepsilon)})$, $\varepsilon>0$, então para todo $c>0$, com $|V|$ fixo, $\Ghat=G$ para todo
+$n$ suficientemente grande, quase certamente.
+\end{theorem}
+
+\begin{why}
+O termo $\log\hat L$ cresce como $n$ vezes a informação perdida ao omitir um vizinho verdadeiro, enquanto a
+penalização cresce só como $\log n$: vizinhos verdadeiros acabam sempre incluídos. Um vizinho falso aumenta
+$\log\hat L$ por uma flutuação de ordem $\log\log n$ (uma lei do logaritmo iterado sob $\psi$-mixing), menor que a
+penalização: vizinhos falsos acabam sempre excluídos. Por isso a consistência vale para qualquer $c>0$ e sem supor
+independência das linhas, o que justifica usar o estimador em séries temporais. Nos estudos de simulação, o grafo
+correto é recuperado com probabilidade crescente com $n$ nos três exemplos \citep{tangara_eficacia}.
+\end{why}
+
+\begin{caveat}{Alcance do teorema}{alcance}
+O teorema é sobre o máximo global com alfabeto comum, grau livre e $c$ fixo. O pacote maximiza localmente, limita
+o grau a \code{max\_degree}, aceita alfabetos diferentes ($|A_{N(v)}|=\prod_{u\in N(v)}K_u$) e pode escolher $c$
+pelos dados. O teorema cobre o estimador implementado só quando a busca encontra o máximo global, o grau
+verdadeiro é no máximo \code{max\_degree}, os alfabetos são iguais e $c$ é fixo.
+\end{caveat}
+
+\subsection{Estimador por nó e seleção gulosa}
+
+\begin{definition}{Estimador por nó \citep{leonardi2023structure}}{nodewise}
+Para cada $v$, $\Nhat(v)=\argmax_{W\subseteq V\setminus\{v\},|W|\le k}\{\log\hat L_v(W)-c\,|A_W|(K_v-1)\log n\}$; as
+vizinhanças são combinadas pela regra E ($u\in\Nhat(v)$ e $v\in\Nhat(u)$) ou OU.
+\end{definition}
+
+\begin{how}
+\code{fit\_graph(X, method="nodewise")}. As condicionais usam suavização de Laplace $\hat p(a\mid w)=(N_n(a,w)+1)/
+(N_n(w)+K_v)$ por padrão. A busca é exaustiva sobre subconjuntos de até $k$ vizinhos ou por inclusão progressiva.
+\code{method="greedy"} inclui vizinhos enquanto a informação mútua condicional for significativa pelo teste
+$\chi^2$ (inspirado em \citealp{bresler2015}) e depois poda os que deixaram de ser.
+\end{how}
+
+\begin{why}
+Para alfabeto comum, a penalização equivale à de \citet{leonardi2023structure} com $c'=c(K-1)$, consistente para
+amostras independentes; o estimador por nó é mais rápido que o global e paraleliza por nó. Para séries temporais
+ele é heurístico, assim como a seleção gulosa (as garantias de Bresler são para modelos de Ising com amostras
+independentes). Os dois servem para grafos grandes e como ponto de partida da busca global.
+\end{why}
+
+\subsection{Escolha da penalização por validação cruzada}
+
+\begin{definition}{Pseudo-verossimilhança fora da amostra}{cv}
+Para cada $c$ de uma grade e cada dobra $(\mathcal T,\mathcal V)$, estima-se $\Ghat_c$ em $\mathcal T$ e calcula-se
+$\ell(c)=\frac1{|\mathcal V|}\sum_{t\in\mathcal V}\sum_v\log\tilde p_{\mathcal T}(X^v_t\mid X^{N(v)}_t)$ com as
+condicionais de $\mathcal T$ suavizadas por Laplace. Escolhe-se o $c$ de maior média (\code{"best"}), o mais esparso
+a um erro-padrão do melhor (\code{"one\_se"}) ou o cotovelo da curva (\code{"elbow"}).
+\end{definition}
+
+\begin{how}
+\code{fit\_graph(X, tune=True)}: dobras temporais de janela expansiva com intervalo de 10 linhas entre treino e
+validação (dados temporais) ou aleatórias; grade logarítmica. O relatório avisa quando o escolhido está na borda.
+\end{how}
+
+\begin{why}
+Em amostras finitas o $c$ que recupera o grafo depende da dependência serial (cerca de $0{,}5$--$1$ para a rede
+social, $2$ para o exemplo tipo EEG). A pseudo-verossimilhança fora da amostra é um critério de predição que não
+precisa do grafo verdadeiro. Com $c$ escolhido pelos dados, $\hat c$ depende de $n$ e o Teorema~\ref{thm:consist}
+não se aplica diretamente; nas simulações, o grafo com $\hat c$ teve Jaccard com o verdadeiro igual ou maior que com
+$c=0{,}5$ \citep{tangara_eficacia}.
+\end{why}
+
+\subsection{Força, informação e sinal de cada aresta}
+
+\begin{definition}{Medidas por aresta}{forca}
+\emph{Força} (LL drop): $\Delta_{uv}=\bigl[\log\hat L_u(N(u))-\log\hat L_u(N(u)\setminus v)\bigr]+\bigl[\log\hat L_v(N(v))-
+\log\hat L_v(N(v)\setminus u)\bigr]$, sem penalização. \emph{CMI}: média nas duas direções de
+$\hat I(u;v\mid S)=\sum_{a,b,s}\hat p(a,b,s)\log\frac{\hat p(a,b\mid s)}{\hat p(a\mid s)\hat p(b\mid s)}$, com $S$ os demais
+vizinhos de cada ponta, em nats por observação. \emph{Associação}: média, ponderada pelo tamanho, das correlações de
+Spearman entre os códigos dentro dos estratos dos demais vizinhos.
+\end{definition}
+
+\begin{why}
+$\Delta_{uv}$ mede quanto os dados apoiam a aresta e cresce com $n$; a CMI é um tamanho de efeito comparável entre
+bases de tamanhos diferentes (e $2n\hat I$ é a razão de verossimilhanças da independência condicional contra o
+modelo saturado). A associação só tem sentido para estados ordenados.
+\end{why}
+
+% =================================================================================================
+\section{Ajuste por covariáveis (\texttt{adjust\_for})}\label{sec:adjust}
+
+Uma covariável que move várias variáveis ao mesmo tempo --- uma tendência, o dia da semana, um fator de mercado, a
+fase de uma partida --- cria dependência entre elas que \emph{não} é interação direta. Incluí-la como nó do grafo
+a mistura com as variáveis de interesse; ignorá-la produz arestas espúrias.
+
+\begin{definition}{Grafo condicional às covariáveis}{adjust}
+Sejam $Z_t=(Z^1_t,\dots,Z^q_t)$ covariáveis discretizadas e $\zeta_t$ o código da combinação observada, com $K_\zeta$
+estratos. O grafo de $X$ dado $Z$ tem vizinhanças definidas por
+$\Prob(X^v_t=a\mid X^{-v}_t,Z_t)=\Prob(X^v_t=a\mid X^{N(v)}_t,Z_t)$, e o estimador é
+\[
+\Ghat_Z=\argmax_G\Bigl\{\sum_v\sum_t\log\hat p(X^v_t\mid X^{N(v)}_t,\zeta_t)-c\log n\,K_\zeta\sum_v|A_{N(v)}|\Bigr\}.
+\]
+Uma aresta significa dependência \emph{além} das covariáveis. Todos os testes posteriores (arestas, interação,
+mudança de dependência, bootstrap) acrescentam $\zeta$ ao conjunto de condicionamento.
+\end{definition}
+
+\begin{how}
+\code{fit\_graph(X, adjust\_for=...)} aceita nomes de colunas de \code{X} (removidas dos nós), atalhos de calendário
+(\code{"trend"}: $K$ períodos consecutivos de mesmo tamanho; \code{"weekday"}, \code{"weekend"}, \code{"month"},
+\code{"quarter"}, \code{"hour"}, \code{"year"}, a partir de um índice de datas) e \code{Series}/\code{DataFrame}
+alinhados. A codificação é padronizada: covariáveis numéricas com muitos valores viram \code{adjust\_states}$=3$ faixas
+de quantis, e as demais, categorias. As covariáveis viajam como uma coluna oculta durante as reamostragens, de modo
+que cada réplica de bootstrap mantém $Z$ alinhado com as linhas. Disponível para \code{method="global"}.
+\end{how}
+
+\begin{why}
+É o mesmo critério do estimador global aplicado ao processo condicional: a penalização multiplicada por $K_\zeta$
+continua contando as condicionais livres (cada configuração dos vizinhos tem uma condicional por estrato de $Z$).
+Condicionar em $Z$ remove toda dependência que passa por $Z$ e preserva a dependência direta. No estudo S12, com um
+regime oculto persistente que desloca o campo de todos os nós de um ciclo de seis variáveis, o grafo sem ajuste teve
+em média \SXIIfpNone{} arestas falsas e o com ajuste \SXIIfpZ{}; o teste de interação de um par não ligado rejeitou
+\SXIIrejNone{} sem ajuste e \SXIIrejZ{} com ajuste (nível nominal 5\%).
+\end{why}
+
+\begin{caveat}{Covariáveis no caminho}{mediador}
+Ajustar por uma variável que é \emph{consequência} das variáveis do grafo (um mediador ou um efeito comum) cria
+dependências em vez de removê-las. Use \code{adjust\_for} só para causas comuns externas. Cada estrato de $Z$ divide
+os dados: com muitas covariáveis e poucas linhas, o poder cai.
+\end{caveat}
+
+% =================================================================================================
+\section{Dependência temporal e mistura}\label{sec:temporal}
+
+\begin{definition}{Diagnósticos por variável}{diagtemp}
+Autocorrelação $\hat\rho(h)$ dos códigos com banda $\pm1{,}96/\sqrt n$; teste de Ljung--Box
+$Q=n(n+2)\sum_{h=1}^{L}\hat\rho(h)^2/(n-h)\sim\chi^2_L$ \citep{ljung1978} nos códigos e em $|x-\mathrm{med}(x)|$
+(agrupamento de volatilidade, \citealp{mcleod1983}); teste de sequências; ordem de Markov por razão de
+verossimilhanças e BIC; comprimento de bloco de \citet{politis2004block} com a correção de \citet{patton2009}.
+\end{definition}
+
+\begin{definition}{Coeficiente de $\psi$-mixing empírico}{psi}
+$\psi(\ell)=\sup_{A,B}|\Prob(A\cap B)/(\Prob(A)\Prob(B))-1|$, com $A$ no passado até $t$ e $B$ no futuro a partir de
+$t+\ell$. O pacote calcula, para cada variável, $\hat\psi(\ell)=\max_{a,b}|\hat\Prob(X_t=a,X_{t+\ell}=b)/
+(\hat\Prob(a)\hat\Prob(b))-1|$ sobre pares com pelo menos 30 ocorrências, compara-o com um piso de ruído por permutação
+e ajusta $\hat\psi(\ell)\approx C\rho^\ell$ (meia-vida $\log2/(-\log\rho)$) e um decaimento em lei de potência.
+\end{definition}
+
+\begin{how}
+\code{tg.check\_mixing(X)} dá um veredito por variável --- \emph{independente} (Ljung--Box não rejeita a
+$\alpha/2$ em nenhum dos dois testes), \emph{memória curta} (meia-vida de $\psi\le5$ linhas e bloco $\le n/50$),
+\emph{mistura lenta} (o contrário, ou $\psi$ que não decai nas defasagens examinadas) --- e um veredito geral, os
+blocos que cada ferramenta usará (Tabela~\ref{tab:blocos}) e uma figura de quatro painéis. \code{analyze\_temporal}
+dá os mesmos diagnósticos em detalhe.
+\end{how}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Comprimentos de bloco padrão (\code{tg.block\_lengths}).}\label{tab:blocos}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.4cm} X@{}}
+\toprule
+Ferramenta & Regra \\
+\midrule
+bootstrap do grafo & mediana entre colunas do comprimento de Politis--White do bootstrap estacionário \\
+testes de arestas, interação e mudança de dependência & maior comprimento de Politis--White do bootstrap
+circular entre colunas, nos códigos e em $|x-\mathrm{med}(x)|$, limitado a $n/10$ (regra conservadora) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{why}
+A dependência serial não invalida o estimador (Teorema~\ref{thm:consist}), mas invalida reamostragens e
+permutações que tratam as linhas como trocáveis: nos estudos, testes de permutação sem blocos rejeitaram uma
+hipótese nula verdadeira em até 82\% dos casos. O comprimento de bloco de Politis--White minimiza o erro quadrático
+médio da variância bootstrap; usar o maior valor entre colunas e incluir $|x-\mathrm{med}|$ protege contra
+variáveis lentas e contra agrupamento de volatilidade, porque blocos curtos demais tornam os testes liberais e blocos
+longos custam só um pouco de poder. Um $\hat\psi$ marginal que decai não \emph{prova} a condição do teorema (que é
+sobre o processo conjunto), mas um que não decai é evidência contra ela.
+\end{why}
+
+% =================================================================================================
+\section{Reamostragem e estabilidade do grafo}\label{sec:bootstrap}
+
+\begin{definition}{Concordância por bootstrap}{boot}
+Para $b=1,\dots,B$, reestima-se o grafo numa reamostra e calcula-se $J(\Ghat,\Ghat^*_b)=|E\cap E^*_b|/|E\cup E^*_b|$
+(índice de Jaccard entre conjuntos de arestas); a frequência de cada aresta $\bar g_{ij}=\frac1B\sum_b g^{*b}_{ij}$ dá o
+grafo estável $\{ij:\bar g_{ij}\ge0{,}6\}$.
+\end{definition}
+
+\begin{how}
+\code{result.bootstrap(n\_boot, scheme)}: \code{"subsample"} (padrão: metade dos blocos, sem reposição),
+\code{"stationary"} \citep{politis1994stationary}, \code{"mbb"} \citep{kunsch1989}, \code{"cbb"}, \code{"iid"} ou
+\code{"cluster"} (por grupos). \code{convergence\_curve} reestima em subamostras de tamanho crescente $m$ e acompanha
+o Jaccard com o grafo completo. Paralelo (\code{n\_jobs}), com sementes por réplica.
+\end{how}
+
+\begin{why}
+A subamostragem em blocos \citep{politis1999} é válida sob condições fracas de mistura, inclusive quando o bootstrap
+com reposição falha (estimadores que selecionam modelos não são funções suaves dos dados). O Jaccard separa as duas
+fontes de instabilidade (arestas perdidas e arestas extras) e é comparável entre grafos de tamanhos diferentes.
+\end{why}
+
+% =================================================================================================
+\section{Testes de arestas}\label{sec:testes}
+
+\begin{definition}{Teste de permutação condicional}{edgetest}
+Para a aresta $u-v$ e $S=N(v)\setminus\{u\}$, $T=\hat I(X^u;X^v\mid X^S)$. Sob $H_0: X^u\perp X^v\mid X^S$, permuta-se
+$X^u$ dentro dos estratos de $X^S$ ($B$ vezes) e $p=(1+\#\{T^*\ge T\})/(B+1)$. As duas direções são combinadas por
+Bonferroni, $p_{uv}=\min(1,2\min(p_{u\to v},p_{v\to u}))$, e as arestas, por Holm \citep{holm1979} e
+Benjamini--Hochberg \citep{benjamini1995}.
+\end{definition}
+
+\begin{how}
+\code{result.test\_edges(n\_perm=999)}: \code{"block\_conditional"} (padrão) permuta blocos de $b$ membros
+consecutivos do mesmo estrato (Tabela~\ref{tab:blocos}); \code{"shift\_conditional"} faz deslocamentos circulares;
+\code{"conditional"} e \code{"crt"} (redesenho de $X^u$ da condicional estimada, \citealp{berrett2020}) são para linhas
+independentes. \code{split=True} estima o grafo na primeira metade e testa na segunda. Todas as permutações de um
+lote são contadas numa única tabela.
+\end{how}
+
+\begin{why}
+Para linhas independentes, a permutação dentro dos estratos é exata: preserva a distribuição conjunta de $(X^u,X^S)$
+e de $(X^v,X^S)$ e quebra só a dependência condicional. O p-valor com o $+1$ nunca é zero e tem nível exato
+\citep{phipson2010}. Em séries temporais a versão em blocos é uma aproximação calibrada por simulação (cerca de 12\%
+de rejeição sob $H_0$ com a regra antiga de blocos; a regra conservadora da versão 0.6 tende a reduzir esse valor).
+Testar no mesmo conjunto que selecionou o grafo é otimista; a divisão da amostra dá p-valores honestos.
+\end{why}
+
+% =================================================================================================
+\section{Interação de uma aresta}\label{sec:interacao}
+
+\begin{definition}{Interação}{interacao}
+Para $u\sim v$ e um conjunto $S$, o modelo de associação homogênea $[uS][vS][uv]$
+\citep{bishop1975,agresti2013} é
+$\log\Prob(X^u=a,X^v=b\mid X^S=s)=\alpha_s(a)+\beta_s(b)+\lambda(a,b)+\kappa_s$, com $\lambda(0,\cdot)=\lambda(\cdot,0)=0$.
+Os $(K_u-1)(K_v-1)$ valores $\lambda(a,b)$ são logaritmos de razões de chances condicionais, iguais em todos os
+estratos.
+\end{definition}
+
+\begin{proposition}{Marginais não alteram a interação}{marg}
+Num campo par a par $\pi>0$, para qualquer $S$ com $(\partial u\cup\partial v)\setminus\{u,v\}\subseteq S\subseteq
+V\setminus\{u,v\}$, a condicional de $(X^u,X^v)$ dado $X^S$ tem a forma acima com
+$\lambda(a,b)=\phi_{uv}(a,b)-\phi_{uv}(a,0)-\phi_{uv}(0,b)+\phi_{uv}(0,0)$, que não depende de $h$ nem das demais
+interações. No modelo de Potts, $\lambda(a,a)=2J_{uv}$ e $\lambda(a,b)=J_{uv}$ ($a\ne b$, $a,b\ge1$).
+\end{proposition}
+
+\begin{definition}{Estimação e testes}{inttest}
+$\lambda(a,b)$ é estimado pelo estimador de Mantel--Haenszel \citep{mantel1959} nas subtabelas $\{0,a\}\times\{0,b\}$
+dos estratos: $\hat\lambda_{\mathrm{MH}}=\log\frac{\sum_sn_{ab,s}n_{00,s}/t_s}{\sum_sn_{a0,s}n_{0b,s}/t_s}$, $t_s$ o total
+da subtabela. A entrada é \emph{estimável} se $4/\widehat{\mathrm{Var}}_{\mathrm{RBG}}\ge2$, com a variância de
+\citet{robins1986}. Três testes de $\lambda=0$: (i) $G^2=G^2_{[uS][vS]}-G^2_{[uS][vS][uv]}$, com $[uS][vS][uv]$ ajustado
+por IPF, $\approx\chi^2_{(K_u-1)(K_v-1)}$ para linhas independentes; (ii) o mesmo $G^2$ sob permutação em blocos de
+$X^u$ dentro dos estratos; (iii) Wald $\hat\lambda^\top\hat V^{-1}\hat\lambda$ com $\hat V$ do bootstrap circular em
+blocos, graus de liberdade iguais ao posto de $\hat V$. Intervalo: $\hat\lambda\pm1{,}96\,\widehat{\mathrm{ep}}$.
+\end{definition}
+
+\begin{how}
+\code{result.test\_interaction("u","v")} usa por padrão como $S$ os vizinhos do par no grafo (o cobertor de Markov
+estimado) mais as covariáveis de \code{adjust\_for}. A conclusão usa o Wald para séries temporais e a permutação para
+linhas independentes. A figura mostra (a) $\lambda$ com intervalos, (b) a razão de chances em cada estrato contra a
+estimativa combinada (homogeneidade), (c) a distribuição bootstrap e (d) os três testes.
+\end{how}
+
+\begin{why}
+A Proposição~\ref{prop:marg} faz de $\lambda$ \emph{o} parâmetro da dependência direta: ele é livre das marginais,
+de modo que comparações entre períodos ou grupos com marginais diferentes medem só a dependência. O estimador de
+Mantel--Haenszel continua consistente com muitos estratos esparsos \citep{breslow1981}, ao contrário da máxima
+verossimilhança, cujo viés com pseudocontagens dependia do tamanho do período. No estudo S9b (\SIXbR{} repetições,
+300 réplicas bootstrap) o teste de Wald rejeitou \SIXbsizeA{} ($n=1500$) e \SIXbsizeB{} ($n=4000$) sob $H_0$, o
+erro-padrão bootstrap ficou a 3\% do desvio-padrão de Monte Carlo e o intervalo cobriu o valor verdadeiro em
+\SIXbcovmin{}--\SIXbcovmax{} dos casos; o $\chi^2$, que supõe linhas independentes, rejeitou cerca de 14\%.
+\end{why}
+
+\begin{caveat}{Quando a interação depende das marginais}{higher}
+Com interações de ordem maior (comuns após discretizar variáveis contínuas), $\lambda$ varia com $s$ e
+Mantel--Haenszel estima uma média ponderada pela distribuição de $X^S$: uma mudança só de marginais pode alterá-la.
+Se uma aresta verdadeira ligada a $u$ ou $v$ falta no grafo estimado, $S$ não contém o cobertor e a proposição não
+se aplica.
+\end{caveat}
+
+% =================================================================================================
+\section{Mudança da dependência}\label{sec:mudancadep}
+
+\begin{definition}{Teste de mudança de dependência}{depchange}
+Com $G$ períodos ou grupos e a aresta $u\sim v$: $H_0:\lambda^{(1)}=\dots=\lambda^{(G)}$, com as marginais
+$\alpha^{(g)}_s,\beta^{(g)}_s$ livres. $W_{uv}=\sum_g(\hat\lambda_g-\bar\lambda)^\top\hat V_g^{-1}(\hat\lambda_g-\bar\lambda)$, com
+$\bar\lambda$ a média ponderada pelas precisões, comparado com $\chi^2_{(G-1)d_k}$, $d_k$ o número de entradas
+estimáveis em todos os períodos; $\hat V_g$ por bootstrap circular em blocos \emph{dentro} de cada período. As
+arestas são corrigidas por BH, e o teste global é o de Simes \citep{simes1986} (o menor $q$).
+\end{definition}
+
+\begin{how}
+\code{result.test\_dependence\_change(split="2022-03-01")} (uma data, uma linha, uma fração) ou \code{groups=}
+(qualquer rótulo por linha). As arestas e os conjuntos $S$ vêm do grafo de todas as observações. A figura mostra (a)
+$\lambda$ por período, (b) a evidência por aresta, (c) antes contra depois e (d) as mudanças das marginais, que o
+teste absorve.
+\end{how}
+
+\begin{why}
+Por estimar $\lambda$ separadamente em cada período com marginais livres, o teste distingue mudança de dependência
+de mudança de marginais, que os testes que comparam grafos estimados confundem. No estudo S8b
+(\SVIIIbR{} repetições), com nada mudando o teste global rejeitou \SVIIIbnothing{}; com só as marginais mudando,
+\SVIIIbmarginal{}; e detectou a mudança de uma única interação em \SVIIIbpower{} dos casos (o teste $W$ de
+Cerqueira, que compara grafos, detectou 20\% no estudo S8). O teste de Simes controla o nível sob independência ou
+dependência positiva \citep{sarkar1998}; essa condição não está demonstrada para estatísticas de arestas com nós em
+comum, de modo que o teste global é aproximado.
+\end{why}
+
+% =================================================================================================
+\section{Mudança do grafo}\label{sec:mudancagrafo}
+
+\begin{definition}{Amostras de grafos e estatísticas}{change}
+A série é dividida em $m$ janelas, com um grafo estimado por janela com a mesma penalização. Para dois períodos com
+grafos médios $\bar g^A,\bar g^B$: $W=\sum_{i<j}|\bar g^A_{ij}-\bar g^B_{ij}|$ \citep{cerqueira2017test},
+$M=\max_{i<j}|\bar g^A_{ij}-\bar g^B_{ij}|$ e o contraste de Jaccard $D_J=\bar J_{\mathrm{dentro}}-\bar J_{\mathrm{entre}}$.
+Para localizar a mudança, $T(k)=\sqrt{k(m-k)/m}\,\sum_{i<j}|\bar g^{1:k}_{ij}-\bar g^{k+1:m}_{ij}|$ e
+$\hat k=\argmax_kT(k)$; o p-valor da varredura usa o máximo de $T$ sob o nulo.
+\end{definition}
+
+\begin{how}
+\code{result.test\_change(split)}, \code{result.scan\_change()} e \code{test\_graph\_change(amostra\_A, amostra\_B)}.
+Nulos: \code{"exchangeable"} (redivisões aleatórias), \code{"block"} (embaralha blocos de 3 janelas consecutivas,
+\citealp{kirch2007}) e \code{"cyclic"} (rotações). O padrão \code{"auto"} usa o nulo por blocos para janelas ordenadas
+quando há pelo menos 24 janelas ou dependência detectada entre janelas, e o relatório imprime sempre os dois
+p-valores.
+\end{how}
+
+\begin{why}
+Se, sob $H_0$, os grafos de janelas são trocáveis, o p-valor de permutação é exato (com redivisões sorteadas
+uniformemente e independentemente dos dados; \citealp{hemerik2018}). Janelas vizinhas de um processo que mistura
+devagar dão grafos parecidos; o nulo por blocos preserva essa dependência de curto alcance e mantém o nível nas
+simulações. O teste tem poder alto quando arestas aparecem ou somem e baixo quando só a intensidade de uma interação
+muda --- para isso serve o teste da Seção~\ref{sec:mudancadep}.
+\end{why}
+
+% =================================================================================================
+\section{Comunidades}\label{sec:comunidades}
+
+\begin{definition}{Modularidade e papéis}{modularidade}
+$Q=\frac1{2m}\sum_{i,j}[w_{ij}-k_ik_j/(2m)]\ind\{c_i=c_j\}$ \citep{newman2004weighted,newman2006}, com forças
+$k_i=\sum_jw_{ij}$. Para cada nó, o escore $z_i$ da força dentro do módulo e a participação $P_i=1-\sum_c(k_{ic}/k_i)^2$
+dão os sete papéis de \citet{guimera2005}.
+\end{definition}
+
+\begin{how}
+\code{result.communities()}: Louvain \citep{blondel2008} com 25 partidas (melhor $Q$), pesos = força das arestas;
+\code{test()} compara o $Q$ do grafo 0/1 com o de grafos religados por trocas duplas de arestas \citep{maslov2002};
+\code{stability()} refaz as comunidades em grafos bootstrap e resume por ARI e matriz de coatribuição;
+\code{compare(rótulos)} dá ARI e NMI.
+\end{how}
+
+\begin{why}
+Grafos aleatórios também têm modularidade alta \citep{guimera2004}: só a comparação com um nulo que preserva os
+graus diz se há blocos além do que os graus implicam. A estabilidade sob reestimação separa comunidades que
+refletem os dados de comunidades que refletem o ruído de uma única estimativa.
+\end{why}
+
+% =================================================================================================
+\section{Estrutura do grafo}\label{sec:estrutura}
+
+\begin{definition}{Centralidades, nós-chave, pontes e motivos}{estrutura}
+\emph{Grau} (tamanho do cobertor de Markov), \emph{força} (soma de $\Delta_{uv}$), \emph{intermediação}
+$C_B(v)=\sum_{s\ne v\ne t}\sigma_{st}(v)/\sigma_{st}$ normalizada, proximidade, autovetor, agrupamento e núcleo $k$.
+\emph{Nós-chave}: os $\max(3,\lfloor\sqrt p\rceil)$ de melhor posto médio em grau, força e intermediação.
+\emph{Pontos de articulação}: nós cuja remoção desconecta o grafo. \emph{Pontes}: arestas cuja remoção desconecta o
+grafo. \emph{Motivos}: triângulos $\mathrm{tr}(A^3)/6$, tríades abertas $\sum_v\binom{d_v}{2}-3\cdot$triângulos,
+estrelas $\sum_v\binom{d_v}{3}$, ciclos de 4 $\frac12\sum_{u<v}\binom{c_{uv}}{2}$ ($c_{uv}$ vizinhos comuns) e
+4-cliques, comparados com grafos religados com os mesmos graus por escores $z$ e p-valores bilaterais de Monte Carlo.
+Razões de mundo pequeno: $C/C_{\mathrm{nulo}}$ e $L/L_{\mathrm{nulo}}$.
+\end{definition}
+
+\begin{how}
+\code{result.structure(n\_null=200, n\_boot=0)} ou \code{tg.analyze\_graph}. Com \code{n\_boot>0}, as mesmas
+quantidades são recalculadas em grafos bootstrap: intervalos de 90\% do grau e da intermediação, a probabilidade de
+cada nó ser nó-chave ($P$(chave)) e de cada aresta estar presente e ser ponte.
+\end{how}
+
+\begin{why}
+Num grafo de Markov as medidas têm leitura probabilística: o grau é o número de variáveis das quais um nó depende
+diretamente; um ponto de articulação separa o grafo, e as partes são condicionalmente independentes dado ele; uma
+ponte é o único caminho de dependência entre dois grupos. O nulo com os mesmos graus é o padrão em análise de redes
+\citep{maslov2002}: um excesso de triângulos indica dependência organizada em grupos coesos além do que os graus
+explicam. Medidas de um grafo \emph{estimado} herdam o erro de estimação; por isso o bootstrap. No estudo S13, com
+um grafo de dois blocos ligados por uma única ponte, a ponte verdadeira foi encontrada em \SXIIIbridge{} dos grafos
+estimados e seus dois extremos apareceram como pontos de articulação em \SXIIIart{}.
+\end{why}
+
+% =================================================================================================
+\section{Grafos entre unidades}\label{sec:unidades}
+
+\begin{definition}{Grafo de $k$ vizinhos}{knn}
+Com covariáveis padronizadas $z_i\in\mathbb R^q$ e uma distância $\delta$ (euclidiana, Mahalanobis, Gower),
+$N_k(i)$ são as $k$ unidades mais próximas de $i$ (excluindo $i$). Grafo mútuo: $i\sim j$ se $j\in N_k(i)$ e $i\in
+N_k(j)$; união: se uma das duas. $k$ minimiza $E(k)=\frac1{nq}\sum_i\|z_i-\frac1k\sum_{j\in N_k(i)}z_j\|^2$.
+\end{definition}
+
+\begin{how}
+\code{fit\_unit\_graph(Z)}, com homofilia e assortatividade \citep{newman2003}, teste de Mantel \citep{mantel1967},
+$I$ de Moran \citep{moran1950} e comunidades. Os testes de Mantel e Moran são unilaterais.
+\end{how}
+
+\begin{why}
+O erro deixa-um-fora escolhe a resolução em que os vizinhos ainda representam o perfil da unidade. As perguntas
+agregadas (homofilia, correlogramas, comunidades) são estáveis mesmo quando arestas individuais não são. O teste de
+Mantel é liberal sob autocorrelação espacial \citep{legendre2015}.
+\end{why}
+
+% =================================================================================================
+\section{Saídas, reprodutibilidade e exportação}\label{sec:saidas}
+
+\begin{how}
+Todo resultado imprime um relatório padronizado e tem \code{report(plot, details)}, \code{to\_markdown()},
+\code{to\_html()}, \code{to\_latex()} e \code{save\_report(caminho, figure=True)}. Toda figura \code{plot()} tem
+quatro painéis (a)--(d): estimativa, incerteza, checagem de hipóteses e decisão. \code{tg.set\_seed(s)} faz todo
+\code{random\_state=None} usar um gerador do pacote iniciado em $s$ (o script inteiro fica reprodutível; chamadas
+sucessivas diferem). Cada tarefa paralela recebe uma semente derivada por \code{SeedSequence}, de modo que o
+resultado não depende de \code{n\_jobs}. \code{result.export("g.graphml")} grava GraphML (Gephi, Cytoscape, igraph,
+R), GEXF, GML, CSV (lista de arestas), JSON (nó--aresta, para D3) ou devolve um grafo \pkg{NetworkX}, com força, CMI,
+associação, rótulos dos estados e comunidades como atributos.
+\end{how}
+
+% =================================================================================================
+\section{Exemplos reprodutíveis}\label{sec:exemplos}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Exemplos simulados do pacote (\code{tg.load\_example(nome)}), todos com semente fixa.}\label{tab:exemplos}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l X@{}}
+\toprule
+\textrm{Nome} & Conteúdo \\
+\midrule
+social & 12 pessoas, opiniões binárias, 3000 dias; dois grupos ligados por uma ponte \\
+stocks & 9 ações de 3 setores, queda/estável/alta, persistência fraca \\
+eeg & 10 eletrodos binários, mistura lenta (o exemplo difícil) \\
+football & 11 jogadores, 90 minutos em janelas de 15 s (360 linhas); 1 = participou de um passe; fases de
+saída de bola, ataque e posse do adversário; jogo pelas pontas a partir do minuto 60; lista de passes em
+\code{meta["passes"]}; \code{n\_matches} empilha partidas \\
+markets & 6 ativos diários com datas (1500 dias úteis desde 2020), estados \code{down/flat/up}; a dependência
+muda em 01/03/2022 (EQ\_EU--EQ\_BR some, BOND\_US--GOLD aparece) junto com a volatilidade \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+O exemplo do futebol mostra o caminho de dados de eventos até a tabela do pacote: \code{tg.passes\_to\_table(passes,
+slot=0.25)} transforma a lista de passes (minuto, passador, receptor) em janelas 0/1. Uma partida basta para ver a
+rede de passes; com \code{n\_matches=10} e \code{groups = minuto >= 60}, \code{test\_dependence\_change} detecta a
+mudança tática (Figura~\ref{fig:futebol}). O exemplo dos mercados é a base do tutorial ``a dependência mudou?''
+(Seção~\ref{sec:tutorial}).
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{figs/v06_football.pdf}
+\caption{Exemplo do futebol. (a) Grafo estimado numa partida, com as arestas verdadeiras de passe; (b) mudança das
+interações entre o jogo pelo centro e pelas pontas em dez partidas (\code{test\_dependence\_change} com
+\code{groups}).}\label{fig:futebol}
+\end{figure}
+
+% =================================================================================================
+\section{Tutorial: a dependência mudou?}\label{sec:tutorial}
+
+O exemplo \code{markets} tem datas, estados rotulados e uma mudança conhecida. O roteiro abaixo é o recomendado para
+qualquer série datada.
+
+\begin{codebox}
+\begin{Verbatim}[fontsize=\small]
+import tangara as tg
+tg.set_seed(2026)
+data = tg.load_example("markets")          # datas; estados down/flat/up
+X = data.X
+tg.check_data(X)                           # 1. a tabela está pronta?
+tg.check_mixing(X)                         # 2. dependência serial e blocos
+res = tg.fit_graph(X, tune=True)           # 3. grafo de todo o período
+dc = res.test_dependence_change(split="2022-03-01")   # 4. interações antes x depois
+dc.report(plot=True)
+scan = res.scan_change(n_windows=30)       # 5. onde o grafo mudou? (sem data dada)
+res2 = tg.fit_graph(X, tune=True, adjust_for="trend")  # 6. robustez
+dc.save_report("mudanca.html", figure=True)            # 7. exporta
+\end{Verbatim}
+\end{codebox}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{figs/v06_tutorial.pdf}
+\caption{Tutorial ``a dependência mudou?'' com o exemplo dos mercados: figura de quatro painéis de
+\code{test\_dependence\_change(split="2022-03-01")}. As duas arestas que mudaram aparecem com $q<0{,}05$; a mudança
+de volatilidade (painel d) é absorvida pelos parâmetros de incômodo.}\label{fig:tutorial}
+\end{figure}
+
+\input{gen/tutorial_v06.tex}
+
+\begin{reading}
+\textbf{Leitura.} O passo 4 responde a pergunta com a data conhecida: cada aresta tem sua interação $\lambda$ estimada
+antes e depois, com as marginais livres. O passo 5 não usa a data e serve para descobrir \emph{quando} o grafo mudou;
+ele compara grafos estimados e é sensível a mudanças de marginais, de modo que sua conclusão deve ser confirmada pelo
+passo 4. O passo 6 verifica se uma tendência lenta comum explica parte das arestas.
+\end{reading}
+
+% =================================================================================================
+\section{Revisão teórica da versão 0.6}\label{sec:revisao}
+
+Dois revisores independentes conferiram cada fórmula dos relatórios contra o código: um sobre modelos e estimadores,
+outro sobre testes e aproximações. Os 40 achados (16 graves, 6 moderados, 18 menores; nenhum crítico) e sua
+resolução estão no relatório de eficácia. Os que mudaram o código foram: a variância de
+\citet{robins1986} na regra de estimabilidade (antes um critério que descartava entradas bem estimadas), o
+comprimento de bloco do bootstrap \emph{circular} (antes o do estacionário, 13\% mais curto), os graus de liberdade
+do Wald iguais ao posto da covariância, uma regra única e conservadora de blocos para os testes, o nulo por blocos
+como padrão das comparações de janelas ordenadas, o Ljung--Box a $\alpha/2$ sem o teste duplicado em variáveis
+binárias. Os que mudaram o texto: o alcance do teorema de consistência, a fórmula de $G^2$, o corolário de Potts
+para $K\ge3$, a hipótese sobre $S$ na proposição das marginais, a dependência de $\lambda$ com interações de ordem
+maior, ``marginais livres'' em vez de ``fixas'', as condições do teste de Simes e 19 referências.
+
+% =================================================================================================
+\section{Extra: posso usar isso para dados faltantes?}\label{sec:faltantes}
+
+Em parte, sim. Conhecido o grafo, a distribuição de uma variável dado o resto só depende dos seus vizinhos, de modo
+que um valor ausente pode ser preenchido a partir de $\hat p(x_v\mid x_{N(v)})$:
+
+\begin{codebox}
+\begin{Verbatim}[fontsize=\small]
+X_completo = tg.impute_missing(X)                    # grafo estimado nas linhas completas
+X_completo = tg.impute_missing(X, method="sample")   # um sorteio em vez do estado mais provável
+X_completo.attrs["imputed"]                          # quantos valores foram preenchidos por coluna
+\end{Verbatim}
+\end{codebox}
+
+O grafo é estimado nas linhas completas; cada valor ausente começa no estado mais frequente e, em algumas
+varreduras, recebe o estado mais provável (ou sorteado) dados os vizinhos. É razoável quando poucos valores faltam
+(digamos, menos de 10\% por variável) e a ausência é aleatória dado o resto (MAR). Os valores preenchidos são
+previsões: reestimar o grafo na tabela preenchida faz a dependência parecer mais forte do que é. Se o fato de faltar
+é informativo, codifique ``ausente'' como um estado. No exemplo da rede social com 5\% de valores apagados ao acaso,
+cerca de três quartos foram recuperados exatamente.
+
+% =================================================================================================
+\section{Limitações e trabalhos futuros}\label{sec:limites}
+
+\begin{itemize}
+  \item A consistência demonstrada é a do maximizador global com $c$ fixo; a busca local, o grau limitado e o $c$
+        escolhido pelos dados não são cobertos.
+  \item O teste por blocos dentro de estratos e o nulo por blocos de janelas são aproximações calibradas por
+        simulação, sem teoria própria.
+  \item $\lambda$ como parâmetro livre das marginais exige um campo par a par e um $S$ que contenha o cobertor.
+  \item Comparação com modelos gráficos gaussianos nos dados contínuos e permutações estruturadas pela filogenia.
+\end{itemize}
+
+\bibliography{referencias}
+\end{document}

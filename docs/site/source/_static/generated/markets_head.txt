@@ -1,0 +1,8 @@
+           EQ_US EQ_EU EQ_BR BOND_US BOND_EU  GOLD
+date                                              
+2020-01-01  flat  flat  flat    flat    down    up
+2020-01-02  flat    up  flat    flat    down    up
+2020-01-03  flat  flat  flat    flat      up    up
+2020-01-06  flat  down  flat    down    flat    up
+2020-01-07  flat  flat  flat    down    down  flat
+2020-01-08  flat  flat  flat    down    down  flat

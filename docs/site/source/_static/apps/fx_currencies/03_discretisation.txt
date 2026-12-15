@@ -1,0 +1,28 @@
+[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+==============================================================================
+ tangara | Discretisation
+ tertiles of the devolatilised daily return relative to the other currencies
+ (units: recent standard deviations)
+==============================================================================
+   currency   lower  upper
+   --------  ------  -----
+   EUR       -0.215  0.220
+   GBP       -0.260  0.276
+   CHF       -0.260  0.252
+   SEK       -0.244  0.232
+   NOK       -0.231  0.249
+   DKK       -0.223  0.215
+   JPY       -0.369  0.294
+   KRW       -0.312  0.347
+   SGD       -0.195  0.242
+   INR       -0.352  0.324
+   AUD       -0.212  0.246
+   NZD       -0.226  0.264
+   CAD       -0.303  0.303
+   MXN       -0.298  0.345
+   BRL       -0.337  0.332
+   ZAR       -0.278  0.306
+ > Reading: state 0 = the currency fell against the other 15 by more than
+   its lower tertile (in units of its recent volatility), state 2 = it rose
+   by more than its upper tertile, state 1 = in between.
+==============================================================================

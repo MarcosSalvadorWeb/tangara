@@ -1,0 +1,279 @@
+% ---------------------------------------------------------------------------------------------
+\section{Objetivo e desenho dos estudos}\label{sec:obj}
+
+Este relatório verifica, por simulação, se cada método do \pkg{tangara} faz o que promete: se os
+estimadores recuperam o grafo verdadeiro à medida que $n$ cresce, se a escolha da penalização por validação
+cruzada funciona, se os testes mantêm o nível nominal sob a hipótese nula e têm poder sob alternativas, e se
+as quantidades de Monte Carlo (bootstrap, permutação) convergem. Também registra o processo de revisão por um
+conselho de quatro revisores independentes e o que foi corrigido em consequência
+(Seção~\ref{sec:conclave}).
+
+Usamos dados com grafo conhecido, simulados por dinâmica de Glauber (amostrador de Gibbs com varredura
+aleatória) de modelos de Potts. A Tabela~\ref{tab:exemplos} resume os três exemplos do pacote. A fração de
+variáveis atualizadas por passo controla a dependência serial: quanto menor, mais lenta a mistura.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Exemplos com grafo conhecido usados nos estudos. $\rho$ é o segundo autovalor do núcleo de Glauber
+(calculado exatamente): quanto mais perto de 1, mais lenta a mistura.}\label{tab:exemplos}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Exemplo & $p$ & estados & arestas & acoplamento & $\rho$ & mistura \\
+\midrule
+ações (\code{stocks}) & 9 & 3 & 10 & 1,1 & 0,544\textsuperscript{a} & rápida \\
+rede social (\code{social}) & 12 & 2 & 15 & 0,9 & 0,960 & lenta \\
+tipo EEG (\code{eeg}) & 10 & 2 & 13 & 0,8 & 0,983 & muito lenta \\
+\bottomrule
+\multicolumn{7}{@{}l}{\footnotesize \textsuperscript{a} estimado da cadeia conjunta (o núcleo exato não foi calculado para 3 estados).}
+\end{tabular}
+\end{table}
+
+Todo estudo é reproduzível: \path{docs/report/run_studies.py} (versão 0.3),
+\path{docs/report/run_studies_v04.py} (S1--S7) e \path{docs/report/run_studies_v05.py} (S8--S11), com sementes
+fixas e resultados guardados em cache.
+Taxas de rejeição com $R$ réplicas têm erro de Monte Carlo de aproximadamente $\sqrt{0{,}05\cdot0{,}95/R}$,
+ou seja, $0{,}015$ para $R=200$.
+
+\begin{tcolorbox}[enhanced,colback=boxblue,colframe=mrfblue,boxrule=0.6pt,arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt,fontupper=\small,title={\sffamily\bfseries Principais conclusões},coltitle=white,colbacktitle=mrfblue]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Convergência.} O estimador global recupera o grafo exato com probabilidade crescente em $n$ nos
+        três exemplos; o valor de $c$ que funciona em amostras finitas cresce com a dependência serial, e a
+        validação cruzada o acompanha (Seção~\ref{sec:asymp}).
+  \item \textbf{Tamanho amostral.} A curva de convergência das subamostras é o guia prático
+        (Tabela~\ref{tab:convguide}): séries que misturam devagar precisam de mais dados.
+  \item \textbf{Testes por aresta e de mudança.} Mantêm o nível com o nulo adequado; com janelas dependentes, o
+        nulo por blocos é o seguro (Seção~\ref{sec:change}).
+  \item \textbf{Interações.} O teste de Wald com covariância bootstrap em blocos mantém o nível depois da
+        correção do comprimento de bloco na versão 0.6 (\SIXbsizeA{} e \SIXbsizeB{} em \SIXbR{} réplicas, S9b) e o
+        intervalo cobre o valor verdadeiro; a permutação em blocos chegou a 12\% e o qui-quadrado a 24\% em séries
+        temporais (S9).
+  \item \textbf{Mudança de dependência (novo).} Comparar a interação de cada aresta detecta a mudança de uma
+        única interação em todas as réplicas, contra 20\% do teste $W$ sobre grafos estimados (S8).
+  \item \textbf{Comunidades (novo).} Herdam a qualidade do grafo; o teste de modularidade tem pouco poder em
+        grafos pequenos (S11).
+  \item \textbf{Ajuste por covariáveis (0.6).} Com um regime oculto comum, \code{adjust\_for} elimina as arestas
+        falsas (de \SXIIfpNone{} para \SXIIfpZ{} por grafo) e reduz a rejeição de um par não ligado de \SXIIrejNone{}
+        para \SXIIrejZ{} (S12).
+  \item \textbf{Estrutura (0.6).} A ponte entre dois blocos é encontrada em \SXIIIbridge{} dos grafos estimados
+        (S13).
+  \item \textbf{Velocidade.} O fluxo principal ficou \STenGainOne{} vezes mais rápido com um processo e
+        \STenGainTwo{} com dois (S10).
+\end{enumerate}
+\end{tcolorbox}
+
+% ---------------------------------------------------------------------------------------------
+\section{Recuperação do grafo e convergência em $n$}\label{sec:asymp}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/ef_asymptotic.pdf}
+\caption{Probabilidade de recuperar exatamente o grafo verdadeiro em função de $n$ (10 réplicas por ponto;
+faixas: intervalos de Wilson de 95\%, largos com 10 réplicas).}
+\label{fig:asymp}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Desempenho assintótico por exemplo e método: menor $n$ com $P(\text{exata})\geq0{,}9$, e em
+$n=16000$ a probabilidade de recuperação exata, falsos positivos (FP) e negativos (FN) médios. Tempo por
+ajuste em $n=4000$, em segundos.}\label{tab:asymp}
+\input{gen/tab_asymptotic.tex}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} O estimador global converge nos três exemplos, mas a constante $c$ que funciona em amostras
+finitas depende da dependência serial (Figura~\ref{fig:asymp}, Tabela~\ref{tab:asymp}): com $c=0{,}5$ o exemplo
+de mistura rápida (ações) já é recuperado com $n=500$, enquanto o exemplo tipo EEG precisa de $c=2$ e
+$n=8000$. Com $c$ pequeno demais, sob forte dependência aparecem falsos positivos persistentes. A regra OU do
+estimador por nó acrescenta arestas falsas, e a seleção gulosa é a mais rápida mas perde arestas fracas.
+\end{reading}
+
+\subsection{Penalização escolhida por validação cruzada}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Valor de $c$ escolhido por validação cruzada temporal (média, mínimo e máximo em 4 réplicas) e
+qualidade do grafo resultante.}\label{tab:tuning}
+\input{gen/tab_tuning.tex}
+\end{table}
+
+A validação cruzada escolhe valores maiores de $c$ quando a dependência é maior (Tabela~\ref{tab:tuning}),
+acompanhando o padrão da Figura~\ref{fig:asymp}, e recupera o grafo exato na maior parte das réplicas com
+$n=4000$. Por isso o pacote recomenda \code{tune=True}.
+
+\subsection{Convergência das subamostras}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/ef_convergence.pdf}
+\caption{Jaccard entre grafos estimados em subamostras de tamanho $m$ e o grafo com todos os dados (média
+$\pm$ desvio-padrão). Janelas contíguas respeitam a ordem temporal; linhas aleatórias não.}
+\label{fig:conv}
+\end{figure}
+
+A curva da Figura~\ref{fig:conv} é a ferramenta prática para julgar se a amostra disponível é grande o
+bastante: ela se aproxima de 1 quando o grafo se estabiliza. A Tabela~\ref{tab:convguide} resume a curva num
+guia de tamanho amostral: a menor subamostra cujo grafo concorda, em média, 90\% com o grafo completo.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Guia de tamanho amostral: menor subamostra $m$ (e fração de $n$) com Jaccard médio $\geq0{,}9$ com o
+grafo completo, e o Jaccard na maior subamostra (90\% de $n$).}\label{tab:convguide}
+\begin{adjustbox}{max width=\linewidth}\input{gen/tab_conv_guide.tex}\end{adjustbox}
+\end{table} Com janelas contíguas a curva é mais baixa que
+com linhas aleatórias, porque uma janela contígua de uma série com dependência forte contém menos informação
+que o mesmo número de linhas espalhadas.
+
+% ---------------------------------------------------------------------------------------------
+\section{Validação: bootstrap e testes por aresta}\label{sec:valid}
+
+\subsection{Esquemas de bootstrap}
+
+\IfFileExists{gen/tab_bootstrap_fresh.tex}{%
+\begin{table}[!htbp]
+\centering\small
+\caption{Jaccard médio entre o grafo de referência e: grafos estimados em \emph{amostras novas} do mesmo modelo
+(o alvo), réplicas de subamostragem em blocos, bootstrap iid e bootstrap estacionário; e o número médio de
+arestas extras por réplica.}\label{tab:bootfresh}
+\input{gen/tab_bootstrap_fresh.tex}
+\end{table}}{}
+
+\BOOTTEXT
+
+\subsection{Testes de permutação por aresta}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Erro do tipo I a 5\% dos testes por aresta sob $H_0$ (aresta ausente), para cadeias com
+persistência crescente (200 réplicas).}\label{tab:permsize}
+\input{gen/tab_perm_size.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Poder (arestas verdadeiras) e taxa de falsos positivos entre não-arestas, nos três exemplos.}
+\label{tab:permpower}
+\input{gen/tab_perm_power.tex}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} Permutar sem respeitar o tempo (\code{conditional}, \code{crt}) é válido para dados
+independentes mas fica muito liberal sob persistência (Tabela~\ref{tab:permsize}): 45\% e 82\% de rejeições
+falsas. Permutar em blocos (\code{block\_conditional}, padrão para séries) mantém o nível até persistência
+0,9 e fica moderadamente liberal (12\%) com persistência extrema de 0,97. Os revisores R1 e R4 mostraram ainda
+que testar só as arestas \emph{selecionadas} nos mesmos dados é otimista: de 16 a 18\% de rejeições entre arestas
+falsamente selecionadas. A opção \code{split=True}, que seleciona numa metade e testa na outra, voltou a
+5,3\% no experimento de R4.
+\end{reading}
+
+% ---------------------------------------------------------------------------------------------
+\section{Testes de mudança do grafo}\label{sec:change}
+
+\subsection{Tamanho}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Taxa de rejeição a 5\% sem mudança (tamanho). Janelas: 20 grafos de 250 observações de uma única
+série estacionária de Glauber (8 nós, 10 arestas), metade contra metade; ``grafos independentes'': amostras de
+grafos com arestas Bernoulli independentes.}\label{tab:csize}
+\input{gen/tab_change_size.tex}
+\end{table}
+
+As quatro estatísticas mantêm o nível em todos os cenários da Tabela~\ref{tab:csize} (maior taxa observada:
+\SizeMaxRate). A estatística $M$ é conservadora, porque sua distribuição é discreta (muitos empates).
+
+\subsection{Janelas dependentes}
+
+\IfFileExists{gen/tab_change_dependent.tex}{%
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Tamanho dos testes quando a série mistura devagar (fração pequena de variáveis atualizadas por passo)
+e janelas consecutivas são dependentes. ``Dependência detectada'': proporção de réplicas em que
+\code{window\_dependence} rejeita a 5\%. Colunas seguintes: taxa de rejeição a 5\% de $W$ e da varredura com o nulo permutável, por
+blocos, cíclico e com a escolha automática.}\label{tab:cdep}
+\resizebox{\linewidth}{!}{\input{gen/tab_change_dependent.tex}}
+\end{table}}{}
+
+\DEPTEXT
+
+\subsection{Poder e localização}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/ef_change_power.pdf}
+\caption{(a) Poder em função do número de arestas que mudam entre os dois regimes (10 + 10 janelas de 250
+observações, intervalo de 20). (b) Poder com 2 arestas mudadas e comprimento total fixo, variando o
+comprimento da janela.}\label{fig:cpower}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Poder e acerto da localização da mudança ($|\hat k-k|\leq1$ janela).}\label{tab:cpower}
+\input{gen/tab_change_power.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Efeito do comprimento da janela (comprimento total fixo de 10000 observações).}\label{tab:cwin}
+\input{gen/tab_change_window.tex}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} Com duas arestas mudando (uma removida e outra criada), $M$ e $D_J$ rejeitam em todas as
+réplicas e $W$ em quase todas. A varredura localiza a mudança a menos de uma janela na maior parte das
+vezes. A Tabela~\ref{tab:cwin} mostra a troca entre comprimento e número de janelas: janelas curtas dão grafos
+ruidosos, mas muitas janelas; janelas longas demais deixam poucas janelas por período, e o teste de
+permutação perde resolução. Entre 250 e 500 observações por janela, com pelo menos 10 janelas por período, o
+poder foi máximo neste cenário.
+\end{reading}
+
+% ---------------------------------------------------------------------------------------------
+\section{Grafos entre unidades}\label{sec:units}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Recuperação de 5 grupos plantados em 6 dimensões (misturas gaussianas) em função de $n$ e da
+separação entre os centros. Homofilia: proporção de arestas dentro do mesmo grupo (ao acaso: 0,20). ARI e
+NMI: comunidades de Louvain contra os grupos verdadeiros. Médias de 10 réplicas.}\label{tab:units}
+\input{gen/tab_units.tex}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} Mais de 83\% das arestas ligam unidades do mesmo grupo mesmo com separação pequena, contra
+20\% ao acaso, e quase todas com separação grande (Tabela~\ref{tab:units}). A regra mútua deixa de 3 a 16\% de
+unidades isoladas e fragmenta as comunidades (ARI baixo). A regra união não deixa isolados e dá comunidades
+muito mais próximas dos grupos (ARI de 0,6 a 0,8). O $k$ escolhido cresce devagar com $n$. Como apontou R1, o
+erro de reconstrução tem um mínimo mesmo sem estrutura; a existência de grupos deve ser julgada pela homofilia
+e pela estabilidade, não pelo próprio $k$.
+\end{reading}
+
+\input{eficacia_v06.tex}
+\input{eficacia_v05.tex}
+
+% ---------------------------------------------------------------------------------------------
+\section{Convergência de Monte Carlo}\label{sec:mc}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figs/ef_mc.pdf}
+\caption{Média acumulada do Jaccard do bootstrap com $\pm2$ erros de Monte Carlo (rede social, $c=1$).}
+\label{fig:mc}
+\end{figure}
+
+O erro de Monte Carlo do Jaccard médio cai como $1/\sqrt B$ e fica em \McSeFinal{} com $B=\McB$
+(Figura~\ref{fig:mc}). Para os testes de permutação, o p-valor da aresta mais fraca da rede social ficou no
+piso $2/(B+1)$ para $B=99$, $499$ e $1999$ em todas as 20 sementes. A aresta é tão forte que nenhuma permutação
+alcança a estatística observada, e o p-valor só pode ser lido como ``menor que o piso''. Por isso o relatório
+imprime ``$\leq$ piso'' e avisa quando o piso, depois de Holm, passa de $\alpha$.
+
+% ---------------------------------------------------------------------------------------------
+\section{Revisão teórica (versão 0.6)}\label{sec:revteo}
+\input{conclave_v06.tex}
+
+% ---------------------------------------------------------------------------------------------
+\section{Segundo conselho de revisores (versão 0.5)}\label{sec:conclave5}
+\input{conclave_v05.tex}
+
+% ---------------------------------------------------------------------------------------------
+\section{Primeiro conselho de revisores (versão 0.4)}\label{sec:conclave}
+\input{conclave.tex}

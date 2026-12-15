@@ -1,0 +1,17 @@
+[california_communities | mode FULL | tangara 0.5.0 | 2026-12-13T08:13:32]
+==============================================================================
+ tangara | Spatial autocorrelation (Moran's I, 8 nearest block groups)
+==============================================================================
+   covariate             Moran I       E[I]  p-value
+   --------------------  -------  ---------  -------
+   median_income           0.596  -4.92e-05    0.005
+   median_house_value      0.832  -4.92e-05    0.005
+   housing_median_age      0.575  -4.92e-05    0.005
+   rooms_per_household     0.539  -4.92e-05    0.005
+   bedrooms_per_room       0.527  -4.92e-05    0.005
+   people_per_household    0.520  -4.92e-05    0.005
+ > Reading: I close to 0 means no spatial pattern; values near 1 mean that
+   neighbouring block groups have very similar values. All covariates are
+   clustered in space; the strongest is median_house_value (I = 0.83) and
+   the weakest people_per_household (I = 0.52).
+==============================================================================

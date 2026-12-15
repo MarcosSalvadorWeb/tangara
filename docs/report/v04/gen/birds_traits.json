@@ -1,0 +1,1344 @@
+{
+ "meta": {
+  "application": "birds_traits",
+  "mode": "FULL",
+  "tangara": "0.4.0",
+  "run_at": "2026-12-12T17:31:46"
+ },
+ "n_species": 10906,
+ "n_orders": 36,
+ "n_families": 243,
+ "c_selected": 0.1,
+ "edges": [
+  {
+   "u": "BeakWidth",
+   "v": "BeakDepth",
+   "strength": 5555.011025511447,
+   "cmi": 0.2546768304383219,
+   "association": 0.5539033151216902
+  },
+  {
+   "u": "Habitat",
+   "v": "Lifestyle",
+   "strength": 3407.550929634357,
+   "cmi": 0.15622368098495298,
+   "association": 0.10087370216223916
+  },
+  {
+   "u": "Wing",
+   "v": "Mass",
+   "strength": 3274.6091229612675,
+   "cmi": 0.15012878795936763,
+   "association": 0.40143421576146265
+  },
+  {
+   "u": "Wing",
+   "v": "HWI",
+   "strength": 3225.131700296458,
+   "cmi": 0.147860430052339,
+   "association": 0.33103132807517277
+  },
+  {
+   "u": "Tarsus",
+   "v": "Lifestyle",
+   "strength": 2656.390264339998,
+   "cmi": 0.1217857264051832,
+   "association": 0.13419103144858321
+  },
+  {
+   "u": "HWI",
+   "v": "Lifestyle",
+   "strength": 2345.471933195172,
+   "cmi": 0.10753126412998712,
+   "association": -0.09345684763889169
+  },
+  {
+   "u": "Wing",
+   "v": "Tail",
+   "strength": 2121.165371536669,
+   "cmi": 0.09724763302495079,
+   "association": 0.2798326530505878
+  },
+  {
+   "u": "Diet",
+   "v": "Lifestyle",
+   "strength": 1933.5192219475848,
+   "cmi": 0.08864474701796776,
+   "association": 0.020788420938223452
+  },
+  {
+   "u": "BeakLength",
+   "v": "Diet",
+   "strength": 1821.174875440266,
+   "cmi": 0.08349417180658933,
+   "association": 0.0038341910450331437
+  },
+  {
+   "u": "BeakDepth",
+   "v": "Diet",
+   "strength": 1688.4402696832476,
+   "cmi": 0.07740877818109113,
+   "association": 0.0902872679696385
+  },
+  {
+   "u": "BeakWidth",
+   "v": "Lifestyle",
+   "strength": 1529.603253995495,
+   "cmi": 0.07012668503593099,
+   "association": -0.014167753227191484
+  },
+  {
+   "u": "Tarsus",
+   "v": "HWI",
+   "strength": 1474.613741291394,
+   "cmi": 0.06760561806780738,
+   "association": -0.2615269179333458
+  },
+  {
+   "u": "BeakLength",
+   "v": "BeakDepth",
+   "strength": 1397.5708378341842,
+   "cmi": 0.06407348422152016,
+   "association": 0.09480792719484497
+  },
+  {
+   "u": "Tarsus",
+   "v": "Mass",
+   "strength": 1389.361167503404,
+   "cmi": 0.0636971010226929,
+   "association": 0.19692634617314653
+  },
+  {
+   "u": "Tail",
+   "v": "Lifestyle",
+   "strength": 1311.6601065022896,
+   "cmi": 0.06013479307293795,
+   "association": -0.06322154173309745
+  },
+  {
+   "u": "BeakLength",
+   "v": "Tarsus",
+   "strength": 1288.7268423547275,
+   "cmi": 0.05908338723457193,
+   "association": 0.1333558086244754
+  },
+  {
+   "u": "Mass",
+   "v": "Diet",
+   "strength": 1203.2481932547162,
+   "cmi": 0.055164505467529545,
+   "association": 0.09013773107172796
+  },
+  {
+   "u": "BeakDepth",
+   "v": "Mass",
+   "strength": 1174.2010875991814,
+   "cmi": 0.05383280247592305,
+   "association": 0.13416099159488945
+  },
+  {
+   "u": "HWI",
+   "v": "Habitat",
+   "strength": 1092.6122854573305,
+   "cmi": 0.05009225588942143,
+   "association": -0.04461076316075037
+  },
+  {
+   "u": "BeakLength",
+   "v": "Habitat",
+   "strength": 1001.5633276539902,
+   "cmi": 0.04591799594988433,
+   "association": -0.03192014659985981
+  },
+  {
+   "u": "Habitat",
+   "v": "Diet",
+   "strength": 982.4035503307623,
+   "cmi": 0.045039590607703,
+   "association": 0.03879349326012048
+  },
+  {
+   "u": "Tarsus",
+   "v": "Tail",
+   "strength": 956.9685858083567,
+   "cmi": 0.0438734910054531,
+   "association": 0.13897063374028365
+  },
+  {
+   "u": "BeakLength",
+   "v": "Wing",
+   "strength": 838.9944373348089,
+   "cmi": 0.03846481007422294,
+   "association": 0.15942475732231384
+  },
+  {
+   "u": "BeakLength",
+   "v": "Mass",
+   "strength": 765.273778986159,
+   "cmi": 0.0350849889505339,
+   "association": 0.14092447644338707
+  },
+  {
+   "u": "BeakWidth",
+   "v": "Tail",
+   "strength": 618.3221037049952,
+   "cmi": 0.02834779496178378,
+   "association": 0.1155928583311395
+  },
+  {
+   "u": "BeakWidth",
+   "v": "Wing",
+   "strength": 592.8485820798046,
+   "cmi": 0.02717992765826417,
+   "association": 0.07258592430569306
+  }
+ ],
+ "n_edges": 26,
+ "shape_edges": [
+  {
+   "u": "BeakWidth",
+   "v": "BeakDepth",
+   "strength": 5585.183833137338,
+   "cmi": 0.2560601427261557,
+   "association": 0.5372988816926866
+  },
+  {
+   "u": "Habitat",
+   "v": "Lifestyle",
+   "strength": 4012.2615588650533,
+   "cmi": 0.18394743988989165,
+   "association": 0.12288389877774843
+  },
+  {
+   "u": "Wing",
+   "v": "HWI",
+   "strength": 3733.1992324499524,
+   "cmi": 0.17115345830061007,
+   "association": 0.4766712725952596
+  },
+  {
+   "u": "BeakLength",
+   "v": "Diet",
+   "strength": 3208.9835482572926,
+   "cmi": 0.14712009665602935,
+   "association": -0.007376144775223002
+  },
+  {
+   "u": "BeakLength",
+   "v": "Mass",
+   "strength": 3068.4392821029196,
+   "cmi": 0.14067665881661698,
+   "association": 0.012982600623205998
+  },
+  {
+   "u": "Wing",
+   "v": "Tail",
+   "strength": 2855.1070646219887,
+   "cmi": 0.13089616104090734,
+   "association": 0.3877593808245531
+  },
+  {
+   "u": "Mass",
+   "v": "Diet",
+   "strength": 2773.334870379983,
+   "cmi": 0.12714720660123505,
+   "association": 0.1778085841606579
+  },
+  {
+   "u": "BeakDepth",
+   "v": "Mass",
+   "strength": 2705.715028577706,
+   "cmi": 0.12404708548428366,
+   "association": 0.21348455964855934
+  },
+  {
+   "u": "Tarsus",
+   "v": "Lifestyle",
+   "strength": 2676.880407608097,
+   "cmi": 0.12272512413430717,
+   "association": 0.17109892968334786
+  },
+  {
+   "u": "Tarsus",
+   "v": "HWI",
+   "strength": 2509.2884949898616,
+   "cmi": 0.11504165115505138,
+   "association": -0.2736165023726244
+  },
+  {
+   "u": "Mass",
+   "v": "Habitat",
+   "strength": 2268.8304724231675,
+   "cmi": 0.10401753495463673,
+   "association": -0.07409311035356171
+  },
+  {
+   "u": "Tail",
+   "v": "Mass",
+   "strength": 2095.273634162135,
+   "cmi": 0.09606059206703527,
+   "association": 0.16260148516942294
+  },
+  {
+   "u": "Tarsus",
+   "v": "Mass",
+   "strength": 2072.214620719803,
+   "cmi": 0.09500342108586066,
+   "association": -0.1603310580951609
+  },
+  {
+   "u": "Diet",
+   "v": "Lifestyle",
+   "strength": 2055.4729225043975,
+   "cmi": 0.09423587577994447,
+   "association": 0.036279339610175015
+  },
+  {
+   "u": "Tarsus",
+   "v": "Diet",
+   "strength": 2024.9325234757698,
+   "cmi": 0.09283571077756037,
+   "association": -0.06468450411700373
+  },
+  {
+   "u": "Wing",
+   "v": "Lifestyle",
+   "strength": 2020.1818916012098,
+   "cmi": 0.0926179117738108,
+   "association": -0.05882756841147183
+  },
+  {
+   "u": "BeakLength",
+   "v": "BeakWidth",
+   "strength": 1842.5072167453218,
+   "cmi": 0.08447218121901737,
+   "association": 0.16762855641599791
+  },
+  {
+   "u": "BeakDepth",
+   "v": "Lifestyle",
+   "strength": 1552.4383827459424,
+   "cmi": 0.07117359172708446,
+   "association": -0.0023174177452507873
+  },
+  {
+   "u": "BeakWidth",
+   "v": "Lifestyle",
+   "strength": 1543.7230180556535,
+   "cmi": 0.07077402430142549,
+   "association": -0.016103426439481826
+  },
+  {
+   "u": "HWI",
+   "v": "Habitat",
+   "strength": 1462.1932040993242,
+   "cmi": 0.06703618210635556,
+   "association": -0.0003255528707459385
+  },
+  {
+   "u": "BeakWidth",
+   "v": "Diet",
+   "strength": 1421.3177275374874,
+   "cmi": 0.06516219180001417,
+   "association": -0.03126370752583207
+  },
+  {
+   "u": "BeakDepth",
+   "v": "Diet",
+   "strength": 1407.9973226586753,
+   "cmi": 0.06455150021373347,
+   "association": 0.046452892611005075
+  },
+  {
+   "u": "BeakWidth",
+   "v": "Tarsus",
+   "strength": 1401.4006102736248,
+   "cmi": 0.06424906520624664,
+   "association": -0.13226956539559412
+  },
+  {
+   "u": "BeakLength",
+   "v": "Habitat",
+   "strength": 1391.8232299914234,
+   "cmi": 0.06380997753514758,
+   "association": -0.03371021592583693
+  },
+  {
+   "u": "Tail",
+   "v": "Habitat",
+   "strength": 1385.954514508543,
+   "cmi": 0.06354091850874447,
+   "association": 0.09435582958800032
+  },
+  {
+   "u": "Tarsus",
+   "v": "Tail",
+   "strength": 1344.52680398981,
+   "cmi": 0.061641610305946115,
+   "association": 0.11974635840797955
+  },
+  {
+   "u": "BeakLength",
+   "v": "Wing",
+   "strength": 1224.0166266107444,
+   "cmi": 0.05611666177397007,
+   "association": 0.10909527161258008
+  },
+  {
+   "u": "HWI",
+   "v": "Tail",
+   "strength": 946.7201176791068,
+   "cmi": 0.04340363642406492,
+   "association": -0.17821100541561893
+  }
+ ],
+ "jaccard_size_shape": 0.5,
+ "tuning": [
+  {
+   "value": 0.01,
+   "pseudo_loglik_mean": -6.651223700711137,
+   "pseudo_loglik_se": 0.03625233360010443,
+   "rmse_mean": 0.4113514951909226,
+   "rmse_se": 0.0011656472777805994,
+   "n_edges_mean": 28.2,
+   "selected": false
+  },
+  {
+   "value": 0.02,
+   "pseudo_loglik_mean": -6.611200103562773,
+   "pseudo_loglik_se": 0.027183560043873,
+   "rmse_mean": 0.410909800038789,
+   "rmse_se": 0.0009240589053108822,
+   "n_edges_mean": 27.2,
+   "selected": false
+  },
+  {
+   "value": 0.05,
+   "pseudo_loglik_mean": -6.565823807388226,
+   "pseudo_loglik_se": 0.03894897812407645,
+   "rmse_mean": 0.4098631457356543,
+   "rmse_se": 0.0013514387404072754,
+   "n_edges_mean": 27.2,
+   "selected": false
+  },
+  {
+   "value": 0.1,
+   "pseudo_loglik_mean": -6.570743881071491,
+   "pseudo_loglik_se": 0.03917566428703942,
+   "rmse_mean": 0.41105464107560474,
+   "rmse_se": 0.001241254113838003,
+   "n_edges_mean": 25.6,
+   "selected": true
+  },
+  {
+   "value": 0.2,
+   "pseudo_loglik_mean": -6.645870072033797,
+   "pseudo_loglik_se": 0.02408666835263561,
+   "rmse_mean": 0.41341570645843567,
+   "rmse_se": 0.0008716372652642387,
+   "n_edges_mean": 24.0,
+   "selected": false
+  },
+  {
+   "value": 0.35,
+   "pseudo_loglik_mean": -6.791333599160675,
+   "pseudo_loglik_se": 0.008540969942472457,
+   "rmse_mean": 0.419326170828677,
+   "rmse_se": 0.000579190721998049,
+   "n_edges_mean": 21.0,
+   "selected": false
+  },
+  {
+   "value": 0.5,
+   "pseudo_loglik_mean": -6.820786045869697,
+   "pseudo_loglik_se": 0.022369277129824054,
+   "rmse_mean": 0.42008128051467386,
+   "rmse_se": 0.0010071264508226705,
+   "n_edges_mean": 20.2,
+   "selected": false
+  },
+  {
+   "value": 1.0,
+   "pseudo_loglik_mean": -7.042336815172801,
+   "pseudo_loglik_se": 0.04955404147678226,
+   "rmse_mean": 0.4268982281154855,
+   "rmse_se": 0.0018022809853207946,
+   "n_edges_mean": 16.8,
+   "selected": false
+  }
+ ],
+ "bootstrap_iid": {
+  "scheme": "subsample",
+  "block_size": 243,
+  "n_boot": 100,
+  "mean_jaccard": 0.7135946640730918,
+  "jaccard_ci95": [
+   0.5454545454545454,
+   0.8888888888888888
+  ],
+  "mc_se_mean_jaccard": 0.00929249750965239,
+  "mean_pairwise_jaccard": 0.6537782097720884,
+  "prop_identical_to_reference": 0.0,
+  "stable_vs_reference_jaccard": 0.8518518518518519,
+  "recovered_share": 0.8084615384615385,
+  "extra_edges_mean": 3.66
+ },
+ "bootstrap_family": {
+  "scheme": "cluster",
+  "block_size": null,
+  "n_boot": 100,
+  "mean_jaccard": 0.7328490142661035,
+  "jaccard_ci95": [
+   0.5687973484848485,
+   0.8888888888888888
+  ],
+  "mc_se_mean_jaccard": 0.008523927996036173,
+  "mean_pairwise_jaccard": 0.6552903816619542,
+  "prop_identical_to_reference": 0.0,
+  "stable_vs_reference_jaccard": 0.8518518518518519,
+  "recovered_share": 0.8453846153846154,
+  "extra_edges_mean": 4.159999999999999
+ },
+ "edge_freq_family": {
+  "BeakLength": {
+   "BeakLength": 0.0,
+   "BeakWidth": 0.29,
+   "BeakDepth": 0.9,
+   "Tarsus": 0.87,
+   "Wing": 0.69,
+   "HWI": 0.0,
+   "Tail": 0.15,
+   "Mass": 0.63,
+   "Habitat": 0.74,
+   "Diet": 0.89,
+   "Lifestyle": 0.05
+  },
+  "BeakWidth": {
+   "BeakLength": 0.29,
+   "BeakWidth": 0.0,
+   "BeakDepth": 1.0,
+   "Tarsus": 0.26,
+   "Wing": 0.53,
+   "HWI": 0.05,
+   "Tail": 0.71,
+   "Mass": 0.07,
+   "Habitat": 0.1,
+   "Diet": 0.25,
+   "Lifestyle": 0.78
+  },
+  "BeakDepth": {
+   "BeakLength": 0.9,
+   "BeakWidth": 1.0,
+   "BeakDepth": 0.0,
+   "Tarsus": 0.07,
+   "Wing": 0.02,
+   "HWI": 0.07,
+   "Tail": 0.28,
+   "Mass": 0.98,
+   "Habitat": 0.0,
+   "Diet": 0.97,
+   "Lifestyle": 0.34
+  },
+  "Tarsus": {
+   "BeakLength": 0.87,
+   "BeakWidth": 0.26,
+   "BeakDepth": 0.07,
+   "Tarsus": 0.0,
+   "Wing": 0.0,
+   "HWI": 0.95,
+   "Tail": 0.89,
+   "Mass": 1.0,
+   "Habitat": 0.14,
+   "Diet": 0.44,
+   "Lifestyle": 0.92
+  },
+  "Wing": {
+   "BeakLength": 0.69,
+   "BeakWidth": 0.53,
+   "BeakDepth": 0.02,
+   "Tarsus": 0.0,
+   "Wing": 0.0,
+   "HWI": 1.0,
+   "Tail": 1.0,
+   "Mass": 1.0,
+   "Habitat": 0.0,
+   "Diet": 0.31,
+   "Lifestyle": 0.16
+  },
+  "HWI": {
+   "BeakLength": 0.0,
+   "BeakWidth": 0.05,
+   "BeakDepth": 0.07,
+   "Tarsus": 0.95,
+   "Wing": 1.0,
+   "HWI": 0.0,
+   "Tail": 0.0,
+   "Mass": 0.0,
+   "Habitat": 1.0,
+   "Diet": 0.73,
+   "Lifestyle": 0.84
+  },
+  "Tail": {
+   "BeakLength": 0.15,
+   "BeakWidth": 0.71,
+   "BeakDepth": 0.28,
+   "Tarsus": 0.89,
+   "Wing": 1.0,
+   "HWI": 0.0,
+   "Tail": 0.0,
+   "Mass": 0.0,
+   "Habitat": 0.21,
+   "Diet": 0.02,
+   "Lifestyle": 0.81
+  },
+  "Mass": {
+   "BeakLength": 0.63,
+   "BeakWidth": 0.07,
+   "BeakDepth": 0.98,
+   "Tarsus": 1.0,
+   "Wing": 1.0,
+   "HWI": 0.0,
+   "Tail": 0.0,
+   "Mass": 0.0,
+   "Habitat": 0.05,
+   "Diet": 0.44,
+   "Lifestyle": 0.1
+  },
+  "Habitat": {
+   "BeakLength": 0.74,
+   "BeakWidth": 0.1,
+   "BeakDepth": 0.0,
+   "Tarsus": 0.14,
+   "Wing": 0.0,
+   "HWI": 1.0,
+   "Tail": 0.21,
+   "Mass": 0.05,
+   "Habitat": 0.0,
+   "Diet": 0.91,
+   "Lifestyle": 1.0
+  },
+  "Diet": {
+   "BeakLength": 0.89,
+   "BeakWidth": 0.25,
+   "BeakDepth": 0.97,
+   "Tarsus": 0.44,
+   "Wing": 0.31,
+   "HWI": 0.73,
+   "Tail": 0.02,
+   "Mass": 0.44,
+   "Habitat": 0.91,
+   "Diet": 0.0,
+   "Lifestyle": 0.53
+  },
+  "Lifestyle": {
+   "BeakLength": 0.05,
+   "BeakWidth": 0.78,
+   "BeakDepth": 0.34,
+   "Tarsus": 0.92,
+   "Wing": 0.16,
+   "HWI": 0.84,
+   "Tail": 0.81,
+   "Mass": 0.1,
+   "Habitat": 1.0,
+   "Diet": 0.53,
+   "Lifestyle": 0.0
+  }
+ },
+ "edge_tests": [
+  {
+   "u": "BeakLength",
+   "v": "BeakDepth",
+   "is_edge": true,
+   "stat_vu": 0.09399548737019331,
+   "p_vu": 0.001,
+   "stat_uv": 0.03839656215585988,
+   "p_uv": 0.001,
+   "lr_stat": 1025.1147852593283,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "BeakLength",
+   "v": "Wing",
+   "is_edge": true,
+   "stat_vu": 0.035500845097620116,
+   "p_vu": 0.001,
+   "stat_uv": 0.0351571170222228,
+   "p_uv": 0.001,
+   "lr_stat": 387.172216634645,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "BeakLength",
+   "v": "Mass",
+   "is_edge": true,
+   "stat_vu": 0.056515142568347686,
+   "p_vu": 0.001,
+   "stat_uv": 0.03007234623673743,
+   "p_uv": 0.001,
+   "lr_stat": 616.3541448503998,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "BeakLength",
+   "v": "Habitat",
+   "is_edge": true,
+   "stat_vu": 0.04177996306011112,
+   "p_vu": 0.001,
+   "stat_uv": 0.0555148639505375,
+   "p_uv": 0.001,
+   "lr_stat": 605.445106244562,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "BeakLength",
+   "v": "Diet",
+   "is_edge": true,
+   "stat_vu": 0.09532350285478301,
+   "p_vu": 0.001,
+   "stat_uv": 0.08754741922275154,
+   "p_uv": 0.001,
+   "lr_stat": 1039.5981221342636,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "BeakWidth",
+   "v": "BeakDepth",
+   "is_edge": true,
+   "stat_vu": 0.28597075183813564,
+   "p_vu": 0.001,
+   "stat_uv": 0.23646686914070122,
+   "p_uv": 0.001,
+   "lr_stat": 3118.7970195467074,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "BeakWidth",
+   "v": "Wing",
+   "is_edge": true,
+   "stat_vu": 0.02737450608819235,
+   "p_vu": 0.001,
+   "stat_uv": 0.03286748256783477,
+   "p_uv": 0.001,
+   "lr_stat": 358.452764884806,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "BeakWidth",
+   "v": "Tail",
+   "is_edge": true,
+   "stat_vu": 0.025020849381404822,
+   "p_vu": 0.001,
+   "stat_uv": 0.0382850792305574,
+   "p_uv": 0.001,
+   "lr_stat": 417.537074088459,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "BeakWidth",
+   "v": "Lifestyle",
+   "is_edge": true,
+   "stat_vu": 0.04061024260353717,
+   "p_vu": 0.001,
+   "stat_uv": 0.10221054451968747,
+   "p_uv": 0.001,
+   "lr_stat": 1114.7081985317116,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "BeakDepth",
+   "v": "Mass",
+   "is_edge": true,
+   "stat_vu": 0.0666346066608761,
+   "p_vu": 0.001,
+   "stat_uv": 0.06887014453036107,
+   "p_uv": 0.001,
+   "lr_stat": 751.0977962481178,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "BeakDepth",
+   "v": "Diet",
+   "is_edge": true,
+   "stat_vu": 0.05911726959982627,
+   "p_vu": 0.001,
+   "stat_uv": 0.1295662587555011,
+   "p_uv": 0.001,
+   "lr_stat": 1413.049617987495,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "Tarsus",
+   "v": "HWI",
+   "is_edge": true,
+   "stat_vu": 0.07370926131813568,
+   "p_vu": 0.001,
+   "stat_uv": 0.08015843120460056,
+   "p_uv": 0.001,
+   "lr_stat": 874.2078507173737,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "Tarsus",
+   "v": "Tail",
+   "is_edge": true,
+   "stat_vu": 0.05491035031166834,
+   "p_vu": 0.001,
+   "stat_uv": 0.05171837428060742,
+   "p_uv": 0.001,
+   "lr_stat": 598.8522804990549,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "Tarsus",
+   "v": "Mass",
+   "is_edge": true,
+   "stat_vu": 0.17299635700671254,
+   "p_vu": 0.001,
+   "stat_uv": 0.07027477957838149,
+   "p_uv": 0.001,
+   "lr_stat": 1886.698269515207,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "Tarsus",
+   "v": "Diet",
+   "is_edge": true,
+   "stat_vu": 0.0725890137082091,
+   "p_vu": 0.001,
+   "stat_uv": 0.0751418714214454,
+   "p_uv": 0.001,
+   "lr_stat": 819.4972497222836,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "Tarsus",
+   "v": "Lifestyle",
+   "is_edge": true,
+   "stat_vu": 0.1007025989911507,
+   "p_vu": 0.001,
+   "stat_uv": 0.15146823691822442,
+   "p_uv": 0.001,
+   "lr_stat": 1651.9125918301554,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "Wing",
+   "v": "HWI",
+   "is_edge": true,
+   "stat_vu": 0.11798262173328496,
+   "p_vu": 0.001,
+   "stat_uv": 0.1855132509276769,
+   "p_uv": 0.001,
+   "lr_stat": 2023.2075146172442,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "Wing",
+   "v": "Tail",
+   "is_edge": true,
+   "stat_vu": 0.07555813928226293,
+   "p_vu": 0.001,
+   "stat_uv": 0.14150189512105976,
+   "p_uv": 0.001,
+   "lr_stat": 1543.2196681902778,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "Wing",
+   "v": "Mass",
+   "is_edge": true,
+   "stat_vu": 0.14904597957300716,
+   "p_vu": 0.001,
+   "stat_uv": 0.18607348353949726,
+   "p_uv": 0.001,
+   "lr_stat": 2029.317411481757,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "HWI",
+   "v": "Habitat",
+   "is_edge": true,
+   "stat_vu": 0.06630856964797407,
+   "p_vu": 0.001,
+   "stat_uv": 0.06518537653371499,
+   "p_uv": 0.001,
+   "lr_stat": 723.1612605808052,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "HWI",
+   "v": "Diet",
+   "is_edge": true,
+   "stat_vu": 0.06022600782138115,
+   "p_vu": 0.001,
+   "stat_uv": 0.1002937656706613,
+   "p_uv": 0.001,
+   "lr_stat": 1093.803808404232,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "HWI",
+   "v": "Lifestyle",
+   "is_edge": true,
+   "stat_vu": 0.08734943852390445,
+   "p_vu": 0.001,
+   "stat_uv": 0.14190281225751936,
+   "p_uv": 0.001,
+   "lr_stat": 1547.5920704805062,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "Tail",
+   "v": "Lifestyle",
+   "is_edge": true,
+   "stat_vu": 0.05178215547444152,
+   "p_vu": 0.001,
+   "stat_uv": 0.06915146273779041,
+   "p_uv": 0.001,
+   "lr_stat": 754.1658526183422,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "Habitat",
+   "v": "Diet",
+   "is_edge": true,
+   "stat_vu": 0.061100298148890765,
+   "p_vu": 0.001,
+   "stat_uv": 0.07650426974264611,
+   "p_uv": 0.001,
+   "lr_stat": 834.3555658132985,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  },
+  {
+   "u": "Habitat",
+   "v": "Lifestyle",
+   "is_edge": true,
+   "stat_vu": 0.1616646546484211,
+   "p_vu": 0.001,
+   "stat_uv": 0.17617786977894992,
+   "p_uv": 0.001,
+   "lr_stat": 1921.395847809228,
+   "p_value": 0.002,
+   "p_holm": 0.05,
+   "q_bh": 0.002,
+   "significant": true
+  }
+ ],
+ "lifestyle_neighbours": [
+  "BeakWidth",
+  "Tarsus",
+  "HWI",
+  "Tail",
+  "Habitat",
+  "Diet"
+ ],
+ "clade": {
+  "W": 13.199999999999998,
+  "p_W": 0.0002,
+  "M": 1.0,
+  "p_M": 0.0002,
+  "DJ": 0.12793702757248637,
+  "p_DJ": 0.0002,
+  "within": {
+   "Passeriformes": 0.5761067105844717,
+   "other": 0.4617671355492096
+  },
+  "between": 0.3909998954943542,
+  "top": [
+   {
+    "u": "HWI",
+    "v": "Lifestyle",
+    "freq_Passeriformes": 0.0,
+    "freq_other": 1.0,
+    "difference": 1.0,
+    "p_edge": 0.0002,
+    "q_edge": 0.0098
+   },
+   {
+    "u": "Diet",
+    "v": "Lifestyle",
+    "freq_Passeriformes": 0.8,
+    "freq_other": 0.0,
+    "difference": 0.8,
+    "p_edge": 0.001,
+    "q_edge": 0.0245
+   },
+   {
+    "u": "BeakDepth",
+    "v": "Mass",
+    "freq_Passeriformes": 1.0,
+    "freq_other": 0.3,
+    "difference": 0.7,
+    "p_edge": 0.0036,
+    "q_edge": 0.049
+   },
+   {
+    "u": "Tarsus",
+    "v": "HWI",
+    "freq_Passeriformes": 0.9,
+    "freq_other": 0.2,
+    "difference": 0.7,
+    "p_edge": 0.004,
+    "q_edge": 0.049
+   },
+   {
+    "u": "BeakWidth",
+    "v": "Wing",
+    "freq_Passeriformes": 0.6,
+    "freq_other": 0.0,
+    "difference": 0.6,
+    "p_edge": 0.0104,
+    "q_edge": 0.10191999999999998
+   },
+   {
+    "u": "BeakLength",
+    "v": "Habitat",
+    "freq_Passeriformes": 0.1,
+    "freq_other": 0.7,
+    "difference": 0.6,
+    "p_edge": 0.0182,
+    "q_edge": 0.14863333333333334
+   },
+   {
+    "u": "Tarsus",
+    "v": "Habitat",
+    "freq_Passeriformes": 0.0,
+    "freq_other": 0.5,
+    "difference": 0.5,
+    "p_edge": 0.0262,
+    "q_edge": 0.182525
+   },
+   {
+    "u": "Wing",
+    "v": "Diet",
+    "freq_Passeriformes": 0.0,
+    "freq_other": 0.5,
+    "difference": 0.5,
+    "p_edge": 0.0298,
+    "q_edge": 0.182525
+   },
+   {
+    "u": "BeakWidth",
+    "v": "Habitat",
+    "freq_Passeriformes": 0.6,
+    "freq_other": 0.1,
+    "difference": 0.5,
+    "p_edge": 0.0558,
+    "q_edge": 0.2989
+   },
+   {
+    "u": "BeakLength",
+    "v": "Tail",
+    "freq_Passeriformes": 0.6,
+    "freq_other": 0.1,
+    "difference": 0.5,
+    "p_edge": 0.061,
+    "q_edge": 0.2989
+   }
+  ],
+  "n_edges_pass": 25,
+  "n_edges_other": 25,
+  "jaccard_full": 0.42857142857142855
+ },
+ "units": {
+  "k": 3,
+  "metric": "euclidean",
+  "n_edges": 9626,
+  "isolated": 1486,
+  "tuning_best": [
+   {
+    "metric": "euclidean",
+    "k": 3,
+    "error": 0.013053044486246071,
+    "se": 0.0003006747753410627
+   },
+   {
+    "metric": "mahalanobis",
+    "k": 4,
+    "error": 0.02920231170164192,
+    "se": 0.000676929389141685
+   },
+   {
+    "metric": "manhattan",
+    "k": 3,
+    "error": 0.014522018335991307,
+    "se": 0.0004670350439279292
+   }
+  ],
+  "comparisons": {
+   "order": {
+    "type": "groups",
+    "share_same": 0.9728859339289424,
+    "expected": 0.3726089480296836,
+    "ratio": 2.611010656275056,
+    "assortativity": 0.9570251252011123,
+    "p_value": 0.001,
+    "n_edges": 9626,
+    "n_perm": 999
+   },
+   "family": {
+    "type": "groups",
+    "share_same": 0.7679202160814461,
+    "expected": 0.015869911049632635,
+    "ratio": 48.388438579132576,
+    "assortativity": 0.7641868274221869,
+    "p_value": 0.001,
+    "n_edges": 9626,
+    "n_perm": 999
+   },
+   "genus": {
+    "type": "groups",
+    "share_same": 0.5255557864118013,
+    "expected": 0.001431724681257197,
+    "ratio": 367.0788059267868,
+    "assortativity": 0.5247522494057477,
+    "p_value": 0.001,
+    "n_edges": 9626,
+    "n_perm": 999
+   },
+   "habitat": {
+    "type": "groups",
+    "share_same": 0.67816330770829,
+    "expected": 0.4025486113580857,
+    "ratio": 1.6846743190104618,
+    "assortativity": 0.46649367674202047,
+    "p_value": 0.001,
+    "n_edges": 9626,
+    "n_perm": 999
+   },
+   "diet niche": {
+    "type": "groups",
+    "share_same": 0.7882817369623936,
+    "expected": 0.28770314049765533,
+    "ratio": 2.739913563678384,
+    "assortativity": 0.7042774168288394,
+    "p_value": 0.001,
+    "n_edges": 9626,
+    "n_perm": 999
+   },
+   "lifestyle": {
+    "type": "groups",
+    "share_same": 0.8219405776023271,
+    "expected": 0.41656990462309385,
+    "ratio": 1.9731156007201396,
+    "assortativity": 0.6963178705340749,
+    "p_value": 0.001,
+    "n_edges": 9626,
+    "n_perm": 999
+   },
+   "taxonomic distance": {
+    "type": "distance",
+    "r": 0.5525320714919374,
+    "p_value": 0.001,
+    "method": "spearman",
+    "n_perm": 999,
+    "n_units": 2000,
+    "null_q95": 0.02219202007372996
+   }
+  },
+  "stability": {
+   "scheme": "features",
+   "n_boot": 50,
+   "mean_jaccard": 0.2516067962143853,
+   "share_edges_support_70": 0.17047579472262622
+  },
+  "communities": 76,
+  "ari": {
+   "Order": {
+    "ari": 0.05603849567028798,
+    "nmi": 0.4714346180647688
+   },
+   "Family": {
+    "ari": 0.26936174065413093,
+    "nmi": 0.611236565536216
+   },
+   "HabitatGroup": {
+    "ari": 0.010462901788242955,
+    "nmi": 0.0991847300671051
+   },
+   "Lifestyle": {
+    "ari": 0.024103971952847393,
+    "nmi": 0.19956346118143878
+   }
+  },
+  "cross_order_edges": 261,
+  "swift_swallow": 0,
+  "raptor_links": {
+   "hawks-falcons": 19,
+   "hawks-owls": 18,
+   "falcons-owls": 3
+  },
+  "cross_order_share": 0.02711406607105755,
+  "cross_examples": [
+   {
+    "u": "Saltator_coerulescens",
+    "v": "Trachyphonus_vaillantii",
+    "order_u": "Passeriformes",
+    "order_v": "Piciformes",
+    "distance": 0.22283064721995882
+   },
+   {
+    "u": "Oriolus_xanthornus",
+    "v": "Dendrocopos_himalayensis",
+    "order_u": "Passeriformes",
+    "order_v": "Piciformes",
+    "distance": 0.23040613242156804
+   },
+   {
+    "u": "Megabyas_flammulatus",
+    "v": "Veniliornis_lignarius",
+    "order_u": "Passeriformes",
+    "order_v": "Piciformes",
+    "distance": 0.23074878287271344
+   },
+   {
+    "u": "Oriolus_xanthornus",
+    "v": "Leuconotopicus_villosus",
+    "order_u": "Passeriformes",
+    "order_v": "Piciformes",
+    "distance": 0.24049062210921543
+   },
+   {
+    "u": "Edolisoma_dispar",
+    "v": "Dendrocopos_major",
+    "order_u": "Passeriformes",
+    "order_v": "Piciformes",
+    "distance": 0.24411390733318888
+   },
+   {
+    "u": "Butastur_rufipennis",
+    "v": "Phalcoboenus_chimango",
+    "order_u": "Accipitriformes",
+    "order_v": "Falconiformes",
+    "distance": 0.24913322496149765
+   },
+   {
+    "u": "Oriolus_larvatus",
+    "v": "Melanerpes_formicivorus",
+    "order_u": "Passeriformes",
+    "order_v": "Piciformes",
+    "distance": 0.25247268864654837
+   },
+   {
+    "u": "Oriolus_phaeochromus",
+    "v": "Dinopium_rafflesii",
+    "order_u": "Passeriformes",
+    "order_v": "Piciformes",
+    "distance": 0.257268702449354
+   },
+   {
+    "u": "Oriolus_traillii",
+    "v": "Chrysophlegma_mentale",
+    "order_u": "Passeriformes",
+    "order_v": "Piciformes",
+    "distance": 0.2576710312001591
+   },
+   {
+    "u": "Prionochilus_olivaceus",
+    "v": "Picumnus_squamulatus",
+    "order_u": "Passeriformes",
+    "order_v": "Piciformes",
+    "distance": 0.26984389922111496
+   },
+   {
+    "u": "Oriolus_auratus",
+    "v": "Dendrocopos_major",
+    "order_u": "Passeriformes",
+    "order_v": "Piciformes",
+    "distance": 0.27155103798813496
+   },
+   {
+    "u": "Saltator_olivascens",
+    "v": "Trachyphonus_vaillantii",
+    "order_u": "Passeriformes",
+    "order_v": "Piciformes",
+    "distance": 0.2723310737193378
+   }
+  ],
+  "cross_pairs": {
+   "Passeriformes & Piciformes": 77,
+   "Cuculiformes & Passeriformes": 32,
+   "Accipitriformes & Falconiformes": 19,
+   "Accipitriformes & Strigiformes": 18,
+   "Charadriiformes & Gruiformes": 11,
+   "Ciconiiformes & Pelecaniformes": 10,
+   "Charadriiformes & Procellariiformes": 8,
+   "Columbiformes & Passeriformes": 6,
+   "Passeriformes & Strigiformes": 6,
+   "Accipitriformes & Cathartiformes": 5
+  }
+ },
+ "seconds": 215.92876362800598
+}

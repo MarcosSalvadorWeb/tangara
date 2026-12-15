@@ -1,0 +1,70 @@
+====================================================================================
+ tangara | Graph between units
+ nodes = units, edge = covariate profiles among each other's k nearest
+ (mutual rule)
+====================================================================================
+ units ................... 553
+ covariates .............. 7: Beak.Length_Culmen, Beak.Width, Beak.Depth,
+                           Tarsus.Length, Wing.Length, Tail.Length, Mass
+ distance ................ euclidean on zscore-standardised covariates
+ k (neighbours) .......... 3  (chosen by min)
+ edges ................... 451
+ degree .................. mean 1.63, max 3, isolated 96
+------------------------------------------------------------------------------------
+ Choice of k: leave-one-out reconstruction error E(k)
+------------------------------------------------------------------------------------
+   metric     k   error      se
+   ---------  -  ------  ------
+   euclidean  3  0.0251  0.0015
+   manhattan  4  0.0272  0.0018
+ > Reading: best k and minimum error for each distance (see the note below
+   on comparing distances).
+  E(k) for the chosen distance (euclidean):
+    k   error      se  chosen
+   --  ------  ------  ------
+    1  0.0316  0.0015
+    2  0.0261  0.0014
+    3  0.0251  0.0015  <--
+    4  0.0253  0.0016
+    5  0.0255  0.0016
+    7  0.0271  0.0018
+    9  0.0286  0.0018
+   12  0.0311  0.0020
+   15  0.0333  0.0021
+   20  0.0370  0.0023
+   26  0.0415  0.0025
+   35  0.0482  0.0029
+   46  0.0567  0.0034
+   60  0.0677  0.0042
+ > Reading: E(k) measures how well the k nearest units reconstruct each
+   unit's standardised covariates. It is computed in standardised Euclidean
+   space, so it favours the Euclidean distance when distances are compared;
+   choose the distance on substantive grounds when they differ little. E(k)
+   always has a minimum, even without group structure: use stability() and
+   the comparisons below to judge whether the neighbourhoods are
+   meaningful.
+------------------------------------------------------------------------------------
+ Stability
+------------------------------------------------------------------------------------
+ scheme .................. features (50 replicates)
+ mean Jaccard ............ 0.338
+ share of edges, support>=0.7 .. 28.8%
+ ! Warning: low stability (mean Jaccard 0.34): many individual edges would
+   change with slightly different covariates; interpret groups of edges
+   (communities, homophily), not single links.
+------------------------------------------------------------------------------------
+ Comparison with external structure
+------------------------------------------------------------------------------------
+   structure  test               observed  expected  ratio  extra      p-value
+   ---------  -----------------  --------  --------  -----  ---------  ---------  --
+   order      homophily             0.900  0.404     2.230  r = 0.833  <= 0.0010  **
+   family     homophily             0.896  0.377     2.375  r = 0.832  <= 0.0010  **
+   habitat    homophily             0.590  0.410     1.437  r = 0.331  <= 0.0010  **
+   taxonomy   Mantel (spearman)     0.262  -         -      n = 553    <= 0.0010  **
+ > Reading: homophily: share of edges joining units with the same label;
+   ratio > 1 means neighbours share the label more often than under random
+   relabelling (p-value); r is Newman's assortativity (0 = none, 1 = edges
+   only within labels). Mantel: rank correlation between covariate distance
+   and the external distance over all pairs (a global, large-scale
+   association).
+====================================================================================

@@ -1,0 +1,31 @@
+version,rep,task,seconds
+v0.4,0,tune (8 x 5 folds),15.483860871999923
+v0.4,0,bootstrap (100),19.670510404000197
+v0.4,0,edge tests (999),5.186798926000165
+v0.4,0,convergence (6 x 10),10.599560257000121
+v0.4,0,change scan (20 windows),1.5067091230000642
+"v0.5, 1 job",0,tune (8 x 5 folds),4.6417192760000034
+"v0.5, 1 job",0,bootstrap (100),13.102982008000026
+"v0.5, 1 job",0,edge tests (999),4.1439869130001625
+"v0.5, 1 job",0,convergence (6 x 10),7.228889919000039
+"v0.5, 1 job",0,change scan (20 windows),1.5044358129998727
+"v0.5, 2 jobs",0,tune (8 x 5 folds),4.184704599000042
+"v0.5, 2 jobs",0,bootstrap (100),6.778856335
+"v0.5, 2 jobs",0,edge tests (999),2.361698563000118
+"v0.5, 2 jobs",0,convergence (6 x 10),3.9156764449999173
+"v0.5, 2 jobs",0,change scan (20 windows),0.838209667000001
+v0.4,1,tune (8 x 5 folds),15.70869539499995
+v0.4,1,bootstrap (100),19.71355358400001
+v0.4,1,edge tests (999),5.563760902000013
+v0.4,1,convergence (6 x 10),11.621609642999829
+v0.4,1,change scan (20 windows),1.6096230240000295
+"v0.5, 1 job",1,tune (8 x 5 folds),4.656652560000111
+"v0.5, 1 job",1,bootstrap (100),13.037686328000063
+"v0.5, 1 job",1,edge tests (999),4.598566089999849
+"v0.5, 1 job",1,convergence (6 x 10),7.359242748000042
+"v0.5, 1 job",1,change scan (20 windows),1.4096978669999771
+"v0.5, 2 jobs",1,tune (8 x 5 folds),3.721696829999928
+"v0.5, 2 jobs",1,bootstrap (100),6.80508719799991
+"v0.5, 2 jobs",1,edge tests (999),2.266501812999877
+"v0.5, 2 jobs",1,convergence (6 x 10),3.8577558449999287
+"v0.5, 2 jobs",1,change scan (20 windows),0.8398256729999503

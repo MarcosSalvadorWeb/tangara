@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tangara.palettes &#8212; tangara 0.6.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../static/custom.css?v=59b2c633" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../static/documentation_options.js?v=3437f9b5"></script>
+    <script src="../../static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'modules/tangara/palettes';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.6.1" />
+  
+    
+    <script src="../../static/searchtools.js"></script>
+    <script src="../../static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">tangara 0.6.1</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../en/index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../en/index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">tangara.palettes</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for tangara.palettes</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Colour palettes inspired by Brazilian birds.</span>
+
+<span class="sd">The idea follows *fishualize* (Schiettekatte, Brandl &amp; Casey), which builds colour</span>
+<span class="sd">scales from reef fishes, and the bird-based *feathers*, *Manu*, *tanagR* and</span>
+<span class="sd">*birdcolors* packages for R. Here every colour comes from a bird of Brazil.</span>
+
+<span class="sd">Two kinds of palette are provided.</span>
+
+<span class="sd">**The categorical palette** ``"aves"`` (default for every plot of the package): one</span>
+<span class="sd">colour per bird, eight slots in a fixed order. The order and the lightness of each slot</span>
+<span class="sd">were checked with a colour-vision-deficiency validator (OKLab distance between</span>
+<span class="sd">neighbouring slots &gt;= 8 under protanopia and deuteranopia, &gt;= 15 for normal vision,</span>
+<span class="sd">OKLCH lightness 0.43-0.78 and chroma &gt;= 0.10). A darker-surface version is in</span>
+<span class="sd">``"aves_escuro"``.</span>
+
+<span class="sd">=====  ==================  ===========================================</span>
+<span class="sd">slot   bird                colour</span>
+<span class="sd">=====  ==================  ===========================================</span>
+<span class="sd">1      arara-azul          hyacinth blue of the plumage</span>
+<span class="sd">2      tucano-toco         orange of the bill</span>
+<span class="sd">3      saíra-sete-cores    turquoise of the head</span>
+<span class="sd">4      canário-da-terra    yellow of the plumage</span>
+<span class="sd">5      colhereiro          pink of the wings</span>
+<span class="sd">6      papagaio-verdadeiro green of the body</span>
+<span class="sd">7      beija-flor-violeta  violet of the ear patch</span>
+<span class="sd">8      guará               scarlet of the plumage</span>
+<span class="sd">=====  ==================  ===========================================</span>
+
+<span class="sd">**Species palettes** (five colours each, ordered dark to light so they interpolate</span>
+<span class="sd">well): ``"arara_azul"``, ``"tucano_toco"``, ``"saira_sete_cores"``, ``"guara"``,</span>
+<span class="sd">``"sabia_laranjeira"``, ``"colhereiro"``, ``"beija_flor"``, ``"papagaio"``,</span>
+<span class="sd">``"tie_sangue"``, ``"canario"``. Use them for continuous scales,</span>
+<span class="sd">``bird_cmap("guara")``, or for a few categories when the look matters more than</span>
+<span class="sd">strict separability.</span>
+
+<span class="sd">**Sequential and diverging scales** for magnitudes (edge frequencies, Jaccard</span>
+<span class="sd">matrices) and signs (associations): ``bird_cmap("arara")`` (one hue, light to dark) and</span>
+<span class="sd">``bird_cmap("arara_guara")`` (blue - neutral grey - scarlet). Sequential scales: ``"arara"``</span>
+<span class="sd">(blue), ``"tie"`` (red of the tiê-sangue), ``"saira"`` (turquoise), ``"sabia"`` (rufous).</span>
+
+<span class="sd">Examples</span>
+<span class="sd">--------</span>
+<span class="sd">&gt;&gt;&gt; import tangara as tg</span>
+<span class="sd">&gt;&gt;&gt; tg.bird_palette()                       # the 8 categorical colours</span>
+<span class="sd">&gt;&gt;&gt; tg.bird_palette("saira_sete_cores", 7)  # 7 colours interpolated from the species palette</span>
+<span class="sd">&gt;&gt;&gt; tg.use_birds("tucano_toco")             # matplotlib colour cycle for every new axis</span>
+<span class="sd">&gt;&gt;&gt; tg.show_birds()                         # figure with every palette</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># --------------------------------------------------------------------------- categorical</span>
+<span class="n">AVES</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"#306FD6"</span><span class="p">,</span> <span class="s2">"#EF7A1B"</span><span class="p">,</span> <span class="s2">"#00A58D"</span><span class="p">,</span> <span class="s2">"#DEA001"</span><span class="p">,</span> <span class="s2">"#E8759E"</span><span class="p">,</span> <span class="s2">"#2C993C"</span><span class="p">,</span> <span class="s2">"#7A52D9"</span><span class="p">,</span> <span class="s2">"#E3384A"</span><span class="p">]</span>
+<span class="n">AVES_ESCURO</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"#3D80E8"</span><span class="p">,</span> <span class="s2">"#EA701D"</span><span class="p">,</span> <span class="s2">"#00A68C"</span><span class="p">,</span> <span class="s2">"#C98C00"</span><span class="p">,</span> <span class="s2">"#E3558F"</span><span class="p">,</span> <span class="s2">"#2FAE45"</span><span class="p">,</span> <span class="s2">"#9A83EF"</span><span class="p">,</span> <span class="s2">"#EC505E"</span><span class="p">]</span>
+<span class="n">AVES_NOMES</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"arara-azul"</span><span class="p">,</span> <span class="s2">"tucano-toco"</span><span class="p">,</span> <span class="s2">"saíra-sete-cores"</span><span class="p">,</span> <span class="s2">"canário-da-terra"</span><span class="p">,</span> <span class="s2">"colhereiro"</span><span class="p">,</span>
+                         <span class="s2">"papagaio-verdadeiro"</span><span class="p">,</span> <span class="s2">"beija-flor-violeta"</span><span class="p">,</span> <span class="s2">"guará"</span><span class="p">]</span>
+
+<span class="c1"># --------------------------------------------------------------------------- species (dark -&gt; light)</span>
+<span class="n">SPECIES</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"arara_azul"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#0B1F5C"</span><span class="p">,</span> <span class="s2">"#1E3B8B"</span><span class="p">,</span> <span class="s2">"#306FD6"</span><span class="p">,</span> <span class="s2">"#7BA7F0"</span><span class="p">,</span> <span class="s2">"#F6D643"</span><span class="p">],</span>
+    <span class="s2">"tucano_toco"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#141414"</span><span class="p">,</span> <span class="s2">"#C3410D"</span><span class="p">,</span> <span class="s2">"#EF7A1B"</span><span class="p">,</span> <span class="s2">"#FBBF23"</span><span class="p">,</span> <span class="s2">"#FFF7D6"</span><span class="p">],</span>
+    <span class="s2">"saira_sete_cores"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#0F3A43"</span><span class="p">,</span> <span class="s2">"#206FB2"</span><span class="p">,</span> <span class="s2">"#00A58D"</span><span class="p">,</span> <span class="s2">"#7BC242"</span><span class="p">,</span> <span class="s2">"#F5A623"</span><span class="p">],</span>
+    <span class="s2">"guara"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#4D0A13"</span><span class="p">,</span> <span class="s2">"#B3232D"</span><span class="p">,</span> <span class="s2">"#E3384A"</span><span class="p">,</span> <span class="s2">"#EE8F97"</span><span class="p">,</span> <span class="s2">"#FDF1F1"</span><span class="p">],</span>
+    <span class="s2">"sabia_laranjeira"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#3F3A34"</span><span class="p">,</span> <span class="s2">"#7D6B57"</span><span class="p">,</span> <span class="s2">"#A7693A"</span><span class="p">,</span> <span class="s2">"#DA822B"</span><span class="p">,</span> <span class="s2">"#F4C28D"</span><span class="p">],</span>
+    <span class="s2">"colhereiro"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#6D1A36"</span><span class="p">,</span> <span class="s2">"#B0255E"</span><span class="p">,</span> <span class="s2">"#E8759E"</span><span class="p">,</span> <span class="s2">"#F6B8CF"</span><span class="p">,</span> <span class="s2">"#FDEAF0"</span><span class="p">],</span>
+    <span class="s2">"beija_flor"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#2B124C"</span><span class="p">,</span> <span class="s2">"#5B2A86"</span><span class="p">,</span> <span class="s2">"#7A52D9"</span><span class="p">,</span> <span class="s2">"#2C993C"</span><span class="p">,</span> <span class="s2">"#A7E3B0"</span><span class="p">],</span>
+    <span class="c1"># adjusted: the blue of the forehead moved to second place so that lightness grows monotonically</span>
+    <span class="s2">"papagaio"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#0C3D1F"</span><span class="p">,</span> <span class="s2">"#206FB2"</span><span class="p">,</span> <span class="s2">"#2C993C"</span><span class="p">,</span> <span class="s2">"#8BC24A"</span><span class="p">,</span> <span class="s2">"#F3C100"</span><span class="p">],</span>
+    <span class="s2">"tie_sangue"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#1C0004"</span><span class="p">,</span> <span class="s2">"#5C0011"</span><span class="p">,</span> <span class="s2">"#B1001D"</span><span class="p">,</span> <span class="s2">"#E3384A"</span><span class="p">,</span> <span class="s2">"#FFB2B8"</span><span class="p">],</span>
+    <span class="s2">"canario"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#594500"</span><span class="p">,</span> <span class="s2">"#A07800"</span><span class="p">,</span> <span class="s2">"#DEA001"</span><span class="p">,</span> <span class="s2">"#F9CE4B"</span><span class="p">,</span> <span class="s2">"#FFF1B8"</span><span class="p">],</span>
+<span class="p">}</span>
+
+<span class="n">SPECIES_INFO</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"arara_azul"</span><span class="p">:</span> <span class="s2">"arara-azul-grande (Anodorhynchus hyacinthinus): azul-jacinto e o anel amarelo do olho"</span><span class="p">,</span>
+    <span class="s2">"tucano_toco"</span><span class="p">:</span> <span class="s2">"tucano-toco (Ramphastos toco): o preto do corpo e o laranja do bico"</span><span class="p">,</span>
+    <span class="s2">"saira_sete_cores"</span><span class="p">:</span> <span class="s2">"saíra-sete-cores (Tangara seledon): azul, turquesa, verde e a nuca laranja"</span><span class="p">,</span>
+    <span class="s2">"guara"</span><span class="p">:</span> <span class="s2">"guará (Eudocimus ruber): do vinho ao escarlate e ao rosa"</span><span class="p">,</span>
+    <span class="s2">"sabia_laranjeira"</span><span class="p">:</span> <span class="s2">"sabiá-laranjeira (Turdus rufiventris): oliva do dorso e laranja do ventre"</span><span class="p">,</span>
+    <span class="s2">"colhereiro"</span><span class="p">:</span> <span class="s2">"colhereiro (Platalea ajaja): os rosas das asas"</span><span class="p">,</span>
+    <span class="s2">"beija_flor"</span><span class="p">:</span> <span class="s2">"beija-flor-violeta (Colibri serrirostris): violeta e verde iridescentes"</span><span class="p">,</span>
+    <span class="s2">"papagaio"</span><span class="p">:</span> <span class="s2">"papagaio-verdadeiro (Amazona aestiva): verde, amarelo e o azul da fronte"</span><span class="p">,</span>
+    <span class="s2">"tie_sangue"</span><span class="p">:</span> <span class="s2">"tiê-sangue (Ramphocelus bresilius): vermelho-sangue"</span><span class="p">,</span>
+    <span class="s2">"canario"</span><span class="p">:</span> <span class="s2">"canário-da-terra (Sicalis flaveola): amarelos"</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1"># --------------------------------------------------------------------------- sequential / diverging</span>
+<span class="n">SEQUENTIAL</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"arara"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#F3F6FF"</span><span class="p">,</span> <span class="s2">"#CADBF7"</span><span class="p">,</span> <span class="s2">"#90B3ED"</span><span class="p">,</span> <span class="s2">"#4F85DB"</span><span class="p">,</span> <span class="s2">"#306FD6"</span><span class="p">,</span> <span class="s2">"#1E4EA3"</span><span class="p">,</span> <span class="s2">"#14336C"</span><span class="p">],</span>
+    <span class="s2">"tie"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#FDF1F1"</span><span class="p">,</span> <span class="s2">"#F8C9CE"</span><span class="p">,</span> <span class="s2">"#EE8F97"</span><span class="p">,</span> <span class="s2">"#E3384A"</span><span class="p">,</span> <span class="s2">"#B3232D"</span><span class="p">,</span> <span class="s2">"#821220"</span><span class="p">,</span> <span class="s2">"#4D0A13"</span><span class="p">],</span>
+    <span class="s2">"saira"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#F0F9F6"</span><span class="p">,</span> <span class="s2">"#BFE9DF"</span><span class="p">,</span> <span class="s2">"#7ED1BF"</span><span class="p">,</span> <span class="s2">"#00A58D"</span><span class="p">,</span> <span class="s2">"#008071"</span><span class="p">,</span> <span class="s2">"#005A4E"</span><span class="p">,</span> <span class="s2">"#003731"</span><span class="p">],</span>
+    <span class="s2">"sabia"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#FBF2E9"</span><span class="p">,</span> <span class="s2">"#F1D6B8"</span><span class="p">,</span> <span class="s2">"#E4AD77"</span><span class="p">,</span> <span class="s2">"#DA822B"</span><span class="p">,</span> <span class="s2">"#A9601C"</span><span class="p">,</span> <span class="s2">"#6E3F13"</span><span class="p">,</span> <span class="s2">"#3D230C"</span><span class="p">],</span>
+<span class="p">}</span>
+<span class="c1"># adjusted: the dark ends were matched in lightness (OKLab L ~ 0.33) so that both sides weigh the same</span>
+<span class="n">DIVERGING</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"arara_guara"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#14336C"</span><span class="p">,</span> <span class="s2">"#306FD6"</span><span class="p">,</span> <span class="s2">"#90B3ED"</span><span class="p">,</span> <span class="s2">"#EFEFEF"</span><span class="p">,</span> <span class="s2">"#F28C97"</span><span class="p">,</span> <span class="s2">"#E3384A"</span><span class="p">,</span> <span class="s2">"#6A0E1A"</span><span class="p">],</span>
+    <span class="s2">"saira_sabia"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#003731"</span><span class="p">,</span> <span class="s2">"#00A58D"</span><span class="p">,</span> <span class="s2">"#7ED1BF"</span><span class="p">,</span> <span class="s2">"#EFEFEF"</span><span class="p">,</span> <span class="s2">"#E4AD77"</span><span class="p">,</span> <span class="s2">"#DA822B"</span><span class="p">,</span> <span class="s2">"#4E2C0D"</span><span class="p">],</span>
+<span class="p">}</span>
+
+<span class="c1">#: institutional colours of the package (titles, boxes, site and reports); not meant for data</span>
+<span class="n">INSTITUCIONAL</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"deep_teal"</span><span class="p">:</span> <span class="s2">"#004B46"</span><span class="p">,</span> <span class="s2">"forest"</span><span class="p">:</span> <span class="s2">"#225C45"</span><span class="p">,</span> <span class="s2">"golden_ochre"</span><span class="p">:</span> <span class="s2">"#CC942D"</span><span class="p">,</span>
+                                 <span class="s2">"muted_coral"</span><span class="p">:</span> <span class="s2">"#CD686F"</span><span class="p">,</span> <span class="s2">"warm_ivory"</span><span class="p">:</span> <span class="s2">"#F8F7F2"</span><span class="p">}</span>
+
+<span class="c1">#: the active categorical palette, used by every plot of the package (mutated in place by :func:`use_birds`)</span>
+<span class="n">ACTIVE</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">AVES</span><span class="p">)</span>
+<span class="n">_ACTIVE_SCALES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"sequential"</span><span class="p">:</span> <span class="s2">"arara"</span><span class="p">,</span> <span class="s2">"diverging"</span><span class="p">:</span> <span class="s2">"arara_guara"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_interp</span><span class="p">(</span><span class="n">colors</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearSegmentedColormap</span><span class="p">,</span> <span class="n">to_hex</span>
+
+    <span class="n">cm</span> <span class="o">=</span> <span class="n">LinearSegmentedColormap</span><span class="o">.</span><span class="n">from_list</span><span class="p">(</span><span class="s2">"tmp"</span><span class="p">,</span> <span class="n">colors</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">to_hex</span><span class="p">(</span><span class="n">cm</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)]</span>
+
+
+<div class="viewcode-block" id="bird_palettes">
+<a class="viewcode-back" href="../../generated/tangara.bird_palettes.html#tangara.bird_palettes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">bird_palettes</span><span class="p">(</span><span class="n">kind</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""All palettes by name (``kind``: ``"categorical"``, ``"species"``, ``"sequential"``, ``"diverging"``)."""</span>
+    <span class="n">groups</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"categorical"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"aves"</span><span class="p">:</span> <span class="n">AVES</span><span class="p">,</span> <span class="s2">"aves_escuro"</span><span class="p">:</span> <span class="n">AVES_ESCURO</span><span class="p">},</span> <span class="s2">"species"</span><span class="p">:</span> <span class="n">SPECIES</span><span class="p">,</span>
+              <span class="s2">"sequential"</span><span class="p">:</span> <span class="n">SEQUENTIAL</span><span class="p">,</span> <span class="s2">"diverging"</span><span class="p">:</span> <span class="n">DIVERGING</span><span class="p">,</span>
+              <span class="s2">"institutional"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"institucional"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">INSTITUCIONAL</span><span class="o">.</span><span class="n">values</span><span class="p">())}}</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"kind must be one of </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">groups</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">[</span><span class="n">kind</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">g</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span></div>
+
+
+
+<div class="viewcode-block" id="bird_palette">
+<a class="viewcode-back" href="../../generated/tangara.bird_palette.html#tangara.bird_palette">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">bird_palette</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"aves"</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">reverse</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Colours of a palette as hex strings.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : palette name (see :func:`bird_palettes`); default ``"aves"`` (categorical)</span>
+<span class="sd">    n : number of colours. For the categorical palette, the first ``n`` slots (at most 8:</span>
+<span class="sd">        a 9th series should be grouped as "other" or shown in small multiples, never a new hue).</span>
+<span class="sd">        For species, sequential and diverging palettes, ``n`` colours interpolated along the scale.</span>
+<span class="sd">    reverse : reverse the order</span>
+<span class="sd">    """</span>
+    <span class="n">pals</span> <span class="o">=</span> <span class="n">bird_palettes</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">pals</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown palette </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; choose from </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">pals</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="n">pals</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"aves"</span><span class="p">,</span> <span class="s2">"aves_escuro"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">cols</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the categorical palette has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cols</span><span class="p">)</span><span class="si">}</span><span class="s2"> colours; group the extra categories "</span>
+                                 <span class="s2">"as 'other' or use small multiples"</span><span class="p">)</span>
+            <span class="n">cols</span> <span class="o">=</span> <span class="n">cols</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="n">n</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">cols</span><span class="p">):</span>
+            <span class="n">cols</span> <span class="o">=</span> <span class="n">_interp</span><span class="p">(</span><span class="n">cols</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">cols</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">reverse</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">cols</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="bird_cmap">
+<a class="viewcode-back" href="../../generated/tangara.bird_cmap.html#tangara.bird_cmap">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">bird_cmap</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"arara"</span><span class="p">,</span> <span class="n">reverse</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A matplotlib colormap from a species, sequential or diverging palette."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearSegmentedColormap</span>
+
+    <span class="n">cols</span> <span class="o">=</span> <span class="n">bird_palette</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">reverse</span><span class="p">:</span>
+        <span class="n">cols</span> <span class="o">=</span> <span class="n">cols</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">LinearSegmentedColormap</span><span class="o">.</span><span class="n">from_list</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tangara_</span><span class="si">{</span><span class="n">name</span><span class="si">}{</span><span class="s1">'_r'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">reverse</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">cols</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sequential_cmap</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Colormap used for magnitudes (Jaccard, frequencies) in the package plots."""</span>
+    <span class="k">return</span> <span class="n">bird_cmap</span><span class="p">(</span><span class="n">_ACTIVE_SCALES</span><span class="p">[</span><span class="s2">"sequential"</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">diverging_cmap</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Colormap used for signed quantities (associations, differences) in the package plots."""</span>
+    <span class="k">return</span> <span class="n">bird_cmap</span><span class="p">(</span><span class="n">_ACTIVE_SCALES</span><span class="p">[</span><span class="s2">"diverging"</span><span class="p">])</span>
+
+
+<div class="viewcode-block" id="use_birds">
+<a class="viewcode-back" href="../../generated/tangara.use_birds.html#tangara.use_birds">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">use_birds</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"aves"</span><span class="p">,</span> <span class="n">sequential</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">diverging</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+              <span class="n">matplotlib_cycle</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Make a palette the default of the package plots (and of matplotlib's colour cycle).</span>
+
+<span class="sd">    ``name`` is the categorical palette (``"aves"``, ``"aves_escuro"`` or a species palette,</span>
+<span class="sd">    whose five colours are then used in order). ``sequential`` / ``diverging`` choose the</span>
+<span class="sd">    scales used for heat maps.</span>
+<span class="sd">    """</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="n">bird_palette</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">ACTIVE</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">cols</span>
+    <span class="k">if</span> <span class="n">sequential</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">sequential</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SEQUENTIAL</span> <span class="ow">and</span> <span class="n">sequential</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SPECIES</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sequential must be one of </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">SEQUENTIAL</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">sorted</span><span class="p">(</span><span class="n">SPECIES</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">_ACTIVE_SCALES</span><span class="p">[</span><span class="s2">"sequential"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sequential</span>
+    <span class="k">if</span> <span class="n">diverging</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">diverging</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">DIVERGING</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"diverging must be one of </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">DIVERGING</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">_ACTIVE_SCALES</span><span class="p">[</span><span class="s2">"diverging"</span><span class="p">]</span> <span class="o">=</span> <span class="n">diverging</span>
+    <span class="k">if</span> <span class="n">matplotlib_cycle</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mpl</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">cycler</span><span class="w"> </span><span class="kn">import</span> <span class="n">cycler</span>
+
+            <span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"axes.prop_cycle"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cycler</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">cols</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">cols</span></div>
+
+
+
+<div class="viewcode-block" id="show_birds">
+<a class="viewcode-back" href="../../generated/tangara.show_birds.html#tangara.show_birds">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">show_birds</span><span class="p">(</span><span class="n">kind</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Figure with the palettes (one row each), like ``fishualize()``."""</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+    <span class="n">pals</span> <span class="o">=</span> <span class="n">bird_palettes</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">8.5</span><span class="p">,</span> <span class="mf">0.42</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">pals</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.6</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">cols</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pals</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">pals</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">r</span>
+        <span class="n">show</span> <span class="o">=</span> <span class="n">cols</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cols</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">8</span> <span class="k">else</span> <span class="n">_interp</span><span class="p">(</span><span class="n">cols</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="mf">5.0</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">show</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">show</span><span class="p">):</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">plt</span><span class="o">.</span><span class="n">Rectangle</span><span class="p">((</span><span class="n">k</span> <span class="o">*</span> <span class="n">w</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mf">0.12</span><span class="p">),</span> <span class="n">w</span> <span class="o">*</span> <span class="mf">0.94</span><span class="p">,</span> <span class="mf">0.76</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#191919"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">2.6</span><span class="p">,</span> <span class="mf">5.1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pals</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"tangara: paletas de aves do Brasil"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#191919"</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">fig</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Marcos Salvador.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

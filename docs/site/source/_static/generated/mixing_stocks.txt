@@ -1,0 +1,41 @@
+==================================================================================================
+ tangara | Mixing check
+ serial dependence, psi-mixing decay and block lengths, per variable
+==================================================================================================
+ observations ............ 3000
+ verdict ................. SHORT MEMORY
+ variables ............... short memory: 9
+ default blocks .......... bootstrap 31, edge tests 38, interaction tests 38
+                           rows
+--------------------------------------------------------------------------------------------------
+ Per variable
+--------------------------------------------------------------------------------------------------
+   variable  ACF(1)  LB p     LB |x| p  block (PW)  psi half-life  psi > band to lag  verdict
+   --------  ------  -------  --------  ----------  -------------  -----------------  ------------
+   BANK1       0.63  < 0.001  < 0.001         37.1            3.4                 10  short memory
+   BANK2       0.60  < 0.001  < 0.001         38.0            2.9                  8  short memory
+   BANK3       0.65  < 0.001  < 0.001         37.5            3.4                 10  short memory
+   OIL1        0.51  < 0.001  < 0.001         28.6            2.0                  5  short memory
+   OIL2        0.51  < 0.001  < 0.001         27.4            1.6                  5  short memory
+   OIL3        0.49  < 0.001  < 0.001         31.5            1.9                  5  short memory
+   TECH1       0.64  < 0.001  < 0.001         34.0            2.3                  7  short memory
+   TECH2       0.61  < 0.001  < 0.001         35.3            2.7                  8  short memory
+   TECH3       0.62  < 0.001  < 0.001         37.4            2.5                  7  short memory
+--------------------------------------------------------------------------------------------------
+ What to do
+--------------------------------------------------------------------------------------------------
+  * rows are serially dependent: keep the block methods (defaults:
+    bootstrap 31, edge tests 38, interaction tests 38 rows).
+  * effective sample size is roughly n / block = 79 for the interaction
+    tests.
+ > Reading: independent: no serial dependence detected (the i.i.d. tools
+   apply, block size 1). short memory: dependence that fades within a few
+   rows (psi half-life <= 5 rows and block <= n/50): the block tools of the
+   package handle it with the default blocks. slow mixing: dependence that
+   lasts long (psi half-life > 5 rows or block > n/50, or psi does not
+   decay within the lags examined): estimates remain valid when the series
+   is long compared with the block, but intervals widen and the effective
+   sample size is about n / block. The psi-mixing condition is about the
+   joint process; these per-variable checks can show evidence against it,
+   not prove it.
+==================================================================================================

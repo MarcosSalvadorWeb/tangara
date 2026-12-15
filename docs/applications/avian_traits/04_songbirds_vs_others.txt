@@ -1,0 +1,45 @@
+[birds_traits | mode FULL | tangara 0.6.0 | 2026-12-13T21:11:21]
+==============================================================================
+ tangara | Graph change test
+ Cerqueira et al. (2017) W statistic and Jaccard contrast, permutation
+ p-values
+==============================================================================
+ groups (graphs) ......... Passeriformes: 10, other: 10
+ nodes ................... 11
+ null distribution ....... random re-splits of the windows (4999)
+------------------------------------------------------------------------------
+ Tests
+------------------------------------------------------------------------------
+   statistic                          value  null mean  p-value
+   --------------------------------  ------  ---------  ---------  ---
+   W   (L1 distance of mean graphs)  16.900      7.602  <= 0.0002  ***
+   D_J (Jaccard within - between)     0.162   3.24e-04  <= 0.0002  ***
+ Signif. codes: *** 0.001  ** 0.01  * 0.05  . 0.1
+------------------------------------------------------------------------------
+ Jaccard similarity
+------------------------------------------------------------------------------
+ within Passeriformes .... 0.566
+ within other ............ 0.438
+ between groups .......... 0.340
+------------------------------------------------------------------------------
+ Edges that changed most
+------------------------------------------------------------------------------
+   u           v          freq_Passeriformes  freq_other  difference
+   ----------  ---------  ------------------  ----------  ----------
+   Diet        Lifestyle               0.900       0.000       0.900
+   BeakLength  Diet                    1.000       0.200       0.800
+   BeakLength  Tarsus                  1.000       0.200       0.800
+   Tarsus      HWI                     0.800       0.100       0.700
+   BeakLength  Habitat                 0.000       0.700       0.700
+   Mass        Diet                    0.000       0.700       0.700
+   Wing        Diet                    0.000       0.700       0.700
+   Tail        Habitat                 0.800       0.200       0.600
+ > Reading: W measures how many edges changed frequency between the groups
+   (in edge units: W = 1 means one edge went from always present to always
+   absent). W test: the graphs of the groups differ at the 5% level (p <=
+   0.0002). D_J compares the Jaccard similarity of graphs within and
+   between groups. freq_* is the proportion of graphs of each group that
+   contain the edge. report(details=True) adds the max-type statistic M and
+   per-edge p-values; test_dependence_change() tests each edge's
+   interaction with the marginals held fixed.
+==============================================================================

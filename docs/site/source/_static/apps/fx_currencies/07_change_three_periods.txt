@@ -1,0 +1,53 @@
+[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+==============================================================================
+ tangara | Graph change test
+ Cerqueira et al. (2017) W statistic and Jaccard contrast, permutation
+ p-values
+==============================================================================
+ groups (graphs) ......... 1999-2007: 7, 2010-2019: 8, 2020-2026: 6
+ nodes ................... 16
+ null distribution ....... shuffled blocks of consecutive windows (4999)
+ window dependence ....... Jaccard lag 1 0.465 vs lag>=2 0.365, p = 0.008
+ marginal shift (TV) ..... 0.104 (SGD)
+------------------------------------------------------------------------------
+ Tests
+------------------------------------------------------------------------------
+   statistic                         value  null mean  p-value
+   --------------------------------  -----  ---------  -------  --
+   W_k (weighted L1 to pooled mean)  2.925      2.462  0.008    **
+   D_J (Jaccard within - between)    0.061      0.013  0.010    **
+ Signif. codes: *** 0.001  ** 0.01  * 0.05  . 0.1
+ p-values, exchangeable null .. W < 0.001, D_J 0.004
+ (block null: blocks of consecutive windows are shuffled; valid if the
+ dependence between window graphs does not reach beyond a block)
+ ! Warning: the state distribution of SGD differs between groups (total
+   variation 0.10). Estimated graphs depend on the marginals (power to
+   detect an edge changes with them), so a rejection may reflect different
+   marginals rather than a different dependence structure. Discretise
+   within each group or standardise (e.g. devolatilise) first.
+------------------------------------------------------------------------------
+ Jaccard similarity
+------------------------------------------------------------------------------
+ within 1999-2007 ........ 0.448
+ within 2010-2019 ........ 0.393
+ within 2020-2026 ........ 0.316
+ between groups .......... 0.332
+------------------------------------------------------------------------------
+ Edges that changed most
+------------------------------------------------------------------------------
+   u    v    freq_1999-2007  freq_2010-2019  freq_2020-2026  difference
+   ---  ---  --------------  --------------  --------------  ----------
+   EUR  CHF           0.714           0.500           0.000       0.429
+   SEK  NOK           0.714           0.750           0.167       0.405
+   JPY  SGD           0.571           0.000           0.000       0.381
+   MXN  BRL           0.571           0.250           0.167       0.238
+   SGD  MXN           0.000           0.000           0.333       0.238
+   SEK  DKK           0.286           0.000           0.000       0.190
+   SEK  INR           0.000           0.250           0.000       0.155
+   JPY  MXN           0.000           0.250           0.000       0.155
+ > Reading: k-sample test: W_k = sum over groups of (m_g/m) x L1 distance
+   between the group's mean graph and the pooled mean graph. W_k test: the
+   graphs of the groups differ at the 5% level (p = 0.008). freq_* are the
+   edge frequencies of each group; 'difference' is the largest deviation of
+   a group from the pooled frequency.
+==============================================================================

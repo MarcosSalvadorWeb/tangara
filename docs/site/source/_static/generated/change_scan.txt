@@ -1,0 +1,42 @@
+==============================================================================
+ tangara | Graph change-point scan
+ standardised Cerqueira statistic T(k) over all split points k of a sequence
+ of window graphs
+==============================================================================
+ windows ................. 24 x 500 rows (gap 0)
+ first / last window ..... 0  ->  11500
+ Jaccard consecutive ..... mean 0.967, min 0.250
+------------------------------------------------------------------------------
+ Most likely change point
+------------------------------------------------------------------------------
+ split before window ..... 12 (label 6000)
+ max T(k) ................ 14.697
+ 95% null quantile ....... 11.384
+ p-value (max-type) ...... 0.020  *  [block null, 499 draws]
+ p-value, exchangeable null .. 0.002
+ window dependence ....... Jaccard lag 1 1.000 vs lag>=2 1.000, p = 1.000
+ W before vs after ....... 6.000 (descriptive)
+------------------------------------------------------------------------------
+ Edges that differ most before / after (descriptive)
+------------------------------------------------------------------------------
+   u  v  freq_before  freq_after  difference
+   -  -  -----------  ----------  ----------
+   a  f        0.000       1.000       1.000
+   c  d        1.000       0.000       1.000
+   c  e        0.000       1.000       1.000
+   d  e        1.000       0.000       1.000
+   d  f        0.000       1.000       1.000
+   e  f        1.000       0.000       1.000
+ marginal shift (TV) ..... 0.017 (f)
+ These frequencies compare the windows before and after the split that
+ maximises T(k); because the split was chosen from the same data, they
+ describe the change but are not tests (no p-values are shown). Test a pre-
+ specified date with test_change().
+ > Reading: T(k) compares the windows before k with the windows after k,
+   scaled by sqrt(k(m-k)/m) so that early and late splits are comparable.
+   The p-value accounts for scanning all k (the null distribution is that
+   of the maximum). A small p-value says the distribution of the estimated
+   window graphs is not the same along the series: a change in the
+   dependence structure, or in the marginal distributions (which change
+   what the estimator can detect). The location is the argmax.
+==============================================================================

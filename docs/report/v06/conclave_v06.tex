@@ -1,0 +1,77 @@
+Para a versão 0.6 o pedido foi uma revisão \emph{teórica} completa: conferir fórmulas, aproximações e o alinhamento
+entre texto e código. Dois revisores independentes leram todos os relatórios e as páginas de teoria do site e
+conferiram cada afirmação contra o código-fonte: o revisor A cuidou de modelos, estimadores e resultados de
+consistência (e consultou as versões arXiv dos artigos citados); o revisor B, de testes, distribuições de referência,
+aproximações e calibração (e refez parte das simulações). Os pareceres completos estão em
+\code{docs/conclave/v06/theory\_A.md} e \code{theory\_B.md}. A Tabela~\ref{tab:revteo} resume os 40 achados e o que
+foi feito.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.95cm}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\caption{Achados da revisão teórica e resolução. A = revisor de modelos e estimadores; B = revisor de testes e
+aproximações. Gravidade: G = grave, M = moderado, m = menor.}\label{tab:revteo}\\
+\toprule
+\# & Achado & Grav. & Resolução \\
+\midrule
+\endfirsthead
+\toprule
+\# & Achado & Grav. & Resolução \\
+\midrule
+\endhead
+A1 & Teorema de consistência citado com alcance maior que o demonstrado (busca local, grau limitado, alfabetos
+diferentes, $c$ escolhido pelos dados) & G & Observação ``Alcance do teorema''; conclusão reescrita \\
+A2 & Teorema enunciado como $\Prob(\Ghat=G)\to1$; o resultado é quase certo, com $|V|$ fixo & m & Enunciado corrigido \\
+A3 & Nenhum resultado cobre $\hat c$ escolhido por validação cruzada & G & Dito explicitamente \\
+A4 & Penalização por nó difere da do artigo por $(|A_v|-1)$; consistência só para amostras i.i.d.; suavização de
+Laplace & G & Equivalência $c'=c(|A|-1)$ e caráter heurístico em séries temporais documentados \\
+A5 & Garantias de Bresler não valem para a seleção gulosa & m & Tratada como heurística \\
+A6, B1 & $G^2=2n\hat I$ descreve a estatística contra o modelo saturado, não a calculada & G & Fórmula
+correta no texto; o código estava certo \\
+A7, B11 & Corolário de Potts $\lambda=2J$ só vale para variáveis binárias & G & $\lambda(a,a)=2J$, $\lambda(a,b)=J$ \\
+A8 & Proposição das marginais: $S$ precisa \emph{conter} o cobertor; supõe $\pi>0$; $\lambda$ também não depende
+das demais interações & G & Enunciado e demonstração corrigidos; agora é proposição \\
+A9 & Com interações de ordem maior (dados discretizados), $\lambda$ varia entre estratos e uma mudança só de marginais
+pode mover $\hat\lambda_{\mathrm{MH}}$ & G & Observação e limitação; painel de homogeneidade na figura do teste \\
+A10 & ``Sem pseudocontagens'' não é exato quando uma soma é nula & m & Texto corrigido; citação de Breslow (1981) \\
+A11, B2 & Texto dizia que a permutação decide; o código usa o Wald em séries temporais & G & Texto alinhado ao código \\
+A12 & ``Marginais fixas'': são parâmetros de incômodo livres & m & ``Marginais livres'' em todo o pacote \\
+A13, B9 & Graus de liberdade do LR e do Wald quando entradas são descartadas & M & LR com $d(G-1)$; Wald com o posto
+da covariância \\
+A14 & $S$ padrão vem de um grafo não ajustado; Simes sob PRDS não verificada & m & Documentado; recomenda-se passar
+um grafo ajustado \\
+A15 & Símbolo $d$ usado para distância e número de covariáveis & m & $\delta$ e $q$ \\
+A16 & Papéis de Guimerà--Amaral calculados com forças; Newman (2004) para pesos & m & Documentado; referência
+acrescentada \\
+A17, B15 & Cota de $\psi$ pelo autovalor exige cadeia reversível ou diagonalizável & m & Docstring corrigida \\
+A18 & Existência do menor cobertor exige a propriedade de interseção & m & Acrescentado à definição \\
+A19 & Regra \code{"one\_se"} apresentada como padrão & m & Padrão \code{"best"} dito \\
+A20 & Mantel e Moran são unilaterais; Mantel liberal sob autocorrelação & m & Tabela de comparações corrigida \\
+B3 & ``A permutação em blocos mantém o nível'' contradiz S9 & G & Quadro de conclusões corrigido \\
+B4 & Wald ligeiramente liberal (6,3\% em 300 réplicas): bloco do estacionário usado no bootstrap circular & G &
+Código: bloco circular; estudo S9b com 500 réplicas: \SIXbsizeA{} e \SIXbsizeB{} \\
+B5 & Simes = menor $q$ do BH: destacar arestas não evita a taxa sob $H_0$; PRDS não demonstrada & G & Texto
+corrigido; teste global descrito como aproximado \\
+B6 & Quatro regras de bloco; a dos testes de arestas ignorava agrupamento de volatilidade & G & Código: uma regra
+conservadora para todos os testes (\code{tg.block\_lengths}) \\
+B7 & O nulo \code{"auto"} dependia de um pré-teste de pouco poder & G & Código: nulo por blocos para janelas ordenadas
+com $\ge24$ janelas; os dois p-valores sempre impressos \\
+B8 & Conclusão exagerava o poder e a fidelidade da subamostragem & M & Conclusão reescrita \\
+B10 & Grafo do S11 pouco modular; o estudo não separa tamanho e desenho & M & Leitura corrigida \\
+B12 & Faltam o teste de CMH generalizado e a variância RBG & m & RBG passou a definir a estimabilidade \\
+B13 & Intervalos do rms não equivalem ao teste & m & Legenda corrigida \\
+B14 & Resumo contava uma aresta não estimável & m & Contagem só das testáveis \\
+B16 & Ljung--Box de $|x-\mathrm{med}|$ duplicava o teste em variáveis binárias; veredito com nível $2\alpha$ & m &
+Código: teste omitido em binárias, veredito a $\alpha/2$ \\
+B17 & Taxas na docstring diferentes da tabela & m & Docstring corrigida \\
+B18 & ARI/NMI não são nulos & m & Tabela corrigida \\
+B19 & Cadeias de religação partem do grafo observado & m & Documentado \\
+B20 & Exatidão da permutação exige sorteios uniformes e independentes dos dados & m & Teorema corrigido \\
+B21 & 19 referências citadas ou usadas e ausentes & m & Acrescentadas \\
+\bottomrule
+\end{longtable}
+}
+
+\paragraph{Efeito nas aplicações.} As aplicações foram recalculadas com o código da versão 0.6. No câmbio, a regra
+de estimabilidade pela variância RBG passou a aceitar entradas antes descartadas, e o teste de mudança de dependência
+aponta \FXdepchanged{} das \FXdepn{} interações como alteradas entre as eras; o restante das conclusões não mudou.

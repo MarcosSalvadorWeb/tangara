@@ -1,0 +1,70 @@
+[birds_traits | mode FULL | tangara 0.5.0 | 2026-12-13T08:32:14]
+==============================================================================
+ tangara | Graph estimate
+ global penalised pseudo-likelihood (Leonardi & Severino, 2023); parameter c
+==============================================================================
+ method .................. global
+ parameters .............. c = 0.1, max_degree = 4
+ observations (n) ........ 10906
+ variables (p) ........... 11
+ states per variable ..... BeakLength:3, BeakWidth:3, BeakDepth:3, Tarsus:3,
+                           Wing:3, HWI:3, Tail:3, Mass:3, Habitat:4, Diet:3,
+                           Lifestyle:5
+ edges ................... 26
+ density ................. 0.473
+ degree .................. mean 4.73, max 6
+------------------------------------------------------------------------------
+ Tuning of c by cross-validation (pseudo_loglik_mean)
+------------------------------------------------------------------------------
+   value  pseudo_loglik_mean  n_edges_mean  chosen
+   -----  ------------------  ------------  ------
+   0.010              -6.651        28.000
+   0.020              -6.624        27.200
+   0.050              -6.568        26.800
+   0.100              -6.595        25.400  <--
+   0.200              -6.654        24.000
+   0.350              -6.834        20.800
+   0.500              -6.825        20.000
+   1.000              -7.065        16.600
+ chosen c ................ 0.100
+------------------------------------------------------------------------------
+ Edge list (strongest first)
+------------------------------------------------------------------------------
+   u           v          LL drop  CMI (nats)  assoc.  sign
+   ----------  ---------  -------  ----------  ------  ----
+   BeakWidth   BeakDepth   5555.0      0.2547  +0.554  +
+   Habitat     Lifestyle   3407.6      0.1562  +0.101  +
+   Wing        Mass        3274.6      0.1501  +0.401  +
+   Wing        HWI         3225.1      0.1479  +0.331  +
+   Tarsus      Lifestyle   2656.4      0.1218  +0.134  +
+   HWI         Lifestyle   2345.5      0.1075  -0.093  -
+   Wing        Tail        2121.2      0.0972  +0.280  +
+   Diet        Lifestyle   1933.5      0.0886  +0.021  +
+   BeakLength  Diet        1821.2      0.0835  +0.004  0
+   BeakDepth   Diet        1688.4      0.0774  +0.090  +
+   BeakWidth   Lifestyle   1529.6      0.0701  -0.014  0
+   Tarsus      HWI         1474.6      0.0676  -0.262  -
+   BeakLength  BeakDepth   1397.6      0.0641  +0.095  +
+   Tarsus      Mass        1389.4      0.0637  +0.197  +
+   Tail        Lifestyle   1311.7      0.0601  -0.063  -
+   BeakLength  Tarsus      1288.7      0.0591  +0.133  +
+   Mass        Diet        1203.2      0.0552  +0.090  +
+   BeakDepth   Mass        1174.2      0.0538  +0.134  +
+   HWI         Habitat     1092.6      0.0501  -0.045  -
+   BeakLength  Habitat     1001.6      0.0459  -0.032  -
+   Habitat     Diet         982.4      0.0450  +0.039  +
+   Tarsus      Tail         957.0      0.0439  +0.139  +
+   BeakLength  Wing         839.0      0.0385  +0.159  +
+   BeakLength  Mass         765.3      0.0351  +0.141  +
+   BeakWidth   Tail         618.3      0.0283  +0.116  +
+   BeakWidth   Wing         592.8      0.0272  +0.073  +
+ > Reading: an edge u - v means that u and v are dependent given all the
+   other variables (conditional dependence). 'LL drop' = loss in pseudo-
+   log-likelihood when the edge is removed: how much the data support the
+   edge (it grows with n). 'CMI' = conditional mutual information per
+   observation, an effect size comparable across data sets. 'assoc.' =
+   conditional rank correlation of the codes (+ the two tend to be high
+   together, - one high when the other is low; only meaningful for ordered
+   codes). For the full conditional probabilities use
+   result.conditional_table(variable).
+==============================================================================

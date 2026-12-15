@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage{mrfstyle}
+\renewcommand{\mrfshorttitle}{Comunidades de perfil na Califórnia}
+\input{gen/numbers.tex}
+\input{gen/numbers_v06.tex}
+\begin{document}
+\begin{titlepage}
+\mrfcover{Artigo}{Comunidades com perfis socioeconômicos parecidos ficam perto umas das outras? Um grafo de
+semelhança entre \CAunits{} áreas da Califórnia}{Uma aplicação do pacote tangara aos dados do censo de 1990}
+\begin{coverbody}
+\begin{tcolorbox}[enhanced,colback=boxblue,colframe=mrfblue,boxrule=0.6pt,arc=2pt,left=10pt,right=10pt,top=6pt,bottom=6pt,fontupper=\small]
+\textbf{\sffamily Resumo.} Em geoestatística pergunta-se se lugares próximos se parecem. Invertemos a pergunta:
+ligando cada área censitária às de perfil socioeconômico mais parecido, \emph{sem usar a localização}, essas
+ligações caem perto no mapa? Com \CAunits{} grupos de quarteirões da Califórnia (censo de 1990) e seis covariáveis
+(renda, valor dos imóveis, idade das casas, cômodos e dormitórios por domicílio, pessoas por domicílio), o grafo de
+$k=\CAk$ vizinhos de perfil tem \CAedges{} arestas. A distância geográfica mediana entre vizinhos de perfil é
+\CAdmed{} km, contra \CAdrand{} km para pares aleatórios, e a sobreposição com o grafo espacial é \CAjacratio{} vezes a
+esperada ao acaso, embora pequena em termos absolutos. A semelhança é mais forte em escala de quarteirão e cai com
+a distância (o valor dos imóveis tem $I$ de Moran \CAmoranvalue{}). Das \CAcomm{} comunidades de perfil encontradas
+pelo algoritmo de Louvain, as maiores ocupam regiões contíguas: \CAcompact{} dos pares de vizinhos geográficos estão
+na mesma comunidade, contra \CAcompactexp{} ao acaso. As conclusões não dependem da censura dos dados.
+
+\medskip
+\textbf{\sffamily Palavras-chave:} segregação espacial; grafos de vizinhos mais próximos; comunidades; $I$ de
+Moran; homofilia; censo.
+\end{tcolorbox}
+\end{coverbody}
+
+\vfill
+\begin{coverbody}
+{\small\color{mrfgray} Métodos e software: \pkg{tangara} 0.6 \citep{tangara_artigo}, manual de métodos e relatório de
+eficácia \citep{tangara_eficacia}. Código da análise: \texttt{applications/california\_communities.py}.\par}
+\end{coverbody}
+\mrfendcover
+\end{titlepage}
+
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
+\newpage
+
+% ---------------------------------------------------------------------------------------------
+\section{Introdução}\label{sec:intro}
+
+A segregação residencial costuma ser estudada a partir do mapa: mede-se quanto vizinhos geográficos se parecem.
+Aqui partimos do outro lado. Construímos um grafo em que cada área é ligada às áreas de perfil socioeconômico mais
+parecido, sem nenhuma informação sobre a localização, e só depois olhamos onde essas ligações caem. Se perfis
+parecidos se concentram no espaço, o grafo de perfis deve reproduzir parte da geografia; se não, as ligações devem
+se espalhar pelo estado. A mesma construção permite perguntar se o perfil de uma área pode ser aproximado pelo das
+vizinhas geográficas e se as comunidades de perfis, definidas só pelas covariáveis, formam regiões no mapa.
+
+% ---------------------------------------------------------------------------------------------
+\section{Métodos}\label{sec:metodos}
+
+\paragraph{Grafo de perfis.} Com as covariáveis padronizadas $z_i\in\mathbb R^6$ (escala robusta: mediana e
+intervalo interquartil; renda, valor e razões em log), cada área $i$ foi ligada às $k$ áreas mais próximas
+$N_k(i)$ na distância euclidiana. Na regra \emph{mútua}, $i\sim j$ se $j\in N_k(i)$ e $i\in N_k(j)$; na regra
+\emph{união}, se uma das duas condições vale. O número de vizinhos minimiza o erro de reconstrução deixa-um-fora
+$E(k)=\frac1{6n}\sum_i\|z_i-\frac1k\sum_{j\in N_k(i)}z_j\|^2$.
+
+\paragraph{Comparação com o espaço.} O grafo de perfis foi comparado com o grafo espacial dos $k$ vizinhos
+geográficos (distância haversine) pelo índice de Jaccard entre conjuntos de arestas, com p-valor por reetiquetagem
+dos nós; pelas distâncias geográficas entre vizinhos de perfil; pelo teste de \citet{mantel1967} entre distâncias de
+perfil e geográficas (unilateral; liberal sob autocorrelação espacial, \citealp{legendre2015}); e pelo $I$ de
+\citet{moran1950} de cada covariável com pesos de vizinhança em várias escalas.
+
+\paragraph{Comunidades.} Comunidades foram encontradas no grafo de perfis (regra união) pelo algoritmo de Louvain
+\citep{blondel2008}, que maximiza a modularidade. A compacidade espacial de uma partição é a proporção de pares de
+vizinhos geográficos na mesma comunidade, comparada com a obtida por permutação dos rótulos.
+
+% ---------------------------------------------------------------------------------------------
+\input{ca_corpo.tex}
+
+% ---------------------------------------------------------------------------------------------
+\section{Discussão}\label{sec:disc}
+
+Perfis socioeconômicos parecidos estão, em boa medida, perto uns dos outros: o grafo construído sem a localização
+reencontra parte da geografia, e as comunidades de perfil ocupam regiões contíguas e interpretáveis (áreas de renda
+baixa com domicílios grandes, áreas de renda alta e casas novas, áreas antigas e valorizadas). A semelhança é
+sobretudo local --- forte entre quarteirões vizinhos e mais fraca a dezenas de quilômetros ---, e o valor dos imóveis
+é a covariável mais estruturada no espaço. Ainda assim, a maior parte das ligações de perfil liga áreas distantes:
+perfis parecidos se repetem em várias cidades. Por isso a média das oito vizinhas geográficas recupera entre
+\CAapproxmin{} e \CAapproxmax{} da variância das covariáveis: bem o nível econômico, apenas razoavelmente a estrutura
+dos domicílios.
+
+\paragraph{Limitações.} (i) Arestas individuais do grafo de perfis são instáveis sob pequenas perturbações das
+covariáveis (Jaccard \CAstab); as conclusões se apoiam em quantidades agregadas. (ii) O valor dos imóveis e a idade das
+casas são censurados; remover as \CAcens{} áreas censuradas não muda as conclusões. (iii) O teste de Mantel é liberal
+sob autocorrelação espacial e é usado apenas como descrição. (iv) Os dados são de 1990; a análise ilustra o método,
+não a Califórnia de hoje.
+
+\bibliography{referencias}
+\end{document}

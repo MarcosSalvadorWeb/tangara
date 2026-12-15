@@ -1,0 +1,47 @@
+==============================================================================
+ tangara | Graph change-point scan
+ standardised Cerqueira statistic T(k) over all split points k of a sequence
+ of window graphs
+==============================================================================
+ windows ................. 30 x 50 rows (gap 0)
+ first / last window ..... 2020-01-01 00:00:00  ->  2025-07-23 00:00:00
+ Jaccard consecutive ..... mean 0.367, min 0.000
+------------------------------------------------------------------------------
+ Most likely change point
+------------------------------------------------------------------------------
+ split before window ..... 13 (label 2022-06-29 00:00:00)
+ max T(k) ................ 6.546
+ 95% null quantile ....... 6.031
+ p-value (max-type) ...... 0.004  **  [block null, 499 draws]
+ p-value, exchangeable null .. 0.002
+ window dependence ....... Jaccard lag 1 0.373 vs lag>=2 0.328, p = 0.076
+ other local maxima ...... 2020-07-29 00:00:00 (T = 5.29), 2023-11-01 00:00:00
+                           (T = 5.29)
+ W before vs after ....... 2.412 (descriptive)
+------------------------------------------------------------------------------
+ Edges that differ most before / after (descriptive)
+------------------------------------------------------------------------------
+   u        v        freq_before  freq_after  difference
+   -------  -------  -----------  ----------  ----------
+   EQ_US    EQ_EU          0.231       0.765       0.534
+   EQ_EU    EQ_BR          0.385       0.000       0.385
+   BOND_US  GOLD           0.077       0.353       0.276
+   BOND_US  BOND_EU        0.385       0.647       0.262
+   EQ_EU    BOND_US        0.231       0.000       0.231
+   EQ_US    EQ_BR          0.692       0.471       0.222
+ marginal shift (TV) ..... 0.392 (EQ_US)
+ ! Warning: the state distributions differ before and after the split; the
+   change in the estimated graphs may reflect changed marginals rather than
+   a changed dependence structure.
+ These frequencies compare the windows before and after the split that
+ maximises T(k); because the split was chosen from the same data, they
+ describe the change but are not tests (no p-values are shown). Test a pre-
+ specified date with test_change().
+ > Reading: T(k) compares the windows before k with the windows after k,
+   scaled by sqrt(k(m-k)/m) so that early and late splits are comparable.
+   The p-value accounts for scanning all k (the null distribution is that
+   of the maximum). A small p-value says the distribution of the estimated
+   window graphs is not the same along the series: a change in the
+   dependence structure, or in the marginal distributions (which change
+   what the estimator can detect). The location is the argmax.
+==============================================================================

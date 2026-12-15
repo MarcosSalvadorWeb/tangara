@@ -1,0 +1,75 @@
+[birds_traits | mode FULL | tangara 0.5.0 | 2026-12-13T08:32:14]
+===============================================================================================
+ tangara | Graph between units
+ nodes = units, edge = covariate profiles among each other's k nearest
+ (mutual rule)
+===============================================================================================
+ units ................... 10906
+ covariates .............. 8: BeakLength, BeakWidth, BeakDepth, Tarsus, Wing,
+                           HWI, Tail, Mass
+ distance ................ euclidean on zscore-standardised covariates
+ k (neighbours) .......... 3  (chosen by min)
+ edges ................... 9626
+ degree .................. mean 1.77, max 3, isolated 1486
+-----------------------------------------------------------------------------------------------
+ Choice of k: leave-one-out reconstruction error E(k)
+-----------------------------------------------------------------------------------------------
+   metric       k   error        se
+   -----------  -  ------  --------
+   euclidean    3  0.0131  3.01e-04
+   manhattan    3  0.0145  4.67e-04
+   mahalanobis  4  0.0292  6.77e-04
+ > Reading: best k and minimum error for each distance (see the note below
+   on comparing distances).
+  E(k) for the chosen distance (euclidean):
+    k   error        se  chosen
+   --  ------  --------  ------
+    1  0.0171  2.75e-04
+    2  0.0137  2.71e-04
+    3  0.0131  3.01e-04  <--
+    4  0.0131  3.22e-04
+    5  0.0138  4.25e-04
+    7  0.0166    0.0012
+    9  0.0193    0.0021
+   12  0.0228    0.0031
+   15  0.0258    0.0037
+   20  0.0298    0.0045
+   26  0.0336    0.0052
+   35  0.0380    0.0058
+   46  0.0423    0.0062
+   60  0.0468    0.0066
+ > Reading: E(k) measures how well the k nearest units reconstruct each
+   unit's standardised covariates. It is computed in standardised Euclidean
+   space, so it favours the Euclidean distance when distances are compared;
+   choose the distance on substantive grounds when they differ little. E(k)
+   always has a minimum, even without group structure: use stability() and
+   the comparisons below to judge whether the neighbourhoods are
+   meaningful.
+-----------------------------------------------------------------------------------------------
+ Stability
+-----------------------------------------------------------------------------------------------
+ scheme .................. features (50 replicates)
+ mean Jaccard ............ 0.252
+ share of edges, support>=0.7 .. 17.0%
+ ! Warning: low stability (mean Jaccard 0.25): many individual edges would
+   change with slightly different covariates; interpret groups of edges
+   (communities, homophily), not single links.
+-----------------------------------------------------------------------------------------------
+ Comparison with external structure
+-----------------------------------------------------------------------------------------------
+   structure           test               observed  expected  ratio    extra      p-value
+   ------------------  -----------------  --------  --------  -------  ---------  ---------  --
+   order               homophily             0.973  0.373     2.611    r = 0.957  <= 0.0010  **
+   family              homophily             0.768  0.016     48.388   r = 0.764  <= 0.0010  **
+   genus               homophily             0.526  0.001     367.079  r = 0.525  <= 0.0010  **
+   habitat             homophily             0.678  0.403     1.685    r = 0.466  <= 0.0010  **
+   diet niche          homophily             0.788  0.288     2.740    r = 0.704  <= 0.0010  **
+   lifestyle           homophily             0.822  0.417     1.973    r = 0.696  <= 0.0010  **
+   taxonomic distance  Mantel (spearman)     0.553  -         -        n = 2000   <= 0.0010  **
+ > Reading: homophily: share of edges joining units with the same label;
+   ratio > 1 means neighbours share the label more often than under random
+   relabelling (p-value); r is Newman's assortativity (0 = none, 1 = edges
+   only within labels). Mantel: rank correlation between covariate distance
+   and the external distance over all pairs (a global, large-scale
+   association).
+===============================================================================================

@@ -1,0 +1,42 @@
+==============================================================================
+ tangara | Edge permutation tests
+ H0: u and v are independent given the neighbours of v (each edge tested in
+ both directions)
+==============================================================================
+ method .................. block_conditional
+ edges selected on ....... same data
+ block size .............. 98
+ permutations ............ 999
+ smallest p possible ..... 0.002
+ significant (BH 5%) ..... 15 of 15 pairs
+------------------------------------------------------------------------------
+ Tests (sorted by p-value)
+------------------------------------------------------------------------------
+   u       v          CMI  p-value    BH q
+   ------  ------  ------  ---------  -----  --
+   Ana     Bruno   0.0436  <= 0.0020  0.002  **
+   Ana     Carla   0.0686  <= 0.0020  0.002  **
+   Bruno   Carla   0.0635  <= 0.0020  0.002  **
+   Carla   Davi    0.0637  <= 0.0020  0.002  **
+   Davi    Elisa   0.0542  <= 0.0020  0.002  **
+   Davi    Fabio   0.0509  <= 0.0020  0.002  **
+   Elisa   Fabio   0.0615  <= 0.0020  0.002  **
+   Fabio   Gil     0.0648  <= 0.0020  0.002  **
+   Gil     Helena  0.0769  <= 0.0020  0.002  **
+   Gil     Julia   0.0803  <= 0.0020  0.002  **
+   Helena  Igor    0.0799  <= 0.0020  0.002  **
+   Igor    Julia   0.0397  <= 0.0020  0.002  **
+   Igor    Lara    0.0590  <= 0.0020  0.002  **
+   Julia   Kaio    0.0636  <= 0.0020  0.002  **
+   Kaio    Lara    0.0655  <= 0.0020  0.002  **
+ Signif. codes (BH q): *** 0.001  ** 0.01  * 0.05  . 0.1
+ > Reading: CMI is the conditional mutual information (nats) between u and
+   v given the other neighbours (the larger of the two directions); the
+   test permutes u within strata of the neighbours in blocks of consecutive
+   rows (keeps the time dependence), and takes twice the smaller of the two
+   directional p-values (Bonferroni). BH q controls the false discovery
+   rate (report(details=True) adds both directions and Holm). These edges
+   were selected on the same data, so the tests are optimistic (post-
+   selection): use test_edges(split=True) to select on one half and test on
+   the other.
+==============================================================================

@@ -1,0 +1,3 @@
+TangaraDataWarning: the rows are not in time order (the index is not increasing). The graph does not depend on the order, but every time-series tool does (blocks, windows, splits by date). Sort first: X = X.sort_index(), or tg.format_data(data, time='date').
+TangaraDataWarning: column 'Ana' has spelling variants of the same state (spaces or upper/lower case, e.g. ['Yes', 'no', 'yes']); they are treated as different states. Unify them with tg.format_data(data).
+TangaraDataWarning: some states occur fewer than 5 times (Ana): their conditional probabilities are poorly estimated. Merge rare states or use fewer (tg.prepare(data, n_states=2 or 3)).

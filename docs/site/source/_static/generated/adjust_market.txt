@@ -1,0 +1,34 @@
+==============================================================================
+ tangara | Graph estimate
+ global penalised pseudo-likelihood (Leonardi & Severino, 2023); parameter c
+==============================================================================
+ method .................. global
+ parameters .............. c = 0.5, max_degree = 4, tuned = False
+ adjusted for ............ market: numeric (few values) -> codes (3 states)
+                           (in every conditional law; not nodes)
+ observations (n) ........ 2000
+ variables (p) ........... 5
+ ! Warning: the penalty was not tuned (c = 0.5, the default); with strong
+   serial dependence the default can add false edges. Use fit_graph(X,
+   tune=True).
+ states per variable ..... A:2, B:2, C:2, D:2, E:2
+ edges ................... 1
+ density ................. 0.100
+ degree .................. mean 0.40, max 1
+------------------------------------------------------------------------------
+ Edge list (strongest first)
+------------------------------------------------------------------------------
+   u  v  LL drop  CMI (nats)  assoc.  sign
+   -  -  -------  ----------  ------  ----
+   D  E    790.6      0.1977  +0.606  +
+ isolated variables ...... A, B, C
+ > Reading: an edge u - v means that u and v are dependent given all the
+   other variables (conditional dependence). 'LL drop' = loss in pseudo-
+   log-likelihood when the edge is removed: how much the data support the
+   edge (it grows with n). 'CMI' = conditional mutual information per
+   observation, an effect size comparable across data sets. 'assoc.' =
+   conditional rank correlation of the codes (+ the two tend to be high
+   together, - one high when the other is low; only meaningful for ordered
+   codes). For the full conditional probabilities use
+   result.conditional_table(variable).
+==============================================================================

@@ -1,0 +1,52 @@
+[birds_traits | mode FULL | tangara 0.5.0 | 2026-12-13T08:32:14]
+==============================================================================
+ tangara | Graph bootstrap (Jaccard concordance)
+ re-estimate the graph on resampled data and compare with the full-data
+ graph
+==============================================================================
+ scheme .................. cluster bootstrap (whole groups)
+ block size .............. -
+ replicates .............. 100
+------------------------------------------------------------------------------
+ Concordance
+------------------------------------------------------------------------------
+ mean Jaccard ............ 0.733  (95% interval 0.569 - 0.889, MC se 0.009)
+ reference edges found ... 84.5% on average (missed edges lower Jaccard)
+ extra edges ............. 4.16 per replicate on average (added edges lower
+                           Jaccard)
+ replicates = reference .. 0.0%
+ stable graph (>= 60%) ... Jaccard 0.852 with the reference
+------------------------------------------------------------------------------
+ Edge support (proportion of replicates containing the edge)
+------------------------------------------------------------------------------
+   u           v          support  in reference
+   ----------  ---------  -------  ------------
+   BeakWidth   BeakDepth    1.000  yes
+   Wing        Mass         1.000  yes
+   Tarsus      Mass         1.000  yes
+   Habitat     Lifestyle    1.000  yes
+   Wing        Tail         1.000  yes
+   Wing        HWI          1.000  yes
+   HWI         Habitat      1.000  yes
+   BeakDepth   Mass         0.980  yes
+   BeakDepth   Diet         0.970  yes
+   Tarsus      HWI          0.950  yes
+   Tarsus      Lifestyle    0.920  yes
+   Habitat     Diet         0.910  yes
+   BeakLength  BeakDepth    0.900  yes
+   BeakLength  Diet         0.890  yes
+   Tarsus      Tail         0.890  yes
+   BeakLength  Tarsus       0.870  yes
+   HWI         Lifestyle    0.840  yes
+   Tail        Lifestyle    0.810  yes
+   BeakWidth   Lifestyle    0.780  yes
+   BeakLength  Habitat      0.740  yes
+   ... 23 more rows (see the DataFrame attribute for the full table)
+ > Reading: Jaccard = shared edges / edges in either graph (1 = identical).
+   Here whole groups were resampled: right when rows within a group are
+   dependent (e.g. species of the same family); usually lower than the iid
+   concordance, and the gap measures how much the within-group dependence
+   matters. Concordance is moderate. A low Jaccard can come from missed
+   reference edges or from extra edges; the two lines above separate them.
+   Edges with support >= 60% form the stable graph (stability selection).
+==============================================================================

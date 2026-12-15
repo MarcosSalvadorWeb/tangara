@@ -1,0 +1,7 @@
+      date asset move
+2024-01-01 EQ_US   up
+2024-01-01 EQ_EU   up
+2024-01-01  GOLD down
+2024-01-02 EQ_US down
+2024-01-02 EQ_EU flat
+2024-01-02  GOLD   up

@@ -1,0 +1,1451 @@
+{
+ "meta": {
+  "application": "fx_currencies",
+  "mode": "FULL",
+  "tangara": "0.4.0",
+  "run_at": "2026-12-12T17:31:46"
+ },
+ "n_days": 7000,
+ "n_currencies": 16,
+ "start": "1999-01-05",
+ "end": "2026-12-04",
+ "pc1_share": 0.4762821603551953,
+ "c_selected": 1.0,
+ "n_edges": 14,
+ "edges": [
+  {
+   "u": "EUR",
+   "v": "DKK",
+   "strength": 9721.003068024962,
+   "cmi": 0.7003604515869931,
+   "association": 0.9030616006042061,
+   "above_null": true
+  },
+  {
+   "u": "AUD",
+   "v": "NZD",
+   "strength": 1451.0559341410944,
+   "cmi": 0.1045429347363902,
+   "association": 0.43291576990821634,
+   "above_null": true
+  },
+  {
+   "u": "EUR",
+   "v": "CHF",
+   "strength": 1313.9277955750924,
+   "cmi": 0.09466338584843269,
+   "association": 0.12790184854797804,
+   "above_null": true
+  },
+  {
+   "u": "SEK",
+   "v": "NOK",
+   "strength": 748.3104928104594,
+   "cmi": 0.05391285971256915,
+   "association": 0.2695571550799249,
+   "above_null": true
+  },
+  {
+   "u": "MXN",
+   "v": "BRL",
+   "strength": 517.7422866186089,
+   "cmi": 0.03730131747972696,
+   "association": 0.24916325342087728,
+   "above_null": true
+  },
+  {
+   "u": "SEK",
+   "v": "DKK",
+   "strength": 449.26922090450716,
+   "cmi": 0.03236809948889458,
+   "association": 0.06518681846227725,
+   "above_null": true
+  },
+  {
+   "u": "CHF",
+   "v": "JPY",
+   "strength": 350.2869390036594,
+   "cmi": 0.025236811167410694,
+   "association": 0.22332165691186595,
+   "above_null": true
+  },
+  {
+   "u": "EUR",
+   "v": "INR",
+   "strength": 343.29168950401345,
+   "cmi": 0.024732830655991907,
+   "association": -0.062165571900456275,
+   "above_null": true
+  },
+  {
+   "u": "MXN",
+   "v": "ZAR",
+   "strength": 250.534818893585,
+   "cmi": 0.018050058998096967,
+   "association": 0.16685694382511707,
+   "above_null": true
+  },
+  {
+   "u": "NOK",
+   "v": "JPY",
+   "strength": 210.13825112204722,
+   "cmi": 0.015139643452597036,
+   "association": -0.14007817451231735,
+   "above_null": true
+  },
+  {
+   "u": "GBP",
+   "v": "BRL",
+   "strength": 174.92906470693924,
+   "cmi": 0.012602958552372999,
+   "association": -0.13168493766384243,
+   "above_null": true
+  },
+  {
+   "u": "INR",
+   "v": "AUD",
+   "strength": 151.77130526203382,
+   "cmi": 0.01093453207939727,
+   "association": -0.1305887091809533,
+   "above_null": true
+  },
+  {
+   "u": "GBP",
+   "v": "KRW",
+   "strength": 132.93785977942753,
+   "cmi": 0.009577655603705156,
+   "association": -0.12048236542594651,
+   "above_null": true
+  },
+  {
+   "u": "KRW",
+   "v": "SGD",
+   "strength": 112.71407795874075,
+   "cmi": 0.00812061080394383,
+   "association": 0.10797467237175015,
+   "above_null": true
+  }
+ ],
+ "tuning": [
+  {
+   "value": 0.1,
+   "pseudo_loglik_mean": -15.73812300654763,
+   "pseudo_loglik_se": 0.09073363214612375,
+   "rmse_mean": 0.5329591650184238,
+   "rmse_se": 0.00211144672700002,
+   "n_edges_mean": 37.0,
+   "selected": false
+  },
+  {
+   "value": 0.2,
+   "pseudo_loglik_mean": -15.379786098664004,
+   "pseudo_loglik_se": 0.08873992647278531,
+   "rmse_mean": 0.5257387291649931,
+   "rmse_se": 0.002026508538603396,
+   "n_edges_mean": 26.2,
+   "selected": false
+  },
+  {
+   "value": 0.35,
+   "pseudo_loglik_mean": -15.295300589561885,
+   "pseudo_loglik_se": 0.07915138906853626,
+   "rmse_mean": 0.5242846651990162,
+   "rmse_se": 0.0016354293085668505,
+   "n_edges_mean": 18.6,
+   "selected": false
+  },
+  {
+   "value": 0.5,
+   "pseudo_loglik_mean": -15.329466780785642,
+   "pseudo_loglik_se": 0.08258596504740885,
+   "rmse_mean": 0.524564181014352,
+   "rmse_se": 0.0017864780904610108,
+   "n_edges_mean": 16.2,
+   "selected": false
+  },
+  {
+   "value": 0.75,
+   "pseudo_loglik_mean": -15.330902272465432,
+   "pseudo_loglik_se": 0.06538865970141212,
+   "rmse_mean": 0.5245179428152079,
+   "rmse_se": 0.001384284704995106,
+   "n_edges_mean": 14.0,
+   "selected": false
+  },
+  {
+   "value": 1.0,
+   "pseudo_loglik_mean": -15.340017295703987,
+   "pseudo_loglik_se": 0.08488728354387451,
+   "rmse_mean": 0.5245182326951788,
+   "rmse_se": 0.0017332135138480396,
+   "n_edges_mean": 11.8,
+   "selected": true
+  },
+  {
+   "value": 1.5,
+   "pseudo_loglik_mean": -15.385961777974376,
+   "pseudo_loglik_se": 0.08144308110815517,
+   "rmse_mean": 0.5253704610017722,
+   "rmse_se": 0.001696262758370725,
+   "n_edges_mean": 10.0,
+   "selected": false
+  },
+  {
+   "value": 2.0,
+   "pseudo_loglik_mean": -15.425435181362161,
+   "pseudo_loglik_se": 0.07928797018037771,
+   "rmse_mean": 0.5260322979940808,
+   "rmse_se": 0.0017636420610891942,
+   "n_edges_mean": 8.4,
+   "selected": false
+  }
+ ],
+ "temporal": {
+  "dependent": 16,
+  "acf1_median": -0.019883356617730184,
+  "block_median": 3.4526265885795637,
+  "markov_orders": {
+   "0": 14,
+   "1": 2
+  },
+  "psi_decays": 16,
+  "rho_joint": null,
+  "tests": [
+   {
+    "variable": "EUR",
+    "mean": 0.9998559077809799,
+    "acf_lag1": -0.012319028720133508,
+    "acf_lags_outside_band": 0,
+    "ljung_box_p": 0.8682618803121118,
+    "ljung_box_extreme_p": 0.00014462883641094387,
+    "runs_z": 1.8935072865927238,
+    "runs_p": 0.058290440135032824,
+    "markov_order_bic": 0,
+    "markov_order1_vs0_p": 0.20980012014777585,
+    "block_length_sb": 1.6421529132918244,
+    "block_length_cb": 1.8797958282955982,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "GBP",
+    "mean": 0.9998559077809799,
+    "acf_lag1": -0.024421903529714246,
+    "acf_lags_outside_band": 1,
+    "ljung_box_p": 0.47972800430032636,
+    "ljung_box_extreme_p": 7.068550600168287e-15,
+    "runs_z": 1.0292773304782925,
+    "runs_p": 0.3033493728024025,
+    "markov_order_bic": 0,
+    "markov_order1_vs0_p": 0.11506697245568598,
+    "block_length_sb": 40.215041149052574,
+    "block_length_cb": 46.0347303681888,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "CHF",
+    "mean": 0.9998559077809799,
+    "acf_lag1": -0.021180062062862264,
+    "acf_lags_outside_band": 3,
+    "ljung_box_p": 0.02568028586171568,
+    "ljung_box_extreme_p": 6.610755568251282e-05,
+    "runs_z": 1.974528844978452,
+    "runs_p": 0.04832164089071944,
+    "markov_order_bic": 0,
+    "markov_order1_vs0_p": 0.00016455625269018678,
+    "block_length_sb": 3.463632814031599,
+    "block_length_cb": 3.9648698131970472,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "SEK",
+    "mean": 0.9998559077809799,
+    "acf_lag1": -0.0510049724162918,
+    "acf_lags_outside_band": 1,
+    "ljung_box_p": 0.07844542281484332,
+    "ljung_box_extreme_p": 1.0044803405594507e-05,
+    "runs_z": 4.216125293650258,
+    "runs_p": 2.4853570878485273e-05,
+    "markov_order_bic": 0,
+    "markov_order1_vs0_p": 0.00018290912640733675,
+    "block_length_sb": 6.787766647597656,
+    "block_length_cb": 7.770053156633519,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "NOK",
+    "mean": 0.9998559077809799,
+    "acf_lag1": -0.02355735018866963,
+    "acf_lags_outside_band": 1,
+    "ljung_box_p": 0.4315159500596774,
+    "ljung_box_extreme_p": 1.2830676923163442e-09,
+    "runs_z": 0.19205456049243722,
+    "runs_p": 0.8476994677244462,
+    "markov_order_bic": 0,
+    "markov_order1_vs0_p": 0.01693820256557253,
+    "block_length_sb": 2.9153349011417364,
+    "block_length_cb": 3.3372253831497556,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "DKK",
+    "mean": 0.9998559077809799,
+    "acf_lag1": -0.017722097831553485,
+    "acf_lags_outside_band": 0,
+    "ljung_box_p": 0.6832810199635986,
+    "ljung_box_extreme_p": 7.638506410013145e-05,
+    "runs_z": 1.839492914335572,
+    "runs_p": 0.06584271914156775,
+    "markov_order_bic": 0,
+    "markov_order1_vs0_p": 0.18045609844840363,
+    "block_length_sb": 2.108296403202039,
+    "block_length_cb": 2.4133969202693364,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "JPY",
+    "mean": 0.9998559077809799,
+    "acf_lag1": 0.003457933085212805,
+    "acf_lags_outside_band": 3,
+    "ljung_box_p": 0.03894540410835125,
+    "ljung_box_extreme_p": 8.433588779733699e-16,
+    "runs_z": 0.16504737436386124,
+    "runs_p": 0.868906693984719,
+    "markov_order_bic": 0,
+    "markov_order1_vs0_p": 0.00022228601019857252,
+    "block_length_sb": 3.4416203631275284,
+    "block_length_cb": 3.939671847133652,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "KRW",
+    "mean": 0.9998559077809799,
+    "acf_lag1": -0.13097045754852488,
+    "acf_lags_outside_band": 3,
+    "ljung_box_p": 7.280948166641744e-20,
+    "ljung_box_extreme_p": 0.00016554012920877355,
+    "runs_z": 8.51026788809384,
+    "runs_p": 1.7353195800091874e-17,
+    "markov_order_bic": 1,
+    "markov_order1_vs0_p": 1.928064898857893e-28,
+    "block_length_sb": 5.831008560078921,
+    "block_length_cb": 6.674838547172735,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "SGD",
+    "mean": 0.9998559077809799,
+    "acf_lag1": -0.06224338730965407,
+    "acf_lags_outside_band": 1,
+    "ljung_box_p": 0.0008151617938618564,
+    "ljung_box_extreme_p": 3.2372736856734055e-39,
+    "runs_z": 3.919046246235922,
+    "runs_p": 8.890005744543813e-05,
+    "markov_order_bic": 1,
+    "markov_order1_vs0_p": 1.9017220827200116e-08,
+    "block_length_sb": 45.5017085083315,
+    "block_length_cb": 52.08645378999719,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "INR",
+    "mean": 0.9998559077809799,
+    "acf_lag1": -0.06029828242954287,
+    "acf_lags_outside_band": 3,
+    "ljung_box_p": 0.0003104266252631414,
+    "ljung_box_extreme_p": 1.288857213441217e-05,
+    "runs_z": 3.5949600126930106,
+    "runs_p": 0.0003244414052806985,
+    "markov_order_bic": 0,
+    "markov_order1_vs0_p": 5.508778037876857e-07,
+    "block_length_sb": 4.810975211603086,
+    "block_length_cb": 5.507191845293082,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "AUD",
+    "mean": 0.9998559077809799,
+    "acf_lag1": -0.028744358818850235,
+    "acf_lags_outside_band": 2,
+    "ljung_box_p": 0.14343709204130817,
+    "ljung_box_extreme_p": 4.596249480709747e-22,
+    "runs_z": -0.48312509272196225,
+    "runs_p": 0.6290069182354339,
+    "markov_order_bic": 0,
+    "markov_order1_vs0_p": 0.0004948284109888163,
+    "block_length_sb": 2.9556331747850164,
+    "block_length_cb": 3.3833553909395295,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "NZD",
+    "mean": 0.9998559077809799,
+    "acf_lag1": -0.013399673684026213,
+    "acf_lags_outside_band": 0,
+    "ljung_box_p": 0.7360042364484575,
+    "ljung_box_extreme_p": 2.6588402403628934e-15,
+    "runs_z": -0.9422472569077539,
+    "runs_p": 0.3460660645217011,
+    "markov_order_bic": 0,
+    "markov_order1_vs0_p": 0.028146543784577937,
+    "block_length_sb": 2.7763018259763963,
+    "block_length_cb": 3.178072241822002,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "CAD",
+    "mean": 0.9998559077809799,
+    "acf_lag1": -0.018586651172598105,
+    "acf_lags_outside_band": 1,
+    "ljung_box_p": 0.2639260859554846,
+    "ljung_box_extreme_p": 0.0002392311394521564,
+    "runs_z": -0.24006041756477844,
+    "runs_p": 0.8102834192401065,
+    "markov_order_bic": 0,
+    "markov_order1_vs0_p": 0.03197250351229641,
+    "block_length_sb": 2.1789227671984803,
+    "block_length_cb": 2.4942439250358186,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "MXN",
+    "mean": 0.9998559077809799,
+    "acf_lag1": 0.025934731730328606,
+    "acf_lags_outside_band": 1,
+    "ljung_box_p": 0.310796081017243,
+    "ljung_box_extreme_p": 4.6808722085784404e-21,
+    "runs_z": -3.18384370557956,
+    "runs_p": 0.0014533346079121762,
+    "markov_order_bic": 0,
+    "markov_order1_vs0_p": 8.104971088151144e-06,
+    "block_length_sb": 7.918872398267678,
+    "block_length_cb": 9.064846019259472,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "BRL",
+    "mean": 0.9998559077809799,
+    "acf_lag1": -0.012535120342981602,
+    "acf_lags_outside_band": 1,
+    "ljung_box_p": 0.2494906899906808,
+    "ljung_box_extreme_p": 2.096437897867013e-27,
+    "runs_z": -0.807211326264874,
+    "runs_p": 0.4195447413901857,
+    "markov_order_bic": 0,
+    "markov_order1_vs0_p": 0.0010279726925505838,
+    "block_length_sb": 8.369594670274154,
+    "block_length_cb": 9.58079422346128,
+    "verdict": "dependent"
+   },
+   {
+    "variable": "ZAR",
+    "mean": 0.9998559077809799,
+    "acf_lag1": -0.014264133600244698,
+    "acf_lags_outside_band": 0,
+    "ljung_box_p": 0.9195829499668892,
+    "ljung_box_extreme_p": 4.309719153467455e-08,
+    "runs_z": -0.726189767879146,
+    "runs_p": 0.4677224437620603,
+    "markov_order_bic": 0,
+    "markov_order1_vs0_p": 0.006951043561014927,
+    "block_length_sb": 3.2615591066688014,
+    "block_length_cb": 3.733553162333298,
+    "verdict": "dependent"
+   }
+  ],
+  "mixing": [
+   {
+    "variable": "EUR",
+    "rho": NaN,
+    "condition": "no dependence detected"
+   },
+   {
+    "variable": "GBP",
+    "rho": NaN,
+    "condition": "no dependence detected"
+   },
+   {
+    "variable": "CHF",
+    "rho": NaN,
+    "condition": "no dependence detected"
+   },
+   {
+    "variable": "SEK",
+    "rho": NaN,
+    "condition": "no dependence detected"
+   },
+   {
+    "variable": "NOK",
+    "rho": NaN,
+    "condition": "no dependence detected"
+   },
+   {
+    "variable": "DKK",
+    "rho": NaN,
+    "condition": "no dependence detected"
+   },
+   {
+    "variable": "JPY",
+    "rho": NaN,
+    "condition": "no dependence detected"
+   },
+   {
+    "variable": "KRW",
+    "rho": NaN,
+    "condition": "fast decay"
+   },
+   {
+    "variable": "SGD",
+    "rho": NaN,
+    "condition": "fast decay"
+   },
+   {
+    "variable": "INR",
+    "rho": NaN,
+    "condition": "fast decay"
+   },
+   {
+    "variable": "AUD",
+    "rho": NaN,
+    "condition": "no dependence detected"
+   },
+   {
+    "variable": "NZD",
+    "rho": NaN,
+    "condition": "no dependence detected"
+   },
+   {
+    "variable": "CAD",
+    "rho": NaN,
+    "condition": "no dependence detected"
+   },
+   {
+    "variable": "MXN",
+    "rho": NaN,
+    "condition": "no dependence detected"
+   },
+   {
+    "variable": "BRL",
+    "rho": NaN,
+    "condition": "no dependence detected"
+   },
+   {
+    "variable": "ZAR",
+    "rho": NaN,
+    "condition": "no dependence detected"
+   }
+  ]
+ },
+ "regions": {
+  "share_same": 0.5,
+  "expected": 0.2060315872221825,
+  "ratio": 2.4268123482483523,
+  "assortativity": 0.27407407407407414,
+  "p_value": 0.009,
+  "n_edges": 14,
+  "n_perm": 1999
+ },
+ "bootstrap": {
+  "scheme": "subsample",
+  "block_size": 2,
+  "n_boot": 100,
+  "mean_jaccard": 0.45991329705725986,
+  "jaccard_ci95": [
+   0.3,
+   0.6875
+  ],
+  "mc_se_mean_jaccard": 0.011304732954979692,
+  "mean_pairwise_jaccard": 0.5173543134625084,
+  "prop_identical_to_reference": 0.0,
+  "stable_vs_reference_jaccard": 0.4666666666666667,
+  "recovered_share": 0.5721428571428572,
+  "extra_edges_mean": 3.7
+ },
+ "edge_tests": [
+  {
+   "u": "EUR",
+   "v": "CHF",
+   "is_edge": true,
+   "stat_vu": 0.010537060566602903,
+   "p_vu": 0.001,
+   "stat_uv": 0.0819691125848985,
+   "p_uv": 0.0005,
+   "lr_stat": 568.8656413391956,
+   "p_value": 0.001,
+   "p_holm": 0.012,
+   "q_bh": 0.001090909090909091,
+   "significant": true
+  },
+  {
+   "u": "EUR",
+   "v": "DKK",
+   "is_edge": true,
+   "stat_vu": 0.7464784048452434,
+   "p_vu": 0.0005,
+   "stat_uv": 0.78915761614036,
+   "p_uv": 0.0005,
+   "lr_stat": 5476.753856014098,
+   "p_value": 0.001,
+   "p_holm": 0.012,
+   "q_bh": 0.001090909090909091,
+   "significant": true
+  },
+  {
+   "u": "EUR",
+   "v": "INR",
+   "is_edge": true,
+   "stat_vu": 0.005852171849798035,
+   "p_vu": 0.3685,
+   "stat_uv": 0.02616202223787765,
+   "p_uv": 0.0005,
+   "lr_stat": 181.5644343308709,
+   "p_value": 0.001,
+   "p_holm": 0.012,
+   "q_bh": 0.001090909090909091,
+   "significant": true
+  },
+  {
+   "u": "GBP",
+   "v": "SGD",
+   "is_edge": true,
+   "stat_vu": 0.003775557843831316,
+   "p_vu": 0.0095,
+   "stat_uv": 0.0015446462365981014,
+   "p_uv": 0.032,
+   "lr_stat": 26.202371436189335,
+   "p_value": 0.019,
+   "p_holm": 0.019,
+   "q_bh": 0.019,
+   "significant": true
+  },
+  {
+   "u": "GBP",
+   "v": "MXN",
+   "is_edge": true,
+   "stat_vu": 0.01187451809535474,
+   "p_vu": 0.0005,
+   "stat_uv": 0.007205934457967222,
+   "p_uv": 0.0005,
+   "lr_stat": 82.4091555817619,
+   "p_value": 0.001,
+   "p_holm": 0.012,
+   "q_bh": 0.001090909090909091,
+   "significant": true
+  },
+  {
+   "u": "CHF",
+   "v": "BRL",
+   "is_edge": true,
+   "stat_vu": 0.007918153332998995,
+   "p_vu": 0.0005,
+   "stat_uv": 0.01481759694037359,
+   "p_uv": 0.0005,
+   "lr_stat": 102.83412276619272,
+   "p_value": 0.001,
+   "p_holm": 0.012,
+   "q_bh": 0.001090909090909091,
+   "significant": true
+  },
+  {
+   "u": "SEK",
+   "v": "NOK",
+   "is_edge": true,
+   "stat_vu": 0.04042572432509012,
+   "p_vu": 0.0005,
+   "stat_uv": 0.04138777879296066,
+   "p_uv": 0.0005,
+   "lr_stat": 287.231184823147,
+   "p_value": 0.001,
+   "p_holm": 0.012,
+   "q_bh": 0.001090909090909091,
+   "significant": true
+  },
+  {
+   "u": "SEK",
+   "v": "DKK",
+   "is_edge": true,
+   "stat_vu": 0.05011419010726094,
+   "p_vu": 0.0005,
+   "stat_uv": 0.007878203819528565,
+   "p_uv": 0.016,
+   "lr_stat": 347.7924793443909,
+   "p_value": 0.001,
+   "p_holm": 0.012,
+   "q_bh": 0.001090909090909091,
+   "significant": true
+  },
+  {
+   "u": "DKK",
+   "v": "KRW",
+   "is_edge": true,
+   "stat_vu": 0.005889658848729268,
+   "p_vu": 0.2615,
+   "stat_uv": 0.02506607872636396,
+   "p_uv": 0.0005,
+   "lr_stat": 173.95858636096588,
+   "p_value": 0.001,
+   "p_holm": 0.012,
+   "q_bh": 0.001090909090909091,
+   "significant": true
+  },
+  {
+   "u": "JPY",
+   "v": "ZAR",
+   "is_edge": true,
+   "stat_vu": 0.005117853968621532,
+   "p_vu": 0.0005,
+   "stat_uv": 0.005117853968621532,
+   "p_uv": 0.0005,
+   "lr_stat": 35.51790654223343,
+   "p_value": 0.001,
+   "p_holm": 0.012,
+   "q_bh": 0.001090909090909091,
+   "significant": true
+  },
+  {
+   "u": "AUD",
+   "v": "NZD",
+   "is_edge": true,
+   "stat_vu": 0.09760287639226448,
+   "p_vu": 0.0005,
+   "stat_uv": 0.09760287639226446,
+   "p_uv": 0.0005,
+   "lr_stat": 677.3639621623155,
+   "p_value": 0.001,
+   "p_holm": 0.012,
+   "q_bh": 0.001090909090909091,
+   "significant": true
+  },
+  {
+   "u": "MXN",
+   "v": "BRL",
+   "is_edge": true,
+   "stat_vu": 0.029338684232789427,
+   "p_vu": 0.0005,
+   "stat_uv": 0.021637609024132975,
+   "p_uv": 0.0005,
+   "lr_stat": 203.61046857555863,
+   "p_value": 0.001,
+   "p_holm": 0.012,
+   "q_bh": 0.001090909090909091,
+   "significant": true
+  }
+ ],
+ "raw": {
+  "n_edges": 19,
+  "jaccard_with_relative": 0.375,
+  "edges": [
+   {
+    "u": "EUR",
+    "v": "DKK",
+    "strength": 7482.186489657174,
+    "cmi": 0.53906242720914,
+    "association": 0.8983142383912099
+   },
+   {
+    "u": "AUD",
+    "v": "NZD",
+    "strength": 2534.7928533261447,
+    "cmi": 0.18262196349612003,
+    "association": 0.4950492036972182
+   },
+   {
+    "u": "EUR",
+    "v": "CHF",
+    "strength": 2354.391665937727,
+    "cmi": 0.1696247597938265,
+    "association": 0.15279553857806683
+   },
+   {
+    "u": "SEK",
+    "v": "NOK",
+    "strength": 1184.1141895162964,
+    "cmi": 0.08531082057033826,
+    "association": 0.38157322008570704
+   },
+   {
+    "u": "SGD",
+    "v": "AUD",
+    "strength": 1048.5939192009755,
+    "cmi": 0.07554711233436434,
+    "association": 0.2094471545225838
+   },
+   {
+    "u": "KRW",
+    "v": "SGD",
+    "strength": 887.2387541985763,
+    "cmi": 0.06392210044658354,
+    "association": 0.27531290841635486
+   },
+   {
+    "u": "SEK",
+    "v": "DKK",
+    "strength": 844.3054838657533,
+    "cmi": 0.06082892535063298,
+    "association": 0.08217607142948603
+   },
+   {
+    "u": "MXN",
+    "v": "BRL",
+    "strength": 831.3620847253196,
+    "cmi": 0.05989640379865416,
+    "association": 0.3274233287267871
+   },
+   {
+    "u": "AUD",
+    "v": "CAD",
+    "strength": 774.1472838407471,
+    "cmi": 0.05577429998852637,
+    "association": 0.21983753091754346
+   },
+   {
+    "u": "EUR",
+    "v": "GBP",
+    "strength": 772.2105518568646,
+    "cmi": 0.05563476598398084,
+    "association": 0.06421628538691683
+   },
+   {
+    "u": "MXN",
+    "v": "ZAR",
+    "strength": 636.5206771941921,
+    "cmi": 0.045858838414567206,
+    "association": 0.2649159369988942
+   },
+   {
+    "u": "JPY",
+    "v": "SGD",
+    "strength": 521.9064752685035,
+    "cmi": 0.03760133107121798,
+    "association": 0.20750564317431952
+   },
+   {
+    "u": "CHF",
+    "v": "JPY",
+    "strength": 484.0538535048463,
+    "cmi": 0.03487419693838949,
+    "association": 0.2119127504565927
+   },
+   {
+    "u": "NZD",
+    "v": "ZAR",
+    "strength": 413.63803184688004,
+    "cmi": 0.029801010939976832,
+    "association": 0.09201532408686176
+   },
+   {
+    "u": "NOK",
+    "v": "CAD",
+    "strength": 387.43920237839393,
+    "cmi": 0.027913487203054307,
+    "association": 0.14692168244982343
+   },
+   {
+    "u": "GBP",
+    "v": "NZD",
+    "strength": 363.11331893879924,
+    "cmi": 0.0261609019408357,
+    "association": 0.1184512065327807
+   },
+   {
+    "u": "NOK",
+    "v": "DKK",
+    "strength": 336.21814018964756,
+    "cmi": 0.024223208947389704,
+    "association": 0.06426860358492763
+   },
+   {
+    "u": "BRL",
+    "v": "ZAR",
+    "strength": 321.8644808172403,
+    "cmi": 0.023189083632366034,
+    "association": 0.1796846775081528
+   },
+   {
+    "u": "KRW",
+    "v": "INR",
+    "strength": 310.1130496240985,
+    "cmi": 0.0223424387337247,
+    "association": 0.14347112309476537
+   }
+  ]
+ },
+ "sensitivity": [
+  {
+   "variant": "main: devolatilised, basket of the 16",
+   "n": 6940,
+   "edges": 14,
+   "Jaccard with main": 1.0
+  },
+  {
+   "variant": "not devolatilised",
+   "n": 6940,
+   "edges": 15,
+   "Jaccard with main": 0.3181818181818182
+  },
+  {
+   "variant": "residuals of the first 2 principal components",
+   "n": 6940,
+   "edges": 16,
+   "Jaccard with main": 0.15384615384615385
+  },
+  {
+   "variant": "weekly returns",
+   "n": 1456,
+   "edges": 10,
+   "Jaccard with main": 0.2
+  },
+  {
+   "variant": "external numeraire (THB+TWD basket)",
+   "n": 6940,
+   "edges": 18,
+   "Jaccard with main": 0.28
+  },
+  {
+   "variant": "raw returns against the dollar",
+   "n": 6940,
+   "edges": 19,
+   "Jaccard with main": 0.375
+  }
+ ],
+ "robust_edges": [
+  "EUR-DKK",
+  "SEK-NOK",
+  "AUD-NZD"
+ ],
+ "null_calibration": {
+  "edges_mean": 3.1,
+  "edges_max": 5,
+  "cmi_threshold": 0.004033847673341175,
+  "above": 14
+ },
+ "scan": {
+  "change_label": 2011,
+  "p_value": 0.048,
+  "statistic": 9.107386101695216,
+  "permutation": "exchangeable",
+  "p_other": 0.011,
+  "dependence_p": 0.054,
+  "threshold95": 9.079949331203325,
+  "n_windows": 23,
+  "top_edges": [
+   {
+    "u": "MXN",
+    "v": "BRL",
+    "freq_before": 0.6,
+    "freq_after": 0.15384615384615385,
+    "difference": 0.4461538461538461
+   },
+   {
+    "u": "JPY",
+    "v": "SGD",
+    "freq_before": 0.4,
+    "freq_after": 0.0,
+    "difference": 0.4
+   },
+   {
+    "u": "CHF",
+    "v": "JPY",
+    "freq_before": 0.1,
+    "freq_after": 0.38461538461538464,
+    "difference": 0.2846153846153846
+   },
+   {
+    "u": "EUR",
+    "v": "CHF",
+    "freq_before": 0.5,
+    "freq_after": 0.23076923076923078,
+    "difference": 0.2692307692307692
+   },
+   {
+    "u": "CHF",
+    "v": "DKK",
+    "freq_before": 0.3,
+    "freq_after": 0.07692307692307693,
+    "difference": 0.22307692307692306
+   },
+   {
+    "u": "MXN",
+    "v": "ZAR",
+    "freq_before": 0.1,
+    "freq_after": 0.3076923076923077,
+    "difference": 0.2076923076923077
+   },
+   {
+    "u": "SGD",
+    "v": "MXN",
+    "freq_before": 0.0,
+    "freq_after": 0.15384615384615385,
+    "difference": 0.15384615384615385
+   },
+   {
+    "u": "JPY",
+    "v": "MXN",
+    "freq_before": 0.0,
+    "freq_after": 0.15384615384615385,
+    "difference": 0.15384615384615385
+   }
+  ]
+ },
+ "change_holm": {
+  "1999-2007 vs 2010-2019": 0.1316,
+  "2010-2019 vs 2020-2026": 0.198
+ },
+ "change": {
+  "1999-2007 vs 2010-2019": {
+   "W": 4.196428571428571,
+   "p_W": 0.0658,
+   "permutation": "block",
+   "dependence_p": 0.02,
+   "p_other": {
+    "W": 0.0502,
+    "M": 0.1358,
+    "D_J": 0.1424
+   },
+   "marginal_shift": {
+    "max_tv": 0.12549999999999997,
+    "variable": "SGD"
+   },
+   "M": 0.5714285714285714,
+   "p_M": 0.16,
+   "DJ": 0.024305739611862,
+   "p_DJ": 0.1336,
+   "sizes": {
+    "1999-2007": 7,
+    "2010-2019": 8
+   },
+   "within": {
+    "1999-2007": 0.4483405483405483,
+    "2010-2019": 0.39311224489795915
+   },
+   "between": 0.3924757781900639,
+   "top": [
+    {
+     "u": "JPY",
+     "v": "SGD",
+     "freq_1999-2007": 0.5714285714285714,
+     "freq_2010-2019": 0.0,
+     "difference": 0.5714285714285714,
+     "p_edge": 0.0958,
+     "q_edge": 0.8036
+    },
+    {
+     "u": "MXN",
+     "v": "BRL",
+     "freq_1999-2007": 0.5714285714285714,
+     "freq_2010-2019": 0.25,
+     "difference": 0.3214285714285714,
+     "p_edge": 0.3686,
+     "q_edge": 0.8036
+    },
+    {
+     "u": "SEK",
+     "v": "DKK",
+     "freq_1999-2007": 0.2857142857142857,
+     "freq_2010-2019": 0.0,
+     "difference": 0.2857142857142857,
+     "p_edge": 0.1956,
+     "q_edge": 0.8036
+    },
+    {
+     "u": "SEK",
+     "v": "INR",
+     "freq_1999-2007": 0.0,
+     "freq_2010-2019": 0.25,
+     "difference": 0.25,
+     "p_edge": 0.3942,
+     "q_edge": 0.8036
+    },
+    {
+     "u": "JPY",
+     "v": "MXN",
+     "freq_1999-2007": 0.0,
+     "freq_2010-2019": 0.25,
+     "difference": 0.25,
+     "p_edge": 0.3942,
+     "q_edge": 0.8036
+    },
+    {
+     "u": "KRW",
+     "v": "SGD",
+     "freq_1999-2007": 0.0,
+     "freq_2010-2019": 0.25,
+     "difference": 0.25,
+     "p_edge": 0.3942,
+     "q_edge": 0.8036
+    },
+    {
+     "u": "EUR",
+     "v": "CHF",
+     "freq_1999-2007": 0.7142857142857143,
+     "freq_2010-2019": 0.5,
+     "difference": 0.2142857142857143,
+     "p_edge": 0.5984,
+     "q_edge": 0.9779199999999999
+    },
+    {
+     "u": "GBP",
+     "v": "INR",
+     "freq_1999-2007": 0.14285714285714285,
+     "freq_2010-2019": 0.0,
+     "difference": 0.14285714285714285,
+     "p_edge": 0.3866,
+     "q_edge": 0.8036
+    }
+   ]
+  },
+  "2010-2019 vs 2020-2026": {
+   "W": 4.208333333333334,
+   "p_W": 0.198,
+   "permutation": "block",
+   "dependence_p": 0.006,
+   "p_other": {
+    "W": 0.0606,
+    "M": 0.1146,
+    "D_J": 0.0114
+   },
+   "marginal_shift": {
+    "max_tv": 0.1175,
+    "variable": "GBP"
+   },
+   "M": 0.5833333333333334,
+   "p_M": 0.2526,
+   "DJ": 0.06269610557401256,
+   "p_DJ": 0.0508,
+   "sizes": {
+    "2010-2019": 8,
+    "2020-2026": 6
+   },
+   "within": {
+    "2010-2019": 0.39311224489795915,
+    "2020-2026": 0.31587301587301586
+   },
+   "between": 0.3034722222222222,
+   "top": [
+    {
+     "u": "SEK",
+     "v": "NOK",
+     "freq_2010-2019": 0.75,
+     "freq_2020-2026": 0.16666666666666666,
+     "difference": 0.5833333333333334,
+     "p_edge": 0.2192,
+     "q_edge": 0.985057142857143
+    },
+    {
+     "u": "EUR",
+     "v": "CHF",
+     "freq_2010-2019": 0.5,
+     "freq_2020-2026": 0.0,
+     "difference": 0.5,
+     "p_edge": 0.1678,
+     "q_edge": 0.985057142857143
+    },
+    {
+     "u": "SGD",
+     "v": "MXN",
+     "freq_2010-2019": 0.0,
+     "freq_2020-2026": 0.3333333333333333,
+     "difference": 0.3333333333333333,
+     "p_edge": 0.29,
+     "q_edge": 0.985057142857143
+    },
+    {
+     "u": "SEK",
+     "v": "INR",
+     "freq_2010-2019": 0.25,
+     "freq_2020-2026": 0.0,
+     "difference": 0.25,
+     "p_edge": 0.582,
+     "q_edge": 0.985057142857143
+    },
+    {
+     "u": "JPY",
+     "v": "MXN",
+     "freq_2010-2019": 0.25,
+     "freq_2020-2026": 0.0,
+     "difference": 0.25,
+     "p_edge": 0.582,
+     "q_edge": 0.985057142857143
+    },
+    {
+     "u": "KRW",
+     "v": "SGD",
+     "freq_2010-2019": 0.25,
+     "freq_2020-2026": 0.0,
+     "difference": 0.25,
+     "p_edge": 0.582,
+     "q_edge": 0.985057142857143
+    },
+    {
+     "u": "CHF",
+     "v": "DKK",
+     "freq_2010-2019": 0.0,
+     "freq_2020-2026": 0.16666666666666666,
+     "difference": 0.16666666666666666,
+     "p_edge": 0.3534,
+     "q_edge": 0.985057142857143
+    },
+    {
+     "u": "NOK",
+     "v": "JPY",
+     "freq_2010-2019": 0.0,
+     "freq_2020-2026": 0.16666666666666666,
+     "difference": 0.16666666666666666,
+     "p_edge": 0.3534,
+     "q_edge": 0.985057142857143
+    }
+   ]
+  }
+ },
+ "change3": {
+  "W": 2.9251700680272106,
+  "p_W": 0.008,
+  "p_M": 0.1592,
+  "p_DJ": 0.0096,
+  "sizes": {
+   "1999-2007": 7,
+   "2010-2019": 8,
+   "2020-2026": 6
+  },
+  "permutation": "block",
+  "marginal_shift": {
+   "max_tv": 0.10361111111111106,
+   "variable": "SGD"
+  },
+  "dependence_p": 0.008
+ },
+ "eras": {
+  "1999-2007": {
+   "n_edges": 9,
+   "edges": [
+    {
+     "u": "EUR",
+     "v": "DKK",
+     "strength": 2308.7255909641467,
+     "cmi": 0.5237580741755818,
+     "association": 0.8090034989083886
+    },
+    {
+     "u": "EUR",
+     "v": "CHF",
+     "strength": 735.1070996348495,
+     "cmi": 0.16676658340202458,
+     "association": 0.22549842513469065
+    },
+    {
+     "u": "AUD",
+     "v": "NZD",
+     "strength": 548.4980383655034,
+     "cmi": 0.12443240434789087,
+     "association": 0.47322299804007184
+    },
+    {
+     "u": "MXN",
+     "v": "BRL",
+     "strength": 301.77844680226144,
+     "cmi": 0.06846153511848026,
+     "association": 0.36024238078322046
+    },
+    {
+     "u": "SEK",
+     "v": "NOK",
+     "strength": 255.6908571841809,
+     "cmi": 0.058006092827627094,
+     "association": 0.23483314173459202
+    },
+    {
+     "u": "SEK",
+     "v": "DKK",
+     "strength": 227.18694181197634,
+     "cmi": 0.05153968734403783,
+     "association": 0.10370913391985727
+    },
+    {
+     "u": "GBP",
+     "v": "CHF",
+     "strength": 141.98720395792907,
+     "cmi": 0.03221125316649938,
+     "association": 0.158135083737346
+    },
+    {
+     "u": "JPY",
+     "v": "SGD",
+     "strength": 135.55439817248953,
+     "cmi": 0.03075190521154497,
+     "association": 0.2443346111315271
+    },
+    {
+     "u": "NOK",
+     "v": "KRW",
+     "strength": 91.80537805171798,
+     "cmi": 0.02082699139104307,
+     "association": -0.14924012123484287
+    }
+   ]
+  },
+  "2010-2019": {
+   "n_edges": 11,
+   "edges": [
+    {
+     "u": "EUR",
+     "v": "DKK",
+     "strength": 3970.4616605779984,
+     "cmi": 0.7937748221870022,
+     "association": 0.940827761264809
+    },
+    {
+     "u": "AUD",
+     "v": "NZD",
+     "strength": 389.95149993484665,
+     "cmi": 0.07795911634043311,
+     "association": 0.38151378171060635
+    },
+    {
+     "u": "EUR",
+     "v": "CHF",
+     "strength": 385.6709170025481,
+     "cmi": 0.07710334206376443,
+     "association": 0.09955065718336967
+    },
+    {
+     "u": "SEK",
+     "v": "NOK",
+     "strength": 352.6061742863858,
+     "cmi": 0.07049303764222038,
+     "association": 0.3578102853026735
+    },
+    {
+     "u": "CHF",
+     "v": "JPY",
+     "strength": 190.48677412237657,
+     "cmi": 0.03808212197568523,
+     "association": 0.273687751302165
+    },
+    {
+     "u": "MXN",
+     "v": "BRL",
+     "strength": 152.31777157146644,
+     "cmi": 0.030451373764787376,
+     "association": 0.21853204605037155
+    },
+    {
+     "u": "MXN",
+     "v": "ZAR",
+     "strength": 144.80718699779618,
+     "cmi": 0.02894985745657659,
+     "association": 0.21793537175515912
+    },
+    {
+     "u": "DKK",
+     "v": "CAD",
+     "strength": 110.24079940880347,
+     "cmi": 0.022039344144300147,
+     "association": -0.058651941067596094
+    },
+    {
+     "u": "KRW",
+     "v": "INR",
+     "strength": 106.45820283763624,
+     "cmi": 0.021283127316600516,
+     "association": 0.1968751417344319
+    },
+    {
+     "u": "KRW",
+     "v": "SGD",
+     "strength": 80.51450486872955,
+     "cmi": 0.016096462388790343,
+     "association": 0.16173358281542577
+    },
+    {
+     "u": "GBP",
+     "v": "BRL",
+     "strength": 70.6154970655075,
+     "cmi": 0.014117452432128703,
+     "association": -0.14767277832153894
+    }
+   ]
+  },
+  "2020-2026": {
+   "n_edges": 11,
+   "edges": [
+    {
+     "u": "EUR",
+     "v": "DKK",
+     "strength": 2734.0721051314863,
+     "cmi": 0.789737754226479,
+     "association": 0.9296704313339272
+    },
+    {
+     "u": "AUD",
+     "v": "NZD",
+     "strength": 433.7144213162196,
+     "cmi": 0.12527857345933555,
+     "association": 0.4628633430084021
+    },
+    {
+     "u": "EUR",
+     "v": "CHF",
+     "strength": 128.6603494224031,
+     "cmi": 0.037163590243387855,
+     "association": 0.11110790457945481
+    },
+    {
+     "u": "SEK",
+     "v": "NOK",
+     "strength": 118.4106142364626,
+     "cmi": 0.03420295038603754,
+     "association": 0.24556923691789243
+    },
+    {
+     "u": "CHF",
+     "v": "JPY",
+     "strength": 112.39837324352493,
+     "cmi": 0.03246631231759817,
+     "association": 0.23189670647475596
+    },
+    {
+     "u": "JPY",
+     "v": "CAD",
+     "strength": 98.03948878652523,
+     "cmi": 0.02831874315035396,
+     "association": -0.21298829851955745
+    },
+    {
+     "u": "SGD",
+     "v": "BRL",
+     "strength": 95.08828987659444,
+     "cmi": 0.02746628823702908,
+     "association": -0.2319085498212976
+    },
+    {
+     "u": "SEK",
+     "v": "DKK",
+     "strength": 92.81557890900393,
+     "cmi": 0.02680981482073423,
+     "association": 0.04956784084099668
+    },
+    {
+     "u": "MXN",
+     "v": "ZAR",
+     "strength": 84.50758030908287,
+     "cmi": 0.024410046305338697,
+     "association": 0.21853564161885577
+    },
+    {
+     "u": "INR",
+     "v": "AUD",
+     "strength": 64.97096070164253,
+     "cmi": 0.018766886395621716,
+     "association": -0.15173504629236792
+    },
+    {
+     "u": "GBP",
+     "v": "KRW",
+     "strength": 29.90204774133099,
+     "cmi": 0.008637217718466459,
+     "association": -0.125971625562856
+    }
+   ]
+  }
+ },
+ "seconds": 60.203359603881836
+}

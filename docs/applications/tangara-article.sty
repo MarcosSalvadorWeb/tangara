@@ -1,0 +1,48 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tangara-article}[2026/12/13 A clean journal manuscript style for TANGARA applications]
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage[no-math]{fontspec}
+\RequirePackage{babel}
+\babelprovide[main,import]{portuguese}
+\babelprovide[import]{english}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\RequirePackage[a4paper,top=2.6cm,bottom=2.7cm,left=2.8cm,right=2.8cm,headheight=15pt,headsep=0.7cm]{geometry}
+\linespread{1.22}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\RequirePackage{xcolor}
+\definecolor{TangaraTeal}{HTML}{004B46}
+\definecolor{TangaraForest}{HTML}{225C45}
+\definecolor{TangaraOchre}{HTML}{CC942D}
+\definecolor{TangaraGray}{HTML}{5F6368}
+\definecolor{TangaraIvory}{HTML}{F8F7F2}
+\newcommand{\mrfshorttitle}{TANGARA application}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,tabularx,longtable,array}
+\RequirePackage[font=small,labelfont={bf,sf},labelsep=period,margin=0.5cm]{caption}
+\RequirePackage{subcaption}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.2ex plus -0.5ex minus -0.2ex}{1.0ex plus 0.2ex}{\normalfont\Large\bfseries\sffamily\color{TangaraTeal}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-1.8ex plus -0.4ex minus -0.2ex}{0.7ex plus 0.2ex}{\normalfont\large\bfseries\sffamily\color{TangaraForest}}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}{-1.4ex plus -0.3ex minus -0.2ex}{0.5ex plus 0.1ex}{\normalfont\normalsize\bfseries\sffamily\color{TangaraGray}}}
+\makeatother
+\pagestyle{headings}
+\RequirePackage[authoryear,round,sort]{natbib}
+\bibliographystyle{plainnat}
+\RequirePackage[colorlinks=true,linkcolor=TangaraTeal,citecolor=TangaraTeal,urlcolor=TangaraForest]{hyperref}
+\newcommand{\tangara}{\textsf{TANGARA}}
+\newcommand{\editorialnote}[1]{%
+  \par\vspace{0.5em}\noindent
+  \fcolorbox{TangaraOchre}{TangaraIvory}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small #1}}%
+  \par\vspace{0.5em}}
+\endinput

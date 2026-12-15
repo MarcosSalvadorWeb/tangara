@@ -1,0 +1,9 @@
+ minute passer receiver    phase
+   1.12    CB1       DM build-up
+   1.38     CM       DM   attack
+   1.38     DM       CM   attack
+   1.38     CM       AM   attack
+   1.38     AM       RW   attack
+   1.62     RW       ST   attack
+   1.62     ST       AM   attack
+   1.88     AM       LW   attack

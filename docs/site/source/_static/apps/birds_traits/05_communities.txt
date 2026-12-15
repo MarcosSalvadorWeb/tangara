@@ -1,0 +1,18 @@
+[birds_traits | mode FULL | tangara 0.5.0 | 2026-12-13T08:32:14]
+===================================================================================================
+ tangara | Morphological communities (Louvain on the union-rule graph) against taxonomy and ecology
+===================================================================================================
+ communities ............. 78
+ largest community ....... 583
+   partition       ARI    NMI
+   ------------  -----  -----
+   Order         0.053  0.467
+   Family        0.265  0.605
+   HabitatGroup  0.010  0.099
+   Lifestyle     0.024  0.198
+ > Reading: ARI = 0 means agreement no better than chance, 1 identical
+   partitions; NMI is the normalised mutual information. The partition
+   closest to the morphological communities is Family (NMI 0.61). With many
+   small communities the ARI stays near 0 even when communities are nested
+   inside the groups, so read the NMI.
+===================================================================================================

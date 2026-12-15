@@ -1,0 +1,22 @@
+[california_communities | mode FULL | tangara 0.5.0 | 2026-12-13T08:13:32]
+==============================================================================
+ tangara | Can a block group be approximated by its neighbours?
+ share of variance (R2) of each covariate recovered by the mean of 8
+ neighbours
+==============================================================================
+   covariate             geographic  profile
+   --------------------  ----------  -------
+   median_income              0.586    0.978
+   median_house_value         0.826    0.979
+   housing_median_age         0.555    0.982
+   rooms_per_household        0.532    0.983
+   bedrooms_per_room          0.523    0.984
+   people_per_household       0.497    0.986
+ best geographic k ....... 8 (error 0.472)
+ profile neighbours ...... k = 5 (error 0.019)
+ > Reading: the profile neighbours are an upper bound (they are chosen to
+   be similar). Geographic neighbours recover between 50%
+   (people_per_household) and 83% (median_house_value) of the variance: the
+   map approximates a community's profile well for the best-recovered
+   covariates and only partly for the others.
+==============================================================================

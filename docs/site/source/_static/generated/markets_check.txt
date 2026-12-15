@@ -1,0 +1,21 @@
+=========================================================================================================
+ tangara | Data check
+ is this table ready for tg.fit_graph?
+=========================================================================================================
+ rows x columns .......... 1500 x 6
+ index ................... dates
+ verdict ................. OK
+---------------------------------------------------------------------------------------------------------
+ Columns
+---------------------------------------------------------------------------------------------------------
+   column   kind         dtype     states  missing  rare states  action
+   -------  -----------  --------  ------  -------  -----------  ----------------------------------------
+   EQ_US    categorical  category       3        0            0  codes (alphabetical; use an ordered C...
+   EQ_EU    categorical  category       3        0            0  codes (alphabetical; use an ordered C...
+   EQ_BR    categorical  category       3        0            0  codes (alphabetical; use an ordered C...
+   BOND_US  categorical  category       3        0            0  codes (alphabetical; use an ordered C...
+   BOND_EU  categorical  category       3        0            0  codes (alphabetical; use an ordered C...
+   GOLD     categorical  category       3        0            0  codes (alphabetical; use an ordered C...
+ > Reading: every column is a discrete state with no missing values: call
+   tg.fit_graph(X) directly.
+=========================================================================================================

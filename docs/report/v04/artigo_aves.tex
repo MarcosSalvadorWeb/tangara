@@ -1,0 +1,134 @@
+% ---------------------------------------------------------------------------------------------
+\section{Aplicação 2 --- medidas corporais, ecologia e evolução das aves}\label{sec:aves}
+
+\subsection{Pergunta e dados}
+
+O AVONET \citep{tobias2022avonet} reúne medidas morfológicas médias e categorias ecológicas de todas as
+espécies de aves. Usamos \BDspecies{} espécies de \BDorders{} ordens e \BDfamilies{} famílias (taxonomia
+BirdLife), com oito medidas corporais (comprimento, largura e altura do bico, tarso, asa, índice
+mão-asa HWI, cauda e massa) e três variáveis ecológicas: hábitat (agrupado em quatro classes), dieta e modo de
+vida. As perguntas são:
+\begin{enumerate}[label=(\Alph*)]
+  \item quais medidas e características ecológicas estão ligadas diretamente, descontadas as demais (grafo entre
+        variáveis);
+  \item se cada espécie for ligada às espécies de morfologia mais parecida, as ligações seguem a evolução (mesma
+        ordem, família, gênero) ou a ecologia (mesmo hábitat, dieta, modo de vida)? Quais ligações cruzam ordens?
+        (grafo entre unidades);
+  \item a estrutura de dependência entre medidas é a mesma nos passeriformes e nas demais ordens?
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/birds_traits_01_data.pdf}
+\caption{Os dados: comprimento da asa contra massa por ordem; índice mão-asa por modo de vida; modo de vida por
+hábitat (proporções por linha).}\label{fig:bddata}
+\end{figure}
+
+\paragraph{Duas decisões de preparação.} (i) O HWI é calculado como $100\times$ distância de Kipp / comprimento
+da asa. Incluir as três medidas criaria arestas que são identidades aritméticas, por isso a distância de Kipp
+foi excluída. (ii) As medidas são dominadas pelo tamanho: o primeiro componente principal das medidas em log
+explica a maior parte da variância (Figura~\ref{fig:bdcorr}). Por isso estimamos também um grafo de
+\emph{forma}, com cada medida substituída pelo resíduo da regressão de seu log no log da massa (alometria
+removida).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.55\linewidth]{figs/birds_traits_02_trait_correlation.pdf}
+\caption{Correlações entre as medidas em escala log.}\label{fig:bdcorr}
+\end{figure}
+
+\subsection{A: o grafo entre variáveis}
+
+As medidas foram codificadas em tercis e as variáveis ecológicas em suas categorias. A penalização foi escolhida
+por validação cruzada em 5 dobras aleatórias com a regra de um erro-padrão ($c=\BDc$). O grafo tem \BDedges{}
+arestas (Figura~\ref{fig:bdgraph}, Tabela~\ref{tab:bdedges}); o grafo de forma, \BDshapeedges{}, com Jaccard
+\BDjacshape{} entre os dois.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/birds_traits_03_graph.pdf}
+\caption{Grafo de dependência condicional entre medidas corporais e ecologia (cores: bico, corpo, asa,
+ecologia).}\label{fig:bdgraph}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{As 12 arestas mais fortes do grafo entre variáveis.}\label{tab:bdedges}
+\input{gen/bd_edges.tex}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} As ligações mais fortes têm interpretação biológica direta: largura e altura do bico variam
+juntas; hábitat e modo de vida são associados; asa, massa e HWI formam o eixo do voo; tarso e cauda se ligam ao
+modo de vida (espécies terrestres têm tarsos longos, e as aéreas, asas pontudas). A dieta se liga ao bico e à
+massa. O grafo é denso: com quase 11 mil espécies, até dependências fracas são detectadas. Por isso a coluna de
+CMI, que mede o tamanho do efeito, é mais informativa que a simples presença da aresta. O Jaccard de \BDjacshape{}
+entre o grafo das medidas brutas e o grafo de forma mostra que boa parte das arestas depende do tamanho
+corporal: o grafo bruto mistura relações de forma com efeitos de escala.
+\end{reading}
+
+\paragraph{Dependência filogenética.} Espécies aparentadas não são observações independentes. Comparamos a
+concordância por subamostragem de espécies (Jaccard \BDbootsub, \BDrecsub{} das arestas recuperadas) com a
+reamostragem de famílias inteiras (Jaccard \BDbootfam, \BDrecfam). Os valores próximos indicam que o núcleo do
+grafo não depende de algumas famílias numerosas. Os testes por aresta foram feitos de forma honesta, com o grafo
+estimado numa metade aleatória das espécies e testado na outra: \BDtestsig{} de \BDtestn{} arestas foram
+significativas pelo critério de Benjamini--Hochberg. Ainda assim, permutações que tratam espécies como
+permutáveis são otimistas sob dependência filogenética. Um teste com permutações estruturadas pela filogenia
+fica como próximo passo (Seção~\ref{sec:discussao}).
+
+\subsection{C: passeriformes contra as demais ordens}
+
+Os tercis foram recalculados \emph{dentro} de cada grupo: os passeriformes são quase todos pequenos, e tercis
+comuns os colocariam todos no estado ``pequeno'', o que mudaria o que é detectável por razões alheias à
+dependência. Cada grupo foi dividido em 10 partes aleatórias disjuntas, com um grafo por parte. O teste de
+\citet{cerqueira2017test} rejeita a igualdade ($W=\BDcladeW$, $p\BDcladep$). Os grafos completos têm
+\BDcladeEpass{} e \BDcladeEoth{} arestas, com Jaccard \BDcladejac. A maior diferença é a aresta \BDtopcladeedge:
+\BDtopclade. Uma interpretação possível, a ser verificada, é que fora dos passeriformes o formato da asa
+separa modos de vida muito diferentes (aves marinhas, rapinantes, aquáticas), enquanto entre os passeriformes,
+de vida mais homogênea, essa separação é fraca.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/birds_traits_04_songbirds_vs_others.pdf}
+\caption{Passeriformes contra as demais ordens: distribuições nulas de $W$ e $D_J$, diferença entre os grafos
+médios e as arestas que mais mudam.}\label{fig:bdclade}
+\end{figure}
+
+\subsection{B: o grafo entre espécies}
+
+Cada espécie foi ligada às espécies de morfologia mais parecida (oito medidas em log, padronizadas; distância
+euclidiana; $k=\BDk$ escolhido pelo erro de reconstrução; regra mútua). O grafo tem \BDunitedges{} arestas, e
+\BDisolated{} espécies ficaram isoladas (não são vizinhas mútuas de nenhuma outra).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Quem são os vizinhos morfológicos? Homofilia (proporção de arestas entre espécies com o mesmo rótulo),
+assortatividade de Newman e teste de Mantel com a distância taxonômica (0 mesmo gênero, 1 mesma família, 2
+mesma ordem, 3 ordens diferentes).}\label{tab:bdunits}
+\input{gen/bd_units.tex}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} Os vizinhos morfológicos seguem a evolução muito mais que a ecologia (Tabela~\ref{tab:bdunits}).
+\BDhomorder{} das arestas ligam espécies da mesma ordem (\BDhomorderexp{} ao acaso), \BDhomfamily{} da mesma
+família (\BDhomfamilyexp{} ao acaso) e \BDhomgenus{} do mesmo gênero. Hábitat, dieta e modo de vida também são
+compartilhados mais do que ao acaso, mas com razões bem menores. A correlação de Mantel entre distância
+morfológica e taxonômica é \BDmantel. As comunidades morfológicas de Louvain (regra união, \BDcomm{}
+comunidades) concordam mais com as famílias (NMI \BDnmifam) que com as ordens (\BDnmiorder) e muito pouco com o
+hábitat (\BDnmihab). Arestas individuais são instáveis quando as medidas são reamostradas (Jaccard \BDstab), por
+isso a interpretação se apoia nessas quantidades agregadas.
+\end{reading}
+
+\paragraph{Ligações entre ordens.} \BDcross{} arestas (\BDcrossshare) ligam espécies de ordens diferentes.
+Entre elas estão casos clássicos de semelhança entre linhagens distantes: gaviões e falcões (\BDhawkfalcon{}
+ligações) e gaviões e corujas (\BDhawkowl). Andorinhões e andorinhas, outro exemplo clássico de convergência no
+modo de voo, não aparecem ligados (\BDswift{} ligações): um grafo construído com essas oito medidas não captura
+toda convergência. Medidas parecidas não provam convergência evolutiva. Essas ligações são candidatas, e a
+confirmação exige uma análise filogenética.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/birds_traits_05_species_graph.pdf}
+\caption{Grafo entre espécies nos dois primeiros componentes principais (cores: as sete maiores ordens),
+escolha de $k$ e homofilia observada contra a esperada.}\label{fig:bdunits}
+\end{figure}

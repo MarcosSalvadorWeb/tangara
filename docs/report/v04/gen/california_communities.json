@@ -1,0 +1,425 @@
+{
+ "meta": {
+  "application": "california_communities",
+  "mode": "FULL",
+  "tangara": "0.4.0",
+  "run_at": "2026-12-12T17:17:17"
+ },
+ "n_units": 20323,
+ "removed": 110,
+ "k": 5,
+ "metric": "euclidean",
+ "n_edges": 31519,
+ "isolated": 994,
+ "comparisons": {
+  "spatial kNN graph (same k)": {
+   "type": "graph",
+   "jaccard": 0.007670324137828913,
+   "expected": 8.204824960171061e-05,
+   "ratio": 93.48553046607586,
+   "p_value": 0.005,
+   "n_perm": 199,
+   "edges_A": 31519,
+   "edges_B": 36532,
+   "shared": 518
+  },
+  "ocean proximity": {
+   "type": "groups",
+   "share_same": 0.5984326913924934,
+   "expected": 0.325340061340569,
+   "ratio": 1.8394067085579375,
+   "assortativity": 0.401282960700849,
+   "p_value": 0.001,
+   "n_edges": 31519,
+   "n_perm": 999
+  },
+  "geographic distance": {
+   "type": "distance",
+   "r": 0.03203175463987723,
+   "p_value": 0.001,
+   "method": "spearman",
+   "n_perm": 999,
+   "n_units": 2000,
+   "null_q95": 0.010480094801133431
+  }
+ },
+ "stability": {
+  "scheme": "noise",
+  "n_boot": 30,
+  "mean_jaccard": 0.236085218027998,
+  "share_edges_support_70": 0.09146863796440242
+ },
+ "edge_distance_median_km": 131.78234006121673,
+ "random_distance_median_km": 295.0360101251514,
+ "share_edges_within_10km": 0.1523525492560043,
+ "moran": [
+  {
+   "covariate": "median_income",
+   "Moran I": 0.5960982974656065,
+   "E[I]": -4.920775514221041e-05,
+   "p-value": 0.005
+  },
+  {
+   "covariate": "median_house_value",
+   "Moran I": 0.8316720675040469,
+   "E[I]": -4.920775514221041e-05,
+   "p-value": 0.005
+  },
+  {
+   "covariate": "housing_median_age",
+   "Moran I": 0.5745508971825354,
+   "E[I]": -4.920775514221041e-05,
+   "p-value": 0.005
+  },
+  {
+   "covariate": "rooms_per_household",
+   "Moran I": 0.5389997432537232,
+   "E[I]": -4.920775514221041e-05,
+   "p-value": 0.005
+  },
+  {
+   "covariate": "bedrooms_per_room",
+   "Moran I": 0.5267160051060703,
+   "E[I]": -4.920775514221041e-05,
+   "p-value": 0.005
+  },
+  {
+   "covariate": "people_per_household",
+   "Moran I": 0.5198087364053303,
+   "E[I]": -4.920775514221041e-05,
+   "p-value": 0.005
+  }
+ ],
+ "approximation": [
+  {
+   "covariate": "median_income",
+   "geographic": 0.5857403621776464,
+   "profile": 0.9782653730804075
+  },
+  {
+   "covariate": "median_house_value",
+   "geographic": 0.826210986383921,
+   "profile": 0.9785708666189054
+  },
+  {
+   "covariate": "housing_median_age",
+   "geographic": 0.5546495606554888,
+   "profile": 0.9818482724513433
+  },
+  {
+   "covariate": "rooms_per_household",
+   "geographic": 0.5321087099958608,
+   "profile": 0.9830378772295505
+  },
+  {
+   "covariate": "bedrooms_per_room",
+   "geographic": 0.5227458881931522,
+   "profile": 0.9841112300336327
+  },
+  {
+   "covariate": "people_per_household",
+   "geographic": 0.4969183459303259,
+   "profile": 0.9863745912055485
+  }
+ ],
+ "error_spatial": [
+  {
+   "k": 1,
+   "error": 0.7403236242076197,
+   "se": 0.007554376286770932,
+   "neighbours": "geographic"
+  },
+  {
+   "k": 2,
+   "error": 0.5685435332597643,
+   "se": 0.005830531596211373,
+   "neighbours": "geographic"
+  },
+  {
+   "k": 4,
+   "error": 0.49225474709286043,
+   "se": 0.005179078452094935,
+   "neighbours": "geographic"
+  },
+  {
+   "k": 8,
+   "error": 0.4716567354247548,
+   "se": 0.004990978894871163,
+   "neighbours": "geographic"
+  },
+  {
+   "k": 16,
+   "error": 0.4856936034299865,
+   "se": 0.0050625328724608724,
+   "neighbours": "geographic"
+  },
+  {
+   "k": 32,
+   "error": 0.5291127681677863,
+   "se": 0.00528354696922211,
+   "neighbours": "geographic"
+  },
+  {
+   "k": 64,
+   "error": 0.5877612182596343,
+   "se": 0.005627177709799658,
+   "neighbours": "geographic"
+  }
+ ],
+ "error_profile": [
+  {
+   "k": 1,
+   "error": 0.03206797780264502,
+   "se": 0.000443152341387572,
+   "neighbours": "most similar profile"
+  },
+  {
+   "k": 2,
+   "error": 0.02282330488854522,
+   "se": 0.0003745037044632449,
+   "neighbours": "most similar profile"
+  },
+  {
+   "k": 4,
+   "error": 0.01942091063253556,
+   "se": 0.0003686328500490167,
+   "neighbours": "most similar profile"
+  },
+  {
+   "k": 8,
+   "error": 0.019588814310634858,
+   "se": 0.0004163439410864306,
+   "neighbours": "most similar profile"
+  },
+  {
+   "k": 16,
+   "error": 0.022479140476596892,
+   "se": 0.000509349981969776,
+   "neighbours": "most similar profile"
+  },
+  {
+   "k": 32,
+   "error": 0.02795432267707419,
+   "se": 0.0006384757812620583,
+   "neighbours": "most similar profile"
+  }
+ ],
+ "communities": 29,
+ "top7_share": 0.36259410520100377,
+ "compactness": {
+  "share_same": 0.3050750027373262,
+  "expected": 0.04049922226923514,
+  "ratio": 7.532860772219657,
+  "assortativity": 0.27550312563299345,
+  "p_value": 0.005,
+  "n_edges": 36532,
+  "n_perm": 199
+ },
+ "profiles": [
+  {
+   "index": "C0",
+   "block groups": 1268,
+   "income": -1.1552051332304651,
+   "value": -0.5370625160777834,
+   "age": 0.3420654574132492,
+   "rooms/hh": -1.6067380659883752,
+   "bedr/room": 1.8406249640733712,
+   "people/hh": 1.5498253083919042
+  },
+  {
+   "index": "C1",
+   "block groups": 1097,
+   "income": 0.9555429936130768,
+   "value": 0.6584659783096973,
+   "age": -0.788119416590702,
+   "rooms/hh": 0.8041089786530102,
+   "bedr/room": -0.8060405145125858,
+   "people/hh": 0.5009748556296768
+  },
+  {
+   "index": "C2",
+   "block groups": 1086,
+   "income": 0.6567777829953385,
+   "value": 0.34455305832169586,
+   "age": 0.32989502762430933,
+   "rooms/hh": 0.6023728654396645,
+   "bedr/room": -0.6457022415470896,
+   "people/hh": 0.28601953680059833
+  },
+  {
+   "index": "C3",
+   "block groups": 1012,
+   "income": 0.3202351387732271,
+   "value": 0.7667562732994391,
+   "age": 1.2978547430830039,
+   "rooms/hh": 0.10393040406105891,
+   "bedr/room": -0.1665767073996057,
+   "people/hh": -0.675713329794269
+  },
+  {
+   "index": "C4",
+   "block groups": 983,
+   "income": -0.7280874073258239,
+   "value": 0.12458798583843603,
+   "age": -0.23531841302136317,
+   "rooms/hh": -1.6693722385540548,
+   "bedr/room": 2.1276323168923845,
+   "people/hh": -1.2080518198432542
+  },
+  {
+   "index": "C5",
+   "block groups": 963,
+   "income": -0.09705675603223925,
+   "value": -0.009845126170756446,
+   "age": -0.7575545171339564,
+   "rooms/hh": -0.2709740790056473,
+   "bedr/room": 0.27750831100148593,
+   "people/hh": -1.1752630511290274
+  },
+  {
+   "index": "C6",
+   "block groups": 960,
+   "income": 0.1455918251999444,
+   "value": 1.1110419658879365,
+   "age": 0.15294583333333334,
+   "rooms/hh": -0.6370437832560472,
+   "bedr/room": 0.8089764004281927,
+   "people/hh": -1.633042926142683
+  }
+ ],
+ "correlogram": [
+  {
+   "k": 4,
+   "covariate": "median_income",
+   "I": 0.6244712756634863
+  },
+  {
+   "k": 4,
+   "covariate": "median_house_value",
+   "I": 0.8531484659835802
+  },
+  {
+   "k": 4,
+   "covariate": "housing_median_age",
+   "I": 0.6068972275477785
+  },
+  {
+   "k": 4,
+   "covariate": "rooms_per_household",
+   "I": 0.5741769456185782
+  },
+  {
+   "k": 4,
+   "covariate": "bedrooms_per_room",
+   "I": 0.5569112430615977
+  },
+  {
+   "k": 4,
+   "covariate": "people_per_household",
+   "I": 0.5450556605612432
+  },
+  {
+   "k": 16,
+   "covariate": "median_income",
+   "I": 0.5468002018855639
+  },
+  {
+   "k": 16,
+   "covariate": "median_house_value",
+   "I": 0.8052230176199879
+  },
+  {
+   "k": 16,
+   "covariate": "housing_median_age",
+   "I": 0.5339786470273354
+  },
+  {
+   "k": 16,
+   "covariate": "rooms_per_household",
+   "I": 0.47904474542552883
+  },
+  {
+   "k": 16,
+   "covariate": "bedrooms_per_room",
+   "I": 0.47399312308858543
+  },
+  {
+   "k": 16,
+   "covariate": "people_per_household",
+   "I": 0.4825214914348549
+  },
+  {
+   "k": 64,
+   "covariate": "median_income",
+   "I": 0.4298909819349722
+  },
+  {
+   "k": 64,
+   "covariate": "median_house_value",
+   "I": 0.7366277574734379
+  },
+  {
+   "k": 64,
+   "covariate": "housing_median_age",
+   "I": 0.44005457097614964
+  },
+  {
+   "k": 64,
+   "covariate": "rooms_per_household",
+   "I": 0.346314909267457
+  },
+  {
+   "k": 64,
+   "covariate": "bedrooms_per_room",
+   "I": 0.34460080514756564
+  },
+  {
+   "k": 64,
+   "covariate": "people_per_household",
+   "I": 0.3821247840368593
+  },
+  {
+   "k": 256,
+   "covariate": "median_income",
+   "I": 0.3043334516642687
+  },
+  {
+   "k": 256,
+   "covariate": "median_house_value",
+   "I": 0.6191157813387301
+  },
+  {
+   "k": 256,
+   "covariate": "housing_median_age",
+   "I": 0.3397938708048406
+  },
+  {
+   "k": 256,
+   "covariate": "rooms_per_household",
+   "I": 0.2169588623273407
+  },
+  {
+   "k": 256,
+   "covariate": "bedrooms_per_room",
+   "I": 0.2225292958873046
+  },
+  {
+   "k": 256,
+   "covariate": "people_per_household",
+   "I": 0.2528698449109756
+  }
+ ],
+ "scale_km": {
+  "4": 0.9349826804656703,
+  "16": 2.0844016857023058,
+  "64": 4.337392182315654,
+  "256": 10.493053931445635
+ },
+ "censoring": {
+  "removed": 2019,
+  "jaccard_spatial": 0.007561560969194858,
+  "ocean_ratio": 1.7929289828453692,
+  "edges": 28341
+ },
+ "seconds": 68.14813351631165
+}

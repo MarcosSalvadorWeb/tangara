@@ -1,0 +1,7 @@
+       dia humor sono treino id pais
+02/01/2024   Bom  7,5    Sim p0   BR
+01/01/2024   bom    6    não p1   BR
+03/01/2024  Ruim 8,25      S p2   BR
+04/01/2024  ruim  5,5    Não p3   BR
+05/01/2024   Bom  7,5    Sim p4   BR
+06/01/2024   bom    6    não p5   BR

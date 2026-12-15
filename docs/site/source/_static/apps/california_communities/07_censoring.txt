@@ -1,0 +1,13 @@
+[california_communities | mode FULL | tangara 0.5.0 | 2026-12-13T08:13:32]
+==============================================================================
+ tangara | Sensitivity: without censored or top-coded block groups
+ 2019 block groups removed (house value capped at 500 001 or house age
+ capped at 52)
+==============================================================================
+   data              units  edges  Jaccard with spatial  ocean homophily ratio
+   ----------------  -----  -----  --------------------  ---------------------
+   all               20323  31519                 0.008                  1.839
+   without censored  18304  28341                 0.008                  1.793
+ > Reading: if the numbers barely change, the ties created by the censoring
+   do not drive the conclusions.
+==============================================================================

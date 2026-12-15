@@ -1,0 +1,8 @@
+           humor  sono  treino
+dia                           
+2024-01-01   bom  6.00   False
+2024-01-02   bom  7.50    True
+2024-01-03  ruim  8.25    True
+2024-01-04  ruim  5.50   False
+2024-01-05   bom  7.50    True
+2024-01-06   bom  6.00   False

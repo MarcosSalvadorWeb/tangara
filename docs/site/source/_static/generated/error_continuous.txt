@@ -1,0 +1,1 @@
+ValueError: column 'sleep_hours' is continuous (values such as 7.3, 7.8, 7.3); tangara works with discrete states. Discretise first, e.g. X, coding = tg.prepare(data, n_states=3) (quantile bins) or tg.preprocessing.binarize(data)

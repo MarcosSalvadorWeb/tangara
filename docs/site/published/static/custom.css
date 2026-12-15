@@ -1,0 +1,75 @@
+/* tangara documentation: institutional palette on top of the pydata theme (v0.6)
+   Deep Teal #004B46 · Forest #225C45 · Golden Ochre #CC942D · Muted Coral #CD686F · Warm Ivory #F8F7F2
+   The bird palettes are reserved for data (figures); the institutional colours dress the site. */
+html[data-theme="light"] {
+  --pst-color-primary: #004B46;
+  --pst-color-secondary: #CC942D;
+  --pst-color-accent: #CD686F;
+  --pst-color-link: #00635c;
+  --pst-color-link-hover: #CC942D;
+  --pst-color-background: #ffffff;
+  --pst-color-on-background: #ffffff;
+  --pst-color-surface: #F8F7F2;
+  --pst-color-inline-code: #225C45;
+  --pst-color-target: #F8F7F2;
+}
+html[data-theme="dark"] {
+  --pst-color-primary: #4fb3a9;
+  --pst-color-secondary: #e0b462;
+  --pst-color-accent: #e48d93;
+  --pst-color-link: #6cc6bc;
+}
+.bd-header { border-bottom: 3px solid #CC942D; }
+html[data-theme="light"] .bd-header { background: #004B46 !important; }
+html[data-theme="light"] .bd-header .navbar-brand, html[data-theme="light"] .bd-header .nav-link,
+html[data-theme="light"] .bd-header .navbar-nav .nav-link, html[data-theme="light"] .bd-header button,
+html[data-theme="light"] .bd-header .fa-brands, html[data-theme="light"] .bd-header .fa-solid { color: #F8F7F2 !important; }
+html[data-theme="light"] .bd-header .nav-link:hover { color: #e0b462 !important; }
+html[data-theme="light"] .bd-header .navbar-nav li.current > .nav-link { border-bottom: 2px solid #CC942D; }
+h1, h2, h3 { color: #004B46; letter-spacing: -0.01em; }
+html[data-theme="dark"] h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3 { color: #6cc6bc; }
+h1 { font-weight: 700; }
+h2 { border-bottom: 1px solid #e6e3d8; padding-bottom: 0.2rem; margin-top: 2.2rem; }
+.sd-card { border: 1px solid #e6e3d8; border-radius: 8px; transition: box-shadow 0.15s, transform 0.15s; }
+.sd-card:hover { box-shadow: 0 6px 18px rgba(0, 75, 70, 0.14); transform: translateY(-1px); }
+.sd-card-title { font-weight: 650; color: #004B46; }
+.sd-card-img-top { border-bottom: 1px solid #eee; background: #fff; object-fit: contain; max-height: 190px; padding: 6px; }
+div.highlight pre { font-size: 0.82rem; line-height: 1.38; border-radius: 6px; }
+.output pre, pre.output { background: #F8F7F2; border-left: 3px solid #225C45; }
+.definition-box { border: 1px solid #004B46; border-left: 5px solid #004B46; border-radius: 6px; padding: 0.6rem 1rem;
+                  margin: 1rem 0; background: #F8F7F2; }
+.theorem-box { border: 1px solid #CC942D; border-left: 5px solid #CC942D; border-radius: 6px; padding: 0.6rem 1rem;
+               margin: 1rem 0; background: #fbf5e9; }
+.why-box { border-left: 5px solid #225C45; border-radius: 4px; padding: 0.5rem 1rem; margin: 1rem 0; background: #f2f6f3; }
+.caveat-box { border-left: 5px solid #CD686F; border-radius: 4px; padding: 0.5rem 1rem; margin: 1rem 0; background: #fbf0f0; }
+.how-box { border: 1px dashed #004B46; border-radius: 6px; padding: 0.5rem 1rem; margin: 1rem 0; }
+.box-title { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: #004B46;
+             margin-bottom: 0.25rem; }
+.caveat-box .box-title { color: #a8444b; }
+.why-box .box-title { color: #225C45; }
+table.docutils td, table.docutils th { padding: 0.3rem 0.65rem; }
+table.docutils thead th { background: #F8F7F2; color: #004B46; }
+.hero { background: linear-gradient(135deg, #004B46 0%, #225C45 100%); color: #F8F7F2; border-radius: 12px;
+        padding: 2.2rem 2.4rem 1.8rem; margin: 0.5rem 0 1.6rem; position: relative; overflow: hidden; }
+.hero h1 { color: #F8F7F2 !important; font-size: 2.6rem; margin: 0 0 0.3rem; border: none; }
+.hero p { color: #F8F7F2; font-size: 1.12rem; max-width: 46rem; opacity: 0.95; }
+.hero .tagline { color: #e0b462; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.82rem; }
+.hero .stripe { position: absolute; right: 0; top: 0; bottom: 0; width: 18px;
+                background: linear-gradient(#306FD6 0 12.5%, #EF7A1B 12.5% 25%, #00A58D 25% 37.5%, #DEA001 37.5% 50%,
+                #E8759E 50% 62.5%, #2C993C 62.5% 75%, #7A52D9 75% 87.5%, #E3384A 87.5% 100%); }
+.hero a.btn-hero { display: inline-block; margin: 0.8rem 0.6rem 0 0; padding: 0.45rem 1.1rem; border-radius: 6px;
+                   background: #CC942D; color: #ffffff !important; font-weight: 600; text-decoration: none; }
+.hero a.btn-hero.alt { background: transparent; border: 1px solid #F8F7F2; }
+.figure-frame img, img.framed { border: 1px solid #e6e3d8; border-radius: 6px; padding: 4px; background: #fff; }
+.signature { font-family: var(--pst-font-family-monospace); background: #F8F7F2; border-radius: 6px; padding: 0.4rem 0.8rem;
+             border-left: 3px solid #CC942D; font-size: 0.85rem; }
+html[data-theme="light"] .bd-header .navbar-brand .title, html[data-theme="light"] .bd-header .navbar-brand p,
+html[data-theme="light"] .bd-header .search-button__button, html[data-theme="light"] .bd-header .theme-switch-button { color: #F8F7F2 !important; }
+html[data-theme="light"] .bd-header .navbar-brand .title { font-weight: 700; letter-spacing: 0.02em; }
+
+/* landing page: the title lives inside the hero; the page heading stays for search engines and screen readers */
+section#tangara > h1:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.hero { margin-top: 1.2rem; padding-right: 3.4rem; }
+.hero .hero-title { font-size: 2.9rem; font-weight: 800; line-height: 1.05; color: #F8F7F2; margin: 0 0 0.5rem;
+                    letter-spacing: -0.02em; }
+@media (max-width: 600px) { .hero { padding: 1.5rem 2.4rem 1.4rem 1.3rem; } .hero .hero-title { font-size: 2.2rem; } }

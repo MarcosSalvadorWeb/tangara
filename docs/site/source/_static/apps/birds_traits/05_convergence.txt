@@ -1,0 +1,52 @@
+[birds_traits | mode FULL | tangara 0.5.0 | 2026-12-13T08:32:14]
+==============================================================================================
+ tangara | Links between different orders (cross-order morphological neighbours)
+ 261 of 9626 edges (2.7%) join species of different orders
+==============================================================================================
+----------------------------------------------------------------------------------------------
+ Most similar cross-order pairs
+----------------------------------------------------------------------------------------------
+   u                        order_u          v                         order_v        distance
+   -----------------------  ---------------  ------------------------  -------------  --------
+   Saltator_coerulescens    Passeriformes    Trachyphonus_vaillantii   Piciformes        0.223
+   Oriolus_xanthornus       Passeriformes    Dendrocopos_himalayensis  Piciformes        0.230
+   Megabyas_flammulatus     Passeriformes    Veniliornis_lignarius     Piciformes        0.231
+   Oriolus_xanthornus       Passeriformes    Leuconotopicus_villosus   Piciformes        0.240
+   Edolisoma_dispar         Passeriformes    Dendrocopos_major         Piciformes        0.244
+   Butastur_rufipennis      Accipitriformes  Phalcoboenus_chimango     Falconiformes     0.249
+   Oriolus_larvatus         Passeriformes    Melanerpes_formicivorus   Piciformes        0.252
+   Oriolus_phaeochromus     Passeriformes    Dinopium_rafflesii        Piciformes        0.257
+   Oriolus_traillii         Passeriformes    Chrysophlegma_mentale     Piciformes        0.258
+   Prionochilus_olivaceus   Passeriformes    Picumnus_squamulatus      Piciformes        0.270
+   Oriolus_auratus          Passeriformes    Dendrocopos_major         Piciformes        0.272
+   Saltator_olivascens      Passeriformes    Trachyphonus_vaillantii   Piciformes        0.272
+   Morococcyx_erythropygus  Cuculiformes     Garrulax_sannio           Passeriformes     0.275
+   Prionochilus_maculatus   Passeriformes    Picumnus_castelnau        Piciformes        0.276
+   Lepidothrix_iris         Passeriformes    Pogoniulus_coryphaea      Piciformes        0.278
+----------------------------------------------------------------------------------------------
+ Order pairs with most cross-order links
+----------------------------------------------------------------------------------------------
+   orders                               edges
+   -----------------------------------  -----
+   Passeriformes & Piciformes              77
+   Cuculiformes & Passeriformes            32
+   Accipitriformes & Falconiformes         19
+   Accipitriformes & Strigiformes          18
+   Charadriiformes & Gruiformes            11
+   Ciconiiformes & Pelecaniformes          10
+   Charadriiformes & Procellariiformes      8
+   Columbiformes & Passeriformes            6
+   Passeriformes & Strigiformes             6
+   Accipitriformes & Cathartiformes         5
+ raptor links ............ hawks-falcons 19, hawks-owls 18, falcons-owls 3
+ swift-swallow links ..... 0 (Apodidae-Hirundinidae)
+ > Reading: pairs of species from different orders whose body measurements
+   are mutual nearest neighbours. The most frequent order pairs are
+   Passeriformes & Piciformes, Cuculiformes & Passeriformes,
+   Accipitriformes & Falconiformes. Known convergences found among them:
+   hawks-falcons, hawks-owls, falcons-owls. Swifts and swallows, a classic
+   convergence in flight style, are not linked in this graph: a graph built
+   from these eight measurements does not capture every convergence.
+   Similar measurements alone do not prove convergent evolution: that needs
+   a phylogenetic analysis showing that the similarity arose independently.
+==============================================================================================

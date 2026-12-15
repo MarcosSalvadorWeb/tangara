@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>tangara.GreedyInfluenceSelector &#8212; tangara 0.6.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../static/custom.css?v=59b2c633" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../static/documentation_options.js?v=3437f9b5"></script>
+    <script src="../static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'generated/tangara.GreedyInfluenceSelector';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="tangara.ConditionalProbabilityModel" href="tangara.ConditionalProbabilityModel.html" />
+    <link rel="prev" title="tangara.NeighborhoodSelector" href="tangara.NeighborhoodSelector.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.6.1" />
+  
+    
+    <script src="../static/searchtools.js"></script>
+    <script src="../static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">tangara 0.6.1</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../en/index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../en/index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="tangara.fit_graph.html">tangara.fit_graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.analyze_temporal.html">tangara.analyze_temporal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.fit_unit_graph.html">tangara.fit_unit_graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.scan_graph_change.html">tangara.scan_graph_change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.test_graph_change.html">tangara.test_graph_change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.graph_samples.html">tangara.graph_samples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.test_dependence_change.html">tangara.test_dependence_change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.test_interaction.html">tangara.test_interaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.find_communities.html">tangara.find_communities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.analyze_graph.html">tangara.analyze_graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.check_data.html">tangara.check_data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.check_mixing.html">tangara.check_mixing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.load_example.html">tangara.load_example</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="tangara.input_format.html">tangara.input_format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.format_data.html">tangara.format_data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.from_long.html">tangara.from_long</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.events_to_table.html">tangara.events_to_table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.impute_missing.html">tangara.impute_missing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.FormattedData.html">tangara.FormattedData</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.prepare.html">tangara.prepare</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.block_lengths.html">tangara.block_lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.set_seed.html">tangara.set_seed</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.export_graph.html">tangara.export_graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.passes_to_table.html">tangara.passes_to_table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.simulate_football.html">tangara.simulate_football</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.dated_markets.html">tangara.dated_markets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.motif_counts.html">tangara.motif_counts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.DataCheck.html">tangara.DataCheck</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.MixingCheck.html">tangara.MixingCheck</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.GraphStructure.html">tangara.GraphStructure</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="tangara.GraphResult.html">tangara.GraphResult</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.TemporalAnalysis.html">tangara.TemporalAnalysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.UnitGraph.html">tangara.UnitGraph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.GraphSample.html">tangara.GraphSample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.GraphChangeTest.html">tangara.GraphChangeTest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.GraphChangeScan.html">tangara.GraphChangeScan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.Communities.html">tangara.Communities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.InteractionTest.html">tangara.InteractionTest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.DependenceChangeTest.html">tangara.DependenceChangeTest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.inference.GraphBootstrapResult.html">tangara.inference.GraphBootstrapResult</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.inference.EdgeTestResult.html">tangara.inference.EdgeTestResult</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.inference.ConvergenceResult.html">tangara.inference.ConvergenceResult</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="tangara.bootstrap_graph.html">tangara.bootstrap_graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.test_edges.html">tangara.test_edges</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.convergence_curve.html">tangara.convergence_curve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.compare_bootstrap_schemes.html">tangara.compare_bootstrap_schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.jaccard.html">tangara.jaccard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.homophily_test.html">tangara.homophily_test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.graph_overlap_test.html">tangara.graph_overlap_test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.mantel_test.html">tangara.mantel_test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.morans_i.html">tangara.morans_i</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.spatial_knn_graph.html">tangara.spatial_knn_graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.haversine_matrix.html">tangara.haversine_matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.taxonomic_distance.html">tangara.taxonomic_distance</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="tangara.GlobalGraphEstimator.html">tangara.GlobalGraphEstimator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.NodewiseGraphEstimator.html">tangara.NodewiseGraphEstimator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.NeighborhoodSelector.html">tangara.NeighborhoodSelector</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">tangara.GreedyInfluenceSelector</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.ConditionalProbabilityModel.html">tangara.ConditionalProbabilityModel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.GradientConditionalModel.html">tangara.GradientConditionalModel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.NeighborhoodSearchCV.html">tangara.NeighborhoodSearchCV</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.tune_hyperparameters.html">tangara.tune_hyperparameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.tune_graph.html">tangara.tune_graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.make_graph_estimator.html">tangara.make_graph_estimator</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="tangara.TemporalSplit.html">tangara.TemporalSplit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.HoldoutSplit.html">tangara.HoldoutSplit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.KFoldSplit.html">tangara.KFoldSplit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.BlockedKFold.html">tangara.BlockedKFold</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.MonteCarloSplit.html">tangara.MonteCarloSplit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.RepeatedKFold.html">tangara.RepeatedKFold</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.StratifiedKFoldSplit.html">tangara.StratifiedKFoldSplit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.make_cv.html">tangara.make_cv</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.SearchSpace.html">tangara.SearchSpace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.Grid.html">tangara.Grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.Uniform.html">tangara.Uniform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.LogUniform.html">tangara.LogUniform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.IntUniform.html">tangara.IntUniform</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="tangara.simulate_glauber.html">tangara.simulate_glauber</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.simulate_binary_mrf.html">tangara.simulate_binary_mrf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.simulate_dag_mrf.html">tangara.simulate_dag_mrf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.social_network_opinions.html">tangara.social_network_opinions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.stock_market_moves.html">tangara.stock_market_moves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.eeg_like_activity.html">tangara.eeg_like_activity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.binarize.html">tangara.binarize</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.discretize.html">tangara.discretize</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.add_lags.html">tangara.add_lags</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="tangara.diagnostics.temporal_report.html">tangara.diagnostics.temporal_report</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.diagnostics.acf_test.html">tangara.diagnostics.acf_test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.diagnostics.ljung_box.html">tangara.diagnostics.ljung_box</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.diagnostics.runs_test.html">tangara.diagnostics.runs_test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.diagnostics.markov_order_test.html">tangara.diagnostics.markov_order_test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.diagnostics.optimal_block_length.html">tangara.diagnostics.optimal_block_length</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.diagnostics.psi_coefficients.html">tangara.diagnostics.psi_coefficients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.diagnostics.fit_mixing_rate.html">tangara.diagnostics.fit_mixing_rate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.diagnostics.markov_mixing.html">tangara.diagnostics.markov_mixing</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="tangara.set_config.html">tangara.set_config</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.get_config.html">tangara.get_config</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.config_context.html">tangara.config_context</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.bird_palette.html">tangara.bird_palette</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.bird_palettes.html">tangara.bird_palettes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.bird_cmap.html">tangara.bird_cmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.use_birds.html">tangara.use_birds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tangara.show_birds.html">tangara.show_birds</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API reference / Referência da API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">tangara.GreedyInfluenceSelector</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="tangara-greedyinfluenceselector">
+<h1>tangara.GreedyInfluenceSelector<a class="headerlink" href="#tangara-greedyinfluenceselector" title="Link to this heading">#</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="tangara.GreedyInfluenceSelector">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tangara.</span></span><span class="sig-name descname"><span class="pre">GreedyInfluenceSelector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tau</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'chi2'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau_scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_effective</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_degree</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prune</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_influence</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unseen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'laplace'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../modules/tangara/greedy.html#GreedyInfluenceSelector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tangara.GreedyInfluenceSelector" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_EmpiricalConditionalBase</span></code></p>
+<p>Greedy (Bresler-type) neighbourhood selection with KL conditional influence.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>tau</strong><span class="classifier">float, “auto” or “chi2”, default=”auto”</span></dt><dd><p>Threshold on the conditional influence.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>: <code class="docutils literal notranslate"><span class="pre">tau_scale</span> <span class="pre">*</span> <span class="pre">log(n)</span> <span class="pre">/</span> <span class="pre">n</span></code> (the mrfse simulations use
+<code class="docutils literal notranslate"><span class="pre">tau_scale</span> <span class="pre">=</span> <span class="pre">10</span></code> for non-binary alphabets);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;chi2&quot;</span></code>: adaptive threshold <code class="docutils literal notranslate"><span class="pre">chi2_{1-level}(df)</span> <span class="pre">/</span> <span class="pre">(2</span> <span class="pre">n)</span></code> with
+<code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">=</span> <span class="pre">(K</span> <span class="pre">-</span> <span class="pre">1)(A_i</span> <span class="pre">-</span> <span class="pre">1)|configs(S)|</span></code>. Under conditional
+independence <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">n</span> <span class="pre">I(y;</span> <span class="pre">x_i</span> <span class="pre">|</span> <span class="pre">x_S)</span></code> is asymptotically chi-square
+with <code class="docutils literal notranslate"><span class="pre">df</span></code> degrees of freedom, so this corrects the upward bias of
+the plug-in estimate, which grows with the size of <code class="docutils literal notranslate"><span class="pre">S</span></code>;</p></li>
+<li><p>a float: fixed threshold.</p></li>
+</ul>
+</dd>
+<dt><strong>tau_scale</strong><span class="classifier">float, default=10.0</span></dt><dd></dd>
+<dt><strong>level</strong><span class="classifier">float, default=0.01</span></dt><dd><p>Significance level for <code class="docutils literal notranslate"><span class="pre">tau=&quot;chi2&quot;</span></code>.</p>
+</dd>
+<dt><strong>n_effective</strong><span class="classifier">None, “auto” or float, default=”auto”</span></dt><dd><p>Sample size used in the chi-square threshold. The asymptotic
+<code class="docutils literal notranslate"><span class="pre">chi2(df)</span></code> law of <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">n</span> <span class="pre">I</span></code> assumes independent observations; with
+serial dependence the effective sample size is smaller and the test
+becomes anti-conservative (spurious edges). <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> uses
+<code class="docutils literal notranslate"><span class="pre">n_eff</span> <span class="pre">=</span> <span class="pre">n</span> <span class="pre">/</span> <span class="pre">tau_int</span></code> with the integrated autocorrelation time
+<code class="docutils literal notranslate"><span class="pre">tau_int</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">sum_k</span> <span class="pre">rho(k)</span></code> of the target (Sokal’s adaptive
+window, <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">&lt;=</span> <span class="pre">5</span> <span class="pre">tau_int</span></code>); <code class="docutils literal notranslate"><span class="pre">None</span></code> uses <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p>
+</dd>
+<dt><strong>max_degree</strong><span class="classifier">int, default=5</span></dt><dd><p>Maximum size of the pseudo-neighbourhood.</p>
+</dd>
+<dt><strong>prune</strong><span class="classifier">bool, default=True</span></dt><dd></dd>
+<dt><strong>alpha</strong><span class="classifier">float, default=1.0</span></dt><dd><p>Laplace smoothing of the <em>final</em> conditional model <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">|</span> <span class="pre">x_W)</span></code>.</p>
+</dd>
+<dt><strong>alpha_influence</strong><span class="classifier">float, default=0.0</span></dt><dd><p>Smoothing used inside the influence measure (0 = plain MLE, as in mrfse).</p>
+</dd>
+<dt><strong>unseen, threshold</strong><span class="classifier">as in <code class="xref py py-class docutils literal notranslate"><span class="pre">EmpiricalConditionalModel</span></code>.</span></dt><dd></dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>neighbors_</strong><span class="classifier">selected neighbourhood (after pruning)</span></dt><dd></dd>
+<dt><strong>pseudo_neighbors_</strong><span class="classifier">neighbourhood before pruning</span></dt><dd></dd>
+<dt><strong>history_</strong><span class="classifier">DataFrame of the greedy steps (added variable and its influence)</span></dt><dd></dd>
+<dt><strong>tau_</strong><span class="classifier">threshold actually used</span></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="tangara.GreedyInfluenceSelector.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tau</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'chi2'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau_scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_effective</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_degree</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prune</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_influence</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unseen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'laplace'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../modules/tangara/greedy.html#GreedyInfluenceSelector.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tangara.GreedyInfluenceSelector.__init__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#tangara.GreedyInfluenceSelector.__init__" title="tangara.GreedyInfluenceSelector.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a>([tau, tau_scale, level, ...])</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">conditional_table</span></code>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">|</span> <span class="pre">configuration)</span></code> as a DataFrame, one row per configuration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code>(X, y)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_metadata_routing</span></code>()</p></td>
+<td><p>Get metadata routing of this object.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_params</span></code>([deep])</p></td>
+<td><p>Get parameters for this estimator.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">log_likelihood</span></code>(X, y)</p></td>
+<td><p>Total conditional log-likelihood of <code class="docutils literal notranslate"><span class="pre">y</span></code> given <code class="docutils literal notranslate"><span class="pre">X</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">pointwise_log_likelihood</span></code>(X, y)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">P(y_t</span> <span class="pre">|</span> <span class="pre">x_{W,t})</span></code> for each sample.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">predict</span></code>(X)</p></td>
+<td><p>Most probable class (binary targets use <code class="docutils literal notranslate"><span class="pre">threshold_</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">predict_proba</span></code>(X)</p></td>
+<td><p>Class probabilities, columns ordered as <code class="docutils literal notranslate"><span class="pre">classes_</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">score</span></code>(X, y[, sample_weight])</p></td>
+<td><p>Mean conditional log-likelihood per sample (higher is better).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_params</span></code>(**params)</p></td>
+<td><p>Set the parameters of this estimator.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_score_request</span></code>(*[, sample_weight])</p></td>
+<td><p>Configure whether metadata should be requested to be passed to the <code class="docutils literal notranslate"><span class="pre">score</span></code> method.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">neighbors_names_</span></code></p></td>
+<td><p>Names of the selected neighbours (indices if <code class="docutils literal notranslate"><span class="pre">X</span></code> had no names).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tangara.NeighborhoodSelector.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">tangara.NeighborhoodSelector</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tangara.ConditionalProbabilityModel.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">tangara.ConditionalProbabilityModel</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tangara.GreedyInfluenceSelector"><code class="docutils literal notranslate"><span class="pre">GreedyInfluenceSelector</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tangara.GreedyInfluenceSelector.__init__"><code class="docutils literal notranslate"><span class="pre">GreedyInfluenceSelector.__init__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Marcos Salvador.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

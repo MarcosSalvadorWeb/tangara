@@ -1,0 +1,12 @@
+{
+  "eeg": {
+    "rho_single_update": 0.9834406662376785,
+    "updates_per_step": 1,
+    "rho_exact": 0.9834406662376785
+  },
+  "social": {
+    "rho_single_update": 0.9864412863049172,
+    "updates_per_step": 3,
+    "rho_exact": 0.9598728824494166
+  }
+}

@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage{mrfstyle}
+\renewcommand{\mrfshorttitle}{tangara 0.6 · eficácia e revisão}
+\input{gen/numbers.tex}
+\input{gen/eficacia_text.tex}
+\input{gen/numbers_v06.tex}
+\begin{document}
+\begin{titlepage}
+\mrfcover{Relatório complementar}{tangara 0.6: eficácia, convergência e revisão independente}{Estudos de simulação, revisão teórica e conselhos de revisores}
+\begin{coverbody}
+\begin{tcolorbox}[enhanced,colback=boxblue,colframe=mrfblue,boxrule=0.6pt,arc=2pt,left=10pt,right=10pt,top=8pt,bottom=8pt,fontupper=\small]
+\textbf{\sffamily Resumo.} Este relatório verifica por simulação cada método do \pkg{tangara}:
+\begin{itemize}
+  \item recuperação do grafo em função de $n$;
+  \item escolha da penalização por validação cruzada;
+  \item calibração e poder dos testes por aresta e dos testes de mudança, inclusive com janelas dependentes;
+  \item comparação entre esquemas de bootstrap e amostras novas do mesmo modelo;
+  \item recuperação de grupos por grafos entre unidades;
+  \item \textbf{(0.5)} tamanho, poder e cobertura do teste de interação de uma aresta;
+  \item \textbf{(0.5)} o teste de mudança de dependência quando só as marginais mudam;
+  \item \textbf{(0.5)} recuperação de comunidades e o teste de modularidade;
+  \item \textbf{(0.5)} tempos das versões 0.4 e 0.5;
+  \item \textbf{(0.6)} o teste de interação e o de mudança de dependência depois da revisão teórica, com mais réplicas;
+  \item \textbf{(0.6)} o ajuste por covariáveis (\code{adjust\_for}) com um regime oculto comum;
+  \item \textbf{(0.6)} a recuperação de pontes e pontos de articulação pela análise de estrutura;
+  \item convergência de Monte Carlo.
+\end{itemize}
+Também documenta a revisão teórica da versão 0.6 (dois revisores que conferiram cada fórmula contra o código) e as
+revisões por dois conselhos de revisores independentes, no formato do \emph{llm-council}, e o que foi corrigido em
+consequência.
+\end{tcolorbox}
+\end{coverbody}
+
+\vfill
+\mrfendcover
+\end{titlepage}
+{\small\tableofcontents}
+\newpage
+\input{eficacia_corpo.tex}
+\bibliography{referencias}
+\end{document}

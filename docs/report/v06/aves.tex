@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage{mrfstyle}
+\renewcommand{\mrfshorttitle}{Morfologia, ecologia e evolução das aves}
+\input{gen/numbers.tex}
+\input{gen/numbers_v06.tex}
+\begin{document}
+\begin{titlepage}
+\mrfcover{Artigo}{Medidas corporais, ecologia e evolução das aves: grafos de dependência condicional e de semelhança
+entre \BDspecies{} espécies}{Uma aplicação do pacote tangara aos dados AVONET}
+\begin{coverbody}
+\begin{tcolorbox}[enhanced,colback=boxblue,colframe=mrfblue,boxrule=0.6pt,arc=2pt,left=10pt,right=10pt,top=6pt,bottom=6pt,fontupper=\small]
+\textbf{\sffamily Resumo.} Usamos as medidas corporais médias e as categorias ecológicas de \BDspecies{} espécies de
+aves (\BDorders{} ordens, \BDfamilies{} famílias; base AVONET) para responder três perguntas com grafos. (A) Quais
+medidas e características ecológicas dependem diretamente umas das outras? Um campo aleatório de Markov estimado
+por pseudo-verossimilhança penalizada sobre as variáveis em tercis tem \BDedges{} arestas; a forma (medidas sem o
+efeito alométrico do tamanho) tem \BDshapeedges{}, e o bootstrap por famílias recupera \BDrecfam{} das arestas. (B)
+Se cada espécie for ligada às de morfologia mais parecida, as ligações seguem a evolução ou a ecologia? Seguem a
+evolução: \BDhomorder{} das arestas ligam espécies da mesma ordem (\BDhomorderexp{} esperados ao acaso) e
+\BDhomfamily{} da mesma família (\BDhomfamilyexp{}), contra razões muito menores para hábitat, dieta e modo de vida;
+a correlação de Mantel com a distância taxonômica é \BDmantel. (C) A dependência entre medidas é a mesma nos
+passeriformes e nas demais ordens? Os grafos diferem (teste de Cerqueira, $p\BDcladep$), mas, comparando a interação
+de cada aresta com as marginais livres, só \BDdepchanged{} das \BDdeptested{} interações testáveis difere, de modo que
+a diferença vem sobretudo das distribuições das medidas.
+
+\medskip
+\textbf{\sffamily Palavras-chave:} AVONET; morfologia; campos aleatórios de Markov; grafos de vizinhos mais
+próximos; homofilia; filogenia.
+\end{tcolorbox}
+\end{coverbody}
+
+\vfill
+\begin{coverbody}
+{\small\color{mrfgray} Métodos e software: \pkg{tangara} 0.6 \citep{tangara_artigo}, manual de métodos e relatório de
+eficácia \citep{tangara_eficacia}. Código da análise: \texttt{applications/birds\_traits.py}.\par}
+\end{coverbody}
+\mrfendcover
+\end{titlepage}
+
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
+\newpage
+
+% ---------------------------------------------------------------------------------------------
+\section{Introdução}\label{sec:intro}
+
+A forma do corpo de uma ave resulta de restrições físicas (o tamanho determina boa parte das proporções), do modo
+de vida (voar longas distâncias, mergulhar, caçar) e da história evolutiva (espécies aparentadas herdam formas
+parecidas). Separar essas três fontes é uma pergunta clássica da ecomorfologia. Bases globais como o AVONET
+\citep{tobias2022avonet}, com medidas de todas as espécies, permitem examiná-la em escala planetária.
+
+Este artigo usa dois tipos de grafo para isso. O primeiro é o \emph{grafo de dependência condicional} entre as
+variáveis: uma aresta entre duas medidas significa que elas continuam associadas depois de conhecidas todas as
+outras. O segundo é um \emph{grafo entre espécies}, em que cada espécie é ligada às espécies de morfologia mais
+parecida; as perguntas sobre evolução e ecologia viram perguntas sobre quem é vizinho de quem.
+
+% ---------------------------------------------------------------------------------------------
+\section{Métodos}\label{sec:metodos}
+
+\paragraph{Grafo entre variáveis.} As variáveis contínuas foram discretizadas em tercis e as categóricas mantidas
+como estados. O grafo foi estimado pelo estimador global de pseudo-verossimilhança penalizada de
+\citet{leonardi2023psi},
+\[
+\Ghat=\argmax_G\Bigl\{\sum_v\sum_i\log\hat p\bigl(x^v_i\mid x^{N(v)}_i\bigr)-c\log n\sum_v|A_{N(v)}|\Bigr\},
+\]
+com $c$ escolhido por validação cruzada da pseudo-verossimilhança fora da amostra. A estabilidade foi medida pelo
+índice de Jaccard entre o grafo estimado e grafos reestimados em reamostras, por subamostragem e por famílias
+inteiras (as espécies de uma família não são independentes). Cada aresta foi testada por permutação condicional.
+
+\paragraph{Grafo entre espécies.} Com as oito medidas em log, padronizadas, cada espécie foi ligada às $k$ espécies
+mais próximas (distância euclidiana; regra mútua), com $k$ escolhido pelo erro de reconstrução deixa-um-fora. A
+estrutura foi comparada com a taxonomia e a ecologia por homofilia (proporção de arestas entre espécies com o mesmo
+rótulo, contra a esperada sob reetiquetagem aleatória), assortatividade de \citet{newman2003}, teste de
+\citet{mantel1967} com a distância taxonômica e comunidades de Louvain \citep{blondel2008}.
+
+\paragraph{Comparação entre clados.} Dois testes complementares compararam passeriformes e demais ordens. O teste
+de \citet{cerqueira2017test} compara amostras de grafos estimados em partes disjuntas de cada grupo. O teste de
+mudança de dependência compara, aresta por aresta, a interação $\lambda$ do modelo log-linear de associação
+homogênea $[uS][vS][uv]$, estimada por Mantel--Haenszel com as marginais livres, por um teste de Wald com covariância
+bootstrap. Num campo par a par, $\lambda$ não depende das marginais desde que $S$ contenha o cobertor de Markov do
+par; com variáveis discretizadas podem surgir interações de ordem maior, e então $\lambda$ pode variar entre estratos
+--- uma ressalva para a leitura do teste. Os detalhes estão no manual de métodos.
+
+% ---------------------------------------------------------------------------------------------
+\input{aves_corpo.tex}
+
+% ---------------------------------------------------------------------------------------------
+\section{Discussão}\label{sec:disc}
+
+Os três resultados contam uma história coerente. Entre as variáveis, a forma do corpo é organizada pelo tamanho
+(massa ligada à asa, ao tarso e ao bico) e por ligações diretas entre medidas da mesma estrutura (as três medidas do
+bico; asa e cauda; asa e índice mão-asa). A ecologia se liga diretamente a medidas específicas: o modo de vida ao
+tarso, ao índice mão-asa, à cauda e à largura do bico, e a dieta ao comprimento e à altura do bico. Entre as espécies, a semelhança morfológica segue a árvore evolutiva muito mais
+que o hábitat ou a dieta: quase todas as ligações ficam dentro da mesma ordem e três quartos dentro da mesma família.
+As poucas ligações entre ordens incluem os pares clássicos de rapinantes diurnos e noturnos, candidatos a
+convergência que só uma análise filogenética pode confirmar. Entre clados, os grafos diferem, mas quase toda a
+diferença desaparece quando se comparam as interações com as marginais livres.
+
+\paragraph{Limitações.} (i) A taxonomia é usada como aproximação da filogenia; permutações estruturadas pela árvore
+(por exemplo, a árvore de consenso do BirdTree) dariam testes mais adequados. (ii) As arestas individuais do grafo
+entre espécies são instáveis (Jaccard \BDstab{} sob reamostragem das medidas); as conclusões se apoiam em quantidades
+agregadas. (iii) O grafo entre variáveis é o das variáveis em tercis, não o das medidas contínuas. (iv) As espécies
+não são observações independentes; o bootstrap por famílias atenua, mas não elimina, esse problema.
+
+\bibliography{referencias}
+\end{document}

@@ -1,0 +1,45 @@
+==============================================================================
+ tangara | Dependence change test (marginals held fixed)
+ H0: the interaction lambda of each edge is the same in every period/group;
+ marginals free
+==============================================================================
+ periods / groups ........ before: 6000 rows, after: 6000 rows
+ edges tested ............ 9
+ conditioning set S ...... other neighbours of u and v
+ calibration ............. Wald test with block-bootstrap covariances (300
+                           replicates, blocks of 50 rows, within each period)
+ marginal shift (TV) ..... 0.017 (e) - absorbed by the nuisance terms
+ global test (Simes) ..... p < 0.001  ***  (any edge changed?)
+ changed edges (BH 5%) ... 6 of 9
+------------------------------------------------------------------------------
+ Edges (sorted by p-value)
+------------------------------------------------------------------------------
+   u  v  lambda_before  lambda_after    wald  df  p_value  q_bh
+   -  -  -------------  ------------  ------  --  -------  -------  ---
+   d  e         +1.864        -0.074  428.06   1  < 0.001  < 0.001  ***
+   d  f         -0.100        +1.764  358.59   1  < 0.001  < 0.001  ***
+   c  e      -7.77e-04        +1.728  301.42   1  < 0.001  < 0.001  ***
+   e  f         +1.950        +0.013  298.14   1  < 0.001  < 0.001  ***
+   a  f         +0.128        +1.760  280.56   1  < 0.001  < 0.001  ***
+   c  d         +1.647        +0.022  255.07   1  < 0.001  < 0.001  ***
+   c  f         +0.063        -0.062    1.07   1  0.300    0.386
+   a  b         +1.803        +1.772    0.08   1  0.775    0.846
+   b  c         +1.891        +1.912    0.04   1  0.846    0.846
+ Signif. codes (BH q): *** 0.001  ** 0.01  * 0.05  . 0.1
+ > Reading: lambda_<group> is the conditional log odds ratio of the edge in
+   that period or group. For pairs with more than two states (marked rms)
+   there are (K_u-1)(K_v-1) log odds ratios; the table shows their root
+   mean square (a size, without sign) and the test uses all of them, so a
+   pair can change while its rms stays put (the full vectors are in
+   table['all_lambda_<group>']). The marginal distribution of every
+   variable and its dependence on the other neighbours may change between
+   periods; only the interaction is compared. A significant edge changed
+   its dependence, not only its frequency of states, PROVIDED that (i) the
+   conditioning set S contains every neighbour of u and v (an edge missed
+   by the graph can carry a marginal change into lambda), (ii) each period
+   is homogeneous (a split that does not fall where the change happens
+   mixes regimes) and (iii) the periods are long enough for the strata of
+   S. The global test is Simes' test on the edge p-values (valid when the
+   edge statistics are positively dependent). report(details=True) adds the
+   likelihood-ratio p-value that assumes independent rows.
+==============================================================================

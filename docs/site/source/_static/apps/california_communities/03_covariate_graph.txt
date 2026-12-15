@@ -1,0 +1,73 @@
+[california_communities | mode FULL | tangara 0.5.0 | 2026-12-13T08:13:32]
+=======================================================================================================
+ tangara | Graph between units
+ nodes = units, edge = covariate profiles among each other's k nearest
+ (mutual rule)
+=======================================================================================================
+ units ................... 20323
+ covariates .............. 6: median_income, median_house_value,
+                           housing_median_age, rooms_per_household,
+                           bedrooms_per_room, people_per_household
+ distance ................ euclidean on robust-standardised covariates
+ k (neighbours) .......... 5  (chosen by min)
+ edges ................... 31519
+ degree .................. mean 3.10, max 5, isolated 994
+-------------------------------------------------------------------------------------------------------
+ Choice of k: leave-one-out reconstruction error E(k)
+-------------------------------------------------------------------------------------------------------
+   metric     k   error        se
+   ---------  -  ------  --------
+   euclidean  5  0.0191  3.77e-04
+   manhattan  5  0.0219  4.77e-04
+ > Reading: best k and minimum error for each distance (see the note below
+   on comparing distances).
+  E(k) for the chosen distance (euclidean):
+    k   error        se  chosen
+   --  ------  --------  ------
+    1  0.0321  4.43e-04
+    2  0.0228  3.75e-04
+    3  0.0203  3.61e-04
+    4  0.0194  3.69e-04
+    5  0.0191  3.77e-04  <--
+    7  0.0193  4.02e-04
+    9  0.0199  4.29e-04
+   12  0.0210  4.66e-04
+   15  0.0221  5.00e-04
+   20  0.0240  5.50e-04
+   26  0.0260  5.97e-04
+   35  0.0289  6.57e-04
+   46  0.0320  7.20e-04
+   60  0.0355  7.86e-04
+ > Reading: E(k) measures how well the k nearest units reconstruct each
+   unit's standardised covariates. It is computed in standardised Euclidean
+   space, so it favours the Euclidean distance when distances are compared;
+   choose the distance on substantive grounds when they differ little. E(k)
+   always has a minimum, even without group structure: use stability() and
+   the comparisons below to judge whether the neighbourhoods are
+   meaningful.
+-------------------------------------------------------------------------------------------------------
+ Stability
+-------------------------------------------------------------------------------------------------------
+ scheme .................. noise (30 replicates)
+ mean Jaccard ............ 0.236
+ share of edges, support>=0.7 .. 9.3%
+ ! Warning: low stability (mean Jaccard 0.24): many individual edges would
+   change with slightly different covariates; interpret groups of edges
+   (communities, homophily), not single links.
+-------------------------------------------------------------------------------------------------------
+ Comparison with external structure
+-------------------------------------------------------------------------------------------------------
+   structure                   test               observed  expected  ratio   extra       p-value
+   --------------------------  -----------------  --------  --------  ------  ----------  ---------  --
+   spatial kNN graph (same k)  Jaccard (QAP)         0.008  8.20e-05  93.486  518 shared  <= 0.0050  **
+   ocean proximity             homophily             0.598  0.325     1.839   r = 0.401   <= 0.0010  **
+   geographic distance         Mantel (spearman)     0.032  -         -       n = 2000    <= 0.0010  **
+ > Reading: homophily: share of edges joining units with the same label;
+   ratio > 1 means neighbours share the label more often than under random
+   relabelling (p-value); r is Newman's assortativity (0 = none, 1 = edges
+   only within labels). Jaccard (QAP): overlap with another graph on the
+   same units, compared with random relabelling of its nodes; with many
+   units a tiny overlap can be significant, so read the Jaccard itself.
+   Mantel: rank correlation between covariate distance and the external
+   distance over all pairs (a global, large-scale association).
+=======================================================================================================

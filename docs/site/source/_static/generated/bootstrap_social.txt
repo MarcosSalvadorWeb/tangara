@@ -1,0 +1,47 @@
+==============================================================================
+ tangara | Graph bootstrap (Jaccard concordance)
+ re-estimate the graph on resampled data and compare with the full-data
+ graph
+==============================================================================
+ scheme .................. block subsampling (half the blocks, no replacement)
+ block size .............. 75.0
+ replicates .............. 100
+------------------------------------------------------------------------------
+ Concordance
+------------------------------------------------------------------------------
+ mean Jaccard ............ 0.979  (95% interval 0.909 - 1.000, MC se 0.003)
+ reference edges found ... 100.0% on average (missed edges lower Jaccard)
+ extra edges ............. 0.34 per replicate on average (added edges lower
+                           Jaccard)
+ replicates = reference .. 69.0%
+ stable graph (>= 60%) ... Jaccard 1.000 with the reference
+------------------------------------------------------------------------------
+ Edge support (proportion of replicates containing the edge)
+------------------------------------------------------------------------------
+   u       v       support  in reference
+   ------  ------  -------  ------------
+   Ana     Bruno     1.000  yes
+   Ana     Carla     1.000  yes
+   Bruno   Carla     1.000  yes
+   Davi    Elisa     1.000  yes
+   Carla   Davi      1.000  yes
+   Davi    Fabio     1.000  yes
+   Elisa   Fabio     1.000  yes
+   Gil     Helena    1.000  yes
+   Fabio   Gil       1.000  yes
+   Igor    Julia     1.000  yes
+   Igor    Lara      1.000  yes
+   Gil     Julia     1.000  yes
+   Helena  Igor      1.000  yes
+   Julia   Kaio      1.000  yes
+   Kaio    Lara      1.000  yes
+   Ana     Elisa     0.080  no
+   Bruno   Julia     0.060  no
+ > Reading: Jaccard = shared edges / edges in either graph (1 = identical).
+   Here half of the blocks of consecutive rows were drawn without
+   replacement (no duplicated rows; each replicate has half the data, so
+   weak edges may be missed). Concordance is high. A low Jaccard can come
+   from missed reference edges or from extra edges; the two lines above
+   separate them. Edges with support >= 60% form the stable graph
+   (stability selection).
+==============================================================================

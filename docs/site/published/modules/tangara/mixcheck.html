@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tangara.mixcheck &#8212; tangara 0.6.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../static/custom.css?v=59b2c633" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../static/documentation_options.js?v=3437f9b5"></script>
+    <script src="../../static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'modules/tangara/mixcheck';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.6.1" />
+  
+    
+    <script src="../../static/searchtools.js"></script>
+    <script src="../../static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">tangara 0.6.1</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../en/index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../en/index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">tangara.mixcheck</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for tangara.mixcheck</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""One-call check of serial dependence and mixing: :func:`check_mixing`.</span>
+
+<span class="sd">The estimators of the package are consistent for psi-mixing processes (Leonardi &amp; Severino, 2023), and</span>
+<span class="sd">the resampling tools need to know how far the dependence reaches in time. :func:`check_mixing` answers</span>
+<span class="sd">the three practical questions in one table and one figure:</span>
+
+<span class="sd">1. **Are the rows serially dependent?** Ljung-Box on the codes and on their distance from the median</span>
+<span class="sd">   (volatility clustering), and the lag-1 autocorrelation.</span>
+<span class="sd">2. **Does the dependence fade fast enough?** The empirical psi-mixing coefficients psi(l) of every</span>
+<span class="sd">   variable, a geometric fit ``psi(l) ~ C rho^l`` with its half-life ``log 2 / -log rho``, and the last</span>
+<span class="sd">   lag at which psi(l) exceeds its permutation band.</span>
+<span class="sd">3. **Which block lengths should the resampling tools use?** The Politis-White lengths and the exact</span>
+<span class="sd">   rule each tool applies by default (:func:`block_lengths`).</span>
+
+<span class="sd">Each variable gets a verdict (``independent``, ``short memory``, ``slow mixing``) and the data an overall</span>
+<span class="sd">recommendation.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._report</span><span class="w"> </span><span class="kn">import</span> <span class="n">Report</span><span class="p">,</span> <span class="n">ReportMixin</span><span class="p">,</span> <span class="n">format_pvalue</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"check_mixing"</span><span class="p">,</span> <span class="s2">"MixingCheck"</span><span class="p">,</span> <span class="s2">"block_lengths"</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="block_lengths">
+<a class="viewcode-back" href="../../generated/tangara.block_lengths.html#tangara.block_lengths">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">block_lengths</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The default block lengths of every resampling tool of the package for the data ``X``.</span>
+
+<span class="sd">    * ``graph_bootstrap`` / ``GraphResult.bootstrap``: median over columns of the Politis-White</span>
+<span class="sd">      stationary-bootstrap length (graph-level concordance; a typical column is enough);</span>
+<span class="sd">    * ``edge_permutation_test`` / ``test_edges``, ``test_interaction`` / ``test_dependence_change``: the</span>
+<span class="sd">      largest Politis-White circular-bootstrap length over the columns, computed on the codes and on their</span>
+<span class="sd">      distance from the median, capped at n/10 (the conservative rule: too short blocks make the tests</span>
+<span class="sd">      liberal, too long ones only cost some power). Until v0.5 the edge tests used twice the median, which</span>
+<span class="sd">      missed volatility clustering.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">_check_coded</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.inference</span><span class="w"> </span><span class="kn">import</span> <span class="n">default_block_length</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.interaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">_default_block</span>
+
+    <span class="n">df</span> <span class="o">=</span> <span class="n">_check_coded</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="nb">str</span><span class="p">))</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">default_block_length</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+    <span class="n">cons</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">_default_block</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()))</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"bootstrap"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="s2">"edge tests"</span><span class="p">:</span> <span class="n">cons</span><span class="p">,</span> <span class="s2">"interaction tests"</span><span class="p">:</span> <span class="n">cons</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="MixingCheck">
+<a class="viewcode-back" href="../../generated/tangara.MixingCheck.html#tangara.MixingCheck">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">eq</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MixingCheck</span><span class="p">(</span><span class="n">ReportMixin</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Output of :func:`check_mixing`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    table : DataFrame, one row per variable (ACF(1), Ljung-Box p-values, block lengths, psi fit, verdict)</span>
+<span class="sd">    verdict : overall verdict</span>
+<span class="sd">    blocks : default block lengths of the resampling tools (:func:`block_lengths`)</span>
+<span class="sd">    recommendations : list of messages</span>
+<span class="sd">    analysis : the underlying :class:`~tangara.TemporalAnalysis`</span>
+<span class="sd">    """</span>
+
+    <span class="n">table</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+    <span class="n">verdict</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">blocks</span><span class="p">:</span> <span class="nb">dict</span>
+    <span class="n">recommendations</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">analysis</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_build_report</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Report</span><span class="p">:</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">table</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">Report</span><span class="p">(</span><span class="s2">"Mixing check"</span><span class="p">,</span> <span class="s2">"serial dependence, psi-mixing decay and block lengths, per variable"</span><span class="p">)</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">kv</span><span class="p">(</span><span class="s2">"observations"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">X</span><span class="p">))</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">kv</span><span class="p">(</span><span class="s2">"verdict"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">verdict</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">kv</span><span class="p">(</span><span class="s2">"variables"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="s2">"verdict"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">kv</span><span class="p">(</span><span class="s2">"default blocks"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"bootstrap </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="p">[</span><span class="s1">'bootstrap'</span><span class="p">]</span><span class="si">}</span><span class="s2">, edge tests </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="p">[</span><span class="s1">'edge tests'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+                               <span class="sa">f</span><span class="s2">"interaction tests </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="p">[</span><span class="s1">'interaction tests'</span><span class="p">]</span><span class="si">}</span><span class="s2"> rows"</span><span class="p">)</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">section</span><span class="p">(</span><span class="s2">"Per variable"</span><span class="p">)</span>
+        <span class="n">show</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"variable"</span><span class="p">:</span> <span class="n">t</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">],</span> <span class="s2">"ACF(1)"</span><span class="p">:</span> <span class="n">t</span><span class="p">[</span><span class="s2">"acf1"</span><span class="p">],</span>
+                             <span class="s2">"LB p"</span><span class="p">:</span> <span class="p">[</span><span class="n">format_pvalue</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="s2">"lb_p"</span><span class="p">]],</span>
+                             <span class="s2">"LB |x| p"</span><span class="p">:</span> <span class="p">[</span><span class="n">format_pvalue</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="s2">"lb_abs_p"</span><span class="p">]],</span>
+                             <span class="s2">"block (PW)"</span><span class="p">:</span> <span class="n">t</span><span class="p">[</span><span class="s2">"block_cb"</span><span class="p">],</span> <span class="s2">"psi half-life"</span><span class="p">:</span> <span class="n">t</span><span class="p">[</span><span class="s2">"half_life"</span><span class="p">],</span>
+                             <span class="s2">"psi &gt; band to lag"</span><span class="p">:</span> <span class="n">t</span><span class="p">[</span><span class="s2">"last_lag"</span><span class="p">],</span> <span class="s2">"verdict"</span><span class="p">:</span> <span class="n">t</span><span class="p">[</span><span class="s2">"verdict"</span><span class="p">]})</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">show</span><span class="p">,</span> <span class="n">col_floatfmt</span><span class="o">=</span><span class="p">{</span><span class="s2">"ACF(1)"</span><span class="p">:</span> <span class="s2">".2f"</span><span class="p">,</span> <span class="s2">"block (PW)"</span><span class="p">:</span> <span class="s2">".1f"</span><span class="p">,</span> <span class="s2">"psi half-life"</span><span class="p">:</span> <span class="s2">".1f"</span><span class="p">},</span> <span class="n">max_rows</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">recommendations</span><span class="p">:</span>
+            <span class="n">r</span><span class="o">.</span><span class="n">section</span><span class="p">(</span><span class="s2">"What to do"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">recommendations</span><span class="p">:</span>
+                <span class="n">r</span><span class="o">.</span><span class="n">bullet</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">reading</span><span class="p">(</span><span class="s2">"independent: no serial dependence detected (the i.i.d. tools apply, block size 1). short memory: "</span>
+                  <span class="s2">"dependence that fades within a few rows (psi half-life &lt;= 5 rows and block &lt;= n/50): the block "</span>
+                  <span class="s2">"tools of the package handle it with the default blocks. slow mixing: dependence that lasts long "</span>
+                  <span class="s2">"(psi half-life &gt; 5 rows or block &gt; n/50, or psi does not decay within the lags examined): estimates "</span>
+                  <span class="s2">"remain valid when the series is long compared with the block, but intervals widen and the effective "</span>
+                  <span class="s2">"sample size is about n / block. The psi-mixing condition is about the joint process; these "</span>
+                  <span class="s2">"per-variable checks can show evidence against it, not prove it."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">r</span>
+
+<div class="viewcode-block" id="MixingCheck.plot">
+<a class="viewcode-back" href="../../generated/tangara.MixingCheck.html#tangara.MixingCheck.plot">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_lag</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""(a) ACF, (b) psi(l) with the geometric fit, (c) block lengths per variable, (d) Ljung-Box."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.palettes</span><span class="w"> </span><span class="kn">import</span> <span class="n">ACTIVE</span><span class="p">,</span> <span class="n">INSTITUCIONAL</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">_plt</span><span class="p">,</span> <span class="n">_style</span>
+
+        <span class="n">plt</span> <span class="o">=</span> <span class="n">_plt</span><span class="p">()</span>
+        <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">11.5</span><span class="p">,</span> <span class="mf">8.8</span><span class="p">))</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">axes</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="o">.</span><span class="n">ravel</span><span class="p">():</span>
+            <span class="n">_style</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">X</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">table</span>
+        <span class="n">show</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"block_cb"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">"variable"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()[:</span><span class="mi">6</span><span class="p">]</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">show</span><span class="p">):</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span> <span class="o">-</span> <span class="n">X</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+            <span class="n">den</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+            <span class="n">acf</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">x</span><span class="p">[:</span> <span class="n">n</span> <span class="o">-</span> <span class="n">h</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="n">h</span><span class="p">:])</span> <span class="o">/</span> <span class="n">den</span> <span class="k">if</span> <span class="n">den</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_lag</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+            <span class="n">a</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_lag</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">acf</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">ACTIVE</span><span class="p">[</span><span class="n">k</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">ACTIVE</span><span class="p">)],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.6</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">v</span><span class="p">)</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">axhspan</span><span class="p">(</span><span class="o">-</span><span class="mf">1.96</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="mf">1.96</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#dddddd"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#555555"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"lag"</span><span class="p">)</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"autocorrelation of the codes"</span><span class="p">)</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"(a) Autocorrelation (6 slowest variables; grey = 95% band)"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">show</span><span class="p">):</span>
+            <span class="n">pt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">psi_tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">pt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">col</span> <span class="o">=</span> <span class="n">ACTIVE</span><span class="p">[</span><span class="n">k</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">ACTIVE</span><span class="p">)]</span>
+            <span class="n">b</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">pt</span><span class="p">[</span><span class="s2">"lag"</span><span class="p">],</span> <span class="n">pt</span><span class="p">[</span><span class="s2">"psi_hat"</span><span class="p">],</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">v</span><span class="p">)</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"variable"</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">v</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"rho"</span><span class="p">])</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"C"</span><span class="p">]):</span>
+                <span class="n">lag</span> <span class="o">=</span> <span class="n">pt</span><span class="p">[</span><span class="s2">"lag"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+                <span class="n">b</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">lag</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s2">"C"</span><span class="p">]</span> <span class="o">*</span> <span class="n">row</span><span class="p">[</span><span class="s2">"rho"</span><span class="p">]</span> <span class="o">**</span> <span class="n">lag</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+            <span class="n">b</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">pt</span><span class="p">[</span><span class="s2">"lag"</span><span class="p">],</span> <span class="n">pt</span><span class="p">[</span><span class="s2">"null_q"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#9a9a9a"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">)</span>
+        <span class="n">b</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">"symlog"</span><span class="p">,</span> <span class="n">linthresh</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+        <span class="n">far</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"last_lag"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">else</span> <span class="n">max_lag</span>
+        <span class="n">b</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">far</span> <span class="o">+</span> <span class="mi">5</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">psi_tables</span><span class="o">.</span><span class="n">values</span><span class="p">())))))</span>
+        <span class="n">b</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">b</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"lag l"</span><span class="p">)</span>
+        <span class="n">b</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"psi(l)"</span><span class="p">)</span>
+        <span class="n">b</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"(b) psi-mixing coefficients (thin = geometric fit,</span><span class="se">\n</span><span class="s2">     dotted = permutation band)"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
+                    <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+        <span class="n">tt</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"block_cb"</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tt</span><span class="p">))</span>
+        <span class="n">colmap</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"independent"</span><span class="p">:</span> <span class="n">ACTIVE</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="s2">"short memory"</span><span class="p">:</span> <span class="n">ACTIVE</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"slow mixing"</span><span class="p">:</span> <span class="n">INSTITUCIONAL</span><span class="p">[</span><span class="s2">"muted_coral"</span><span class="p">]}</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">tt</span><span class="p">[</span><span class="s2">"block_cb"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="n">colmap</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">ACTIVE</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">tt</span><span class="p">[</span><span class="s2">"verdict"</span><span class="p">]])</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">tt</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">],</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tt</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">15</span> <span class="k">else</span> <span class="mi">9</span><span class="p">)</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">((</span><span class="s2">"bootstrap"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="p">[</span><span class="s2">"bootstrap"</span><span class="p">],</span> <span class="s2">":"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"edge tests"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="p">[</span><span class="s2">"edge tests"</span><span class="p">],</span> <span class="s2">"--"</span><span class="p">),</span>
+                 <span class="p">(</span><span class="s2">"interaction"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="p">[</span><span class="s2">"interaction tests"</span><span class="p">],</span> <span class="s2">"-."</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">ls</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+            <span class="n">c</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#333333"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="n">ls</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">val</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"lower right"</span><span class="p">)</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Politis-White block length (circular), rows"</span><span class="p">)</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"(c) Block length per variable (colour = verdict)"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+        <span class="n">lp</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"lb_p"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="mf">1e-16</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">la</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"lb_abs_p"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="mf">1e-16</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">xi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+        <span class="n">d</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">xi</span> <span class="o">-</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">lp</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">ACTIVE</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"codes"</span><span class="p">)</span>
+        <span class="n">d</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">xi</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">la</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">ACTIVE</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"|code - median|"</span><span class="p">)</span>
+        <span class="n">d</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="mf">0.05</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#333333"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">d</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="s2">"variable"</span><span class="p">],</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">15</span> <span class="k">else</span> <span class="mi">9</span><span class="p">)</span>
+        <span class="n">d</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"-log10 Ljung-Box p (capped at 16)"</span><span class="p">)</span>
+        <span class="n">d</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">18.5</span><span class="p">)</span>
+        <span class="n">d</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper center"</span><span class="p">)</span>
+        <span class="n">d</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"(d) Ljung-Box tests (dashed = p 0.05)"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">fig</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="check_mixing">
+<a class="viewcode-back" href="../../generated/tangara.check_mixing.html#tangara.check_mixing">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_mixing</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">nlags</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span><span class="p">,</span> <span class="n">max_lag</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MixingCheck</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Is the series dependent, does the dependence fade, which blocks to use? One table, one figure.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    X : DataFrame of discrete states (rows = time)</span>
+<span class="sd">    nlags : Ljung-Box lag</span>
+<span class="sd">    max_lag : largest lag of the psi-mixing coefficients (default as in :func:`tangara.analyze_temporal`)</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import tangara as tg</span>
+<span class="sd">    &gt;&gt;&gt; chk = tg.check_mixing(tg.load_example("stocks").X)  # doctest: +SKIP</span>
+<span class="sd">    &gt;&gt;&gt; chk.verdict                                          # doctest: +SKIP</span>
+<span class="sd">    'short memory'</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">_check_coded</span><span class="p">,</span> <span class="n">analyze_temporal</span>
+
+    <span class="n">df</span> <span class="o">=</span> <span class="n">_check_coded</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="nb">str</span><span class="p">))</span>
+    <span class="n">an</span> <span class="o">=</span> <span class="n">analyze_temporal</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">nlags</span><span class="o">=</span><span class="n">nlags</span><span class="p">,</span> <span class="n">max_lag_mixing</span><span class="o">=</span><span class="n">max_lag</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">random_state</span><span class="p">)</span>
+    <span class="n">tests</span> <span class="o">=</span> <span class="n">an</span><span class="o">.</span><span class="n">tests</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"variable"</span><span class="p">)</span>
+    <span class="n">mix</span> <span class="o">=</span> <span class="n">an</span><span class="o">.</span><span class="n">mixing</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"variable"</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">ts</span><span class="p">,</span> <span class="n">mx</span> <span class="o">=</span> <span class="n">tests</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">v</span><span class="p">],</span> <span class="n">mix</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">v</span><span class="p">]</span>
+        <span class="n">rho</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">mx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rho"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">))</span>
+        <span class="n">hl</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">rho</span><span class="p">))</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">rho</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="n">dep</span> <span class="o">=</span> <span class="p">(</span><span class="n">ts</span><span class="p">[</span><span class="s2">"ljung_box_p"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">ts</span><span class="p">[</span><span class="s2">"ljung_box_extreme_p"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">)</span>
+        <span class="n">decayed</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">mx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"decayed_within_max_lag"</span><span class="p">,</span> <span class="kc">True</span><span class="p">))</span>
+        <span class="n">blk</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ts</span><span class="p">[</span><span class="s2">"block_length_cb"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">dep</span><span class="p">:</span>
+            <span class="n">verdict</span> <span class="o">=</span> <span class="s2">"independent"</span>
+        <span class="k">elif</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">hl</span><span class="p">)</span> <span class="ow">and</span> <span class="n">hl</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">)</span> <span class="ow">or</span> <span class="n">blk</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span> <span class="o">/</span> <span class="mi">50</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">decayed</span><span class="p">:</span>
+            <span class="n">verdict</span> <span class="o">=</span> <span class="s2">"slow mixing"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">verdict</span> <span class="o">=</span> <span class="s2">"short memory"</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"variable"</span><span class="p">:</span> <span class="n">v</span><span class="p">,</span> <span class="s2">"acf1"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ts</span><span class="p">[</span><span class="s2">"acf_lag1"</span><span class="p">]),</span> <span class="s2">"lb_p"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ts</span><span class="p">[</span><span class="s2">"ljung_box_p"</span><span class="p">]),</span>
+                     <span class="s2">"lb_abs_p"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ts</span><span class="p">[</span><span class="s2">"ljung_box_extreme_p"</span><span class="p">]),</span> <span class="s2">"block_sb"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ts</span><span class="p">[</span><span class="s2">"block_length_sb"</span><span class="p">]),</span>
+                     <span class="s2">"block_cb"</span><span class="p">:</span> <span class="n">blk</span><span class="p">,</span> <span class="s2">"rho"</span><span class="p">:</span> <span class="n">rho</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">mx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)),</span> <span class="s2">"half_life"</span><span class="p">:</span> <span class="n">hl</span><span class="p">,</span>
+                     <span class="s2">"last_lag"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">mx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"last_significant_lag"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"decayed"</span><span class="p">:</span> <span class="n">decayed</span><span class="p">,</span>
+                     <span class="s2">"verdict"</span><span class="p">:</span> <span class="n">verdict</span><span class="p">})</span>
+    <span class="n">tab</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">blocks</span> <span class="o">=</span> <span class="n">block_lengths</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">tab</span><span class="p">[</span><span class="s2">"verdict"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"slow mixing"</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="n">verdict</span> <span class="o">=</span> <span class="s2">"slow mixing"</span>
+    <span class="k">elif</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"short memory"</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="n">verdict</span> <span class="o">=</span> <span class="s2">"short memory"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">verdict</span> <span class="o">=</span> <span class="s2">"independent"</span>
+    <span class="n">rec</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">verdict</span> <span class="o">==</span> <span class="s2">"independent"</span><span class="p">:</span>
+        <span class="n">rec</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"no serial dependence detected: block_size=1 (or method='conditional' in the edge tests) is "</span>
+                   <span class="s2">"appropriate and slightly more powerful."</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">rec</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"rows are serially dependent: keep the block methods (defaults: bootstrap </span><span class="si">{</span><span class="n">blocks</span><span class="p">[</span><span class="s1">'bootstrap'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+                   <span class="sa">f</span><span class="s2">"edge tests </span><span class="si">{</span><span class="n">blocks</span><span class="p">[</span><span class="s1">'edge tests'</span><span class="p">]</span><span class="si">}</span><span class="s2">, interaction tests </span><span class="si">{</span><span class="n">blocks</span><span class="p">[</span><span class="s1">'interaction tests'</span><span class="p">]</span><span class="si">}</span><span class="s2"> rows)."</span><span class="p">)</span>
+        <span class="n">neff</span> <span class="o">=</span> <span class="n">n</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">blocks</span><span class="p">[</span><span class="s2">"interaction tests"</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">rec</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"effective sample size is roughly n / block = </span><span class="si">{</span><span class="n">neff</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> for the interaction tests."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">verdict</span> <span class="o">==</span> <span class="s2">"slow mixing"</span><span class="p">:</span>
+        <span class="n">slow</span> <span class="o">=</span> <span class="n">tab</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">tab</span><span class="p">[</span><span class="s2">"verdict"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"slow mixing"</span><span class="p">,</span> <span class="s2">"variable"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="n">rec</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"slow mixing in </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">slow</span><span class="p">[:</span><span class="mi">8</span><span class="p">])</span><span class="si">}{</span><span class="s1">' ...'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">slow</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">: consider changes or "</span>
+                   <span class="s2">"returns instead of levels, fewer states, adjust_for='trend' if a slow drift drives several "</span>
+                   <span class="s2">"variables, or a longer series."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">blocks</span><span class="p">[</span><span class="s2">"interaction tests"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">n</span> <span class="o">//</span> <span class="mi">10</span><span class="p">:</span>
+            <span class="n">rec</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"the interaction block reached its cap n/10: the series is short for its memory; treat the "</span>
+                       <span class="s2">"p-values as approximate."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">MixingCheck</span><span class="p">(</span><span class="n">tab</span><span class="p">,</span> <span class="n">verdict</span><span class="p">,</span> <span class="n">blocks</span><span class="p">,</span> <span class="n">rec</span><span class="p">,</span> <span class="n">an</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Marcos Salvador.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

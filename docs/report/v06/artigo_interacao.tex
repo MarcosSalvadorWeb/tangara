@@ -1,0 +1,133 @@
+% ---------------------------------------------------------------------------------------------
+\section{Interação de uma aresta e mudança de dependência}\label{sec:interacao}
+
+Os testes da Seção~\ref{sec:mudanca} comparam grafos \emph{estimados}. A Observação~\ref{rem:depwin} mostrou a
+limitação: se só as marginais mudam (uma moeda fica mais volátil, uma pessoa passa a responder ``sim'' com mais
+frequência), o poder do estimador para cada aresta muda, e os grafos podem diferir sem que a dependência tenha
+mudado. A versão 0.5 trata a questão no nível do parâmetro que carrega a dependência de cada aresta; a
+versão 0.6 corrigiu o enunciado e as condições após uma revisão teórica independente (Seção~\ref{sec:revisao-teorica}).
+
+\begin{definition}{Interação de uma aresta}{interacao}
+Sejam $u\sim v$ uma aresta e $S=(\partial u\cup\partial v)\setminus\{u,v\}$ o conjunto dos demais vizinhos do
+par. Num campo aleatório de Markov par a par,
+\begin{equation}\label{eq:loglin}
+\log \Prob(X_u=a,X_v=b\mid X_S=s)=\alpha_s(a)+\beta_s(b)+\lambda(a,b)+\kappa_s ,
+\end{equation}
+o modelo log-linear de associação homogênea $[uS][vS][uv]$ \citep{bishop1975,agresti2013}. Com o estado 0 como
+referência ($\lambda(0,\cdot)=\lambda(\cdot,0)=0$), os $(K_u-1)(K_v-1)$ valores livres
+$\lambda(a,b)=\log\frac{\Prob(a,b\mid s)\,\Prob(0,0\mid s)}{\Prob(a,0\mid s)\,\Prob(0,b\mid s)}$ são logaritmos de
+razões de chances condicionais, iguais em todos os estratos $s$. Para duas variáveis binárias, $\lambda$ é um
+número. No modelo de Potts com $\phi_{uv}=J_{uv}\mathbf 1\{x_u=x_v\}$, $\lambda(a,a)=2J_{uv}$ e
+$\lambda(a,b)=J_{uv}$ para $a\neq b$, $a,b\geq1$ (para variáveis binárias, $\lambda=2J_{uv}$; com spins $\pm1$ e
+$J\sigma_u\sigma_v$, $\lambda=4J$).
+\end{definition}
+
+\begin{proposition}{Marginais não alteram a interação}{marg}
+Seja $\pi(x)\propto\exp\bigl(\sum_{\{i,j\}\in E}\phi_{ij}(x_i,x_j)+\sum_i h_i(x_i)\bigr)>0$ um campo par a par
+com grafo $E$, e seja $S$ qualquer conjunto com $(\partial u\cup\partial v)\setminus\{u,v\}\subseteq S\subseteq
+V\setminus\{u,v\}$. A distribuição condicional de $(X_u,X_v)$ dado $X_S$ tem a forma \eqref{eq:loglin} com
+$\lambda(a,b)=\phi_{uv}(a,b)-\phi_{uv}(a,0)-\phi_{uv}(0,b)+\phi_{uv}(0,0)$, que não depende de $h$ nem de
+$\phi_{ij}$, $\{i,j\}\neq\{u,v\}$. Em particular, mudar os campos $h_i$ (as marginais) ou as demais interações
+não muda $\lambda$.
+\end{proposition}
+
+A demonstração é direta: em $\pi(x_u,x_v\mid x_{-uv})$ só sobram os termos que envolvem $u$ ou $v$; os que
+envolvem só um deles entram em $\alpha_s$ ou $\beta_s$ (junto com $h_u$ e $h_v$), e o único termo conjunto é
+$\phi_{uv}$. Logo $\pi(x_u,x_v\mid x_{-uv})$ depende de $x_{-uv}$ só por $x_{(\partial u\cup\partial v)\setminus\{u,v\}}$
+e, pela propriedade da torre, é igual a $\pi(x_u,x_v\mid x_S)$ para todo $S$ que contenha esse conjunto. Vizinhos a
+mais em $S$ não prejudicam; isso justifica a opção \code{conditioning="all"}.
+
+\begin{remark}{Quando o argumento falha}{blanket}
+A Proposição~\ref{prop:marg} supõe que $S$ contenha o cobertor de Markov verdadeiro do par (vizinhos a mais
+não prejudicam) e que o campo seja par a par. O pacote usa os vizinhos no
+grafo \emph{estimado}; se uma aresta verdadeira ligada a $u$ ou a $v$ ficou de fora, a marginalização sobre o
+vizinho omitido cria uma dependência de $\lambda$ em relação às marginais. O mesmo ocorre se um período mistura
+dois regimes (uma divisão fora do ponto de mudança) e quando os estratos de $S$ são esparsos demais. O estudo S8
+do relatório complementar mede o efeito de uma aresta omitida. O relatório do teste lista essas condições.
+
+O modelo \eqref{eq:loglin} exige um campo par a par. Com interações de ordem maior que envolvam $u$ e $v$
+(comuns quando as variáveis são discretizações de variáveis contínuas, como nas aplicações), $\lambda$ varia com
+$s$; o estimador de Mantel--Haenszel estima então uma média ponderada cujos pesos dependem da distribuição de
+$X_S$, e uma mudança só de marginais pode alterá-la. Nesse caso o grafo estimado é o do vetor discretizado, não o
+da variável contínua latente, e recomenda-se examinar a homogeneidade de $\lambda$ entre estratos (painel (b) da
+figura de \code{test\_interaction}).
+\end{remark}
+
+\paragraph{Estimação e testes de uma interação.} $\lambda$ é estimado pelo estimador de Mantel--Haenszel
+\citep{mantel1959} aplicado a cada subtabela $\{0,a\}\times\{0,b\}$ dos estratos de $S$, que não usa
+pseudocontagens (exceto quando uma das somas é nula, caso em que se soma $0{,}5$ e a entrada é marcada como não
+estimável) e continua consistente quando os estratos são muitos e esparsos \citep{breslow1981} para linhas
+independentes; sob dependência serial essa consistência não é coberta pela referência. Desde a versão 0.6, uma
+entrada é \emph{estimável} quando seu número efetivo de observações $4/\widehat{\mathrm{Var}}_{\mathrm{RBG}}$,
+com a variância de \citet{robins1986}, é pelo menos 2. (Uma primeira versão usava o
+estimador de máxima verossimilhança com pseudocontagem de $0{,}5$ por célula; o segundo conselho de revisores
+mostrou que o viés resultante dependia do tamanho do período e tornava o teste liberal com períodos de
+tamanhos diferentes.) O modelo \eqref{eq:loglin} é ajustado por ajuste proporcional iterativo
+\citep{bishop1975} para a estatística de razão de verossimilhanças. A função \code{test\_interaction} relata três
+testes de $\lambda=0$: a razão de verossimilhanças $G^2=2\sum_{a,b,s}N_{abs}\log(\hat m^{(1)}_{abs}/\hat m^{(0)}_{abs})$
+entre $[uS][vS]$ e $[uS][vS][uv]$ (com $\hat m^{(1)}$ ajustado por IPF), com distribuição aproximada
+$\chi^2_{(K_u-1)(K_v-1)}$ para linhas independentes e estratos não esparsos (note que $2n\,\widehat I(u;v\mid S)$ é a
+estatística contra o modelo saturado, com $(K_u-1)(K_v-1)s_+$ graus de liberdade, $s_+$ = estratos não vazios); a
+mesma estatística $G^2$ sob permutação em blocos de $X_u$ dentro dos estratos de $S$; e um teste de Wald
+$\hat\lambda^\top\hat V^{-1}\hat\lambda$ com covariância $\hat V$ obtida por bootstrap circular em blocos (graus de
+liberdade iguais ao posto de $\hat V$). Em séries temporais a conclusão usa o teste de Wald; a permutação em blocos
+(ligeiramente liberal no estudo S9) e o $\chi^2$ (válido só para linhas independentes) aparecem como referência.
+Para linhas independentes, a conclusão usa a permutação.
+
+\begin{definition}{Teste de mudança de dependência com marginais livres}{depchange}
+Com $G$ períodos (ou grupos), $H_0:\lambda^{(1)}=\dots=\lambda^{(G)}$ para a aresta $u\sim v$, com
+$\alpha^{(g)}_s$ e $\beta^{(g)}_s$ livres (modelo $[uSG][vSG][uv]$ contra $[uSG][vSG][uvG]$). A estatística é
+\[
+W_{uv}=\sum_{g=1}^{G}\bigl(\hat\lambda_g-\bar\lambda\bigr)^{\!\top}\hat V_g^{-1}\bigl(\hat\lambda_g-\bar\lambda\bigr),
+\qquad
+\bar\lambda=\Bigl(\sum_g\hat V_g^{-1}\Bigr)^{-1}\sum_g\hat V_g^{-1}\hat\lambda_g ,
+\]
+comparada com $\chi^2_{(G-1)d_k}$, sendo $d_k\le(K_u-1)(K_v-1)$ o número de log-razões estimáveis em todos
+os períodos, com $\hat V_g$ estimada por bootstrap circular em blocos \emph{dentro} de cada período. As marginais
+($\alpha^{(g)}_s,\beta^{(g)}_s$) são parâmetros de incômodo livres. As arestas são corrigidas por
+Benjamini--Hochberg \citep{benjamini1995}, e o teste global é o de Simes \citep{simes1986} (o menor $q$), que
+controla o nível sob independência ou dependência positiva de regressão \citep[PRDS;][]{sarkar1998}; essa condição
+não está demonstrada para estatísticas de Wald qui-quadrado de arestas com nós em comum, de modo que o teste é
+aproximado (Bonferroni, $m\,p_{(1)}$, é a alternativa conservadora). Como o teste de Simes rejeita exatamente
+quando alguma aresta tem $q<0{,}05$, o teste global e a marcação de arestas são a mesma decisão. As arestas testadas e os conjuntos
+$S$ vêm, por padrão, do grafo estimado com todas as observações (com $c=0{,}5$, sem ajuste; recomenda-se
+passar um grafo ajustado): grafos selecionados período a período favoreceriam arestas que parecem diferentes.
+\end{definition}
+
+O comprimento de bloco padrão é o maior comprimento de Politis--White entre as colunas, calculado nos códigos e
+na distância dos códigos à mediana (agrupamento de volatilidade), \emph{dentro} de cada período (para que a
+própria mudança não alongue os blocos) e limitado a $n/10$: blocos curtos demais
+subestimam a variância e tornam o teste liberal, enquanto blocos longos custam pouca eficiência. O relatório
+também imprime a estatística de razão de verossimilhanças, válida apenas para linhas independentes.
+
+% ---------------------------------------------------------------------------------------------
+\section{Comunidades}\label{sec:comunidades}
+
+Uma \emph{comunidade} é um conjunto de nós com muitas arestas entre si e poucas para o resto. No grafo de
+Markov das variáveis, é um bloco de variáveis condicionalmente dependentes sobretudo umas das outras. A versão
+0.5 acrescenta a análise de comunidades como complemento de qualquer grafo estimado (\code{result.communities()}); a versão 0.6 acrescenta a análise da estrutura do grafo
+(Seção~\ref{sec:estrutura}).
+
+\begin{definition}{Modularidade e papéis dos nós}{modularidade}
+Com pesos $w_{ij}\geq0$, forças $k_i=\sum_j w_{ij}$ e $2m=\sum_i k_i$, a modularidade de uma partição $c$ é
+\citep{newman2004weighted,newman2006}
+\[
+Q=\frac1{2m}\sum_{i,j}\Bigl[w_{ij}-\frac{k_ik_j}{2m}\Bigr]\mathbf 1\{c_i=c_j\}.
+\]
+O escore $z_i$ do grau dentro do módulo e o coeficiente de participação
+$P_i=1-\sum_c(k_{ic}/k_i)^2$ dão os sete papéis de \citet{guimera2005}: os \emph{hubs} ($z_i\geq2{,}5$) são
+provinciais ($P_i\leq0{,}30$), conectores ($P_i\leq0{,}75$) ou sem módulo; os demais nós são ultraperiféricos
+($P_i\leq0{,}05$), periféricos ($P_i\leq0{,}62$), conectores ($P_i\leq0{,}80$) ou sem módulo. Um escore de 2,5
+exige comunidades de pelo menos 8 nós. O pacote calcula $z_i$ e $P_i$ com as forças (extensão ponderada); os
+limiares de \citet{guimera2005} foram calibrados com graus.
+\end{definition}
+
+No grafo de variáveis, o peso padrão é a força da aresta (a perda de pseudo-log-verossimilhança ao removê-la). A
+partição é a de maior $Q$ entre 25 execuções do algoritmo de Louvain \citep{blondel2008}. Grafos aleatórios
+também têm modularidade alta \citep{guimera2004}, de modo que $Q$ sozinho não prova estrutura de módulos:
+\code{test()} compara o $Q$ do grafo 0/1 com o de grafos religados preservando os graus (trocas duplas de
+arestas, \citealp{maslov2002}), particionados pelo mesmo método; cada cadeia de trocas parte do grafo
+observado, e o nulo é condicional aos graus \emph{estimados}. O teste não usa os pesos, porque redistribuí-los sobre as arestas
+religadas não preservaria as forças dos nós. \code{stability()} reestima o grafo em subamostras em blocos, refaz as comunidades e resume
+a concordância pelo índice de Rand ajustado e por uma matriz de coatribuição, da qual sai uma partição de
+consenso. \code{compare(rótulos)} mede a concordância com grupos conhecidos (ARI e NMI).

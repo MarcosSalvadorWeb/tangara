@@ -1,0 +1,187 @@
+"""Reproduce the TANGARA household-energy analysis from the public UCI dataset.
+
+Run from the repository root after ``pip install -e '.[all]'``::
+
+    python applications/uci_household/analyze.py
+
+The script downloads the source data on first run, then aggregates valid daily
+measurements, fits a calendar-adjusted graph, assesses temporal stability and
+compares conditional interactions by year. Raw data and generated outputs are
+kept outside the Git history.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+OUT = HERE / "output"
+OUT.mkdir(parents=True, exist_ok=True)
+
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+import tangara as tg  # noqa: E402
+from download_data import DATA_PATH, download  # noqa: E402
+from tangara.plotting import PALETTE, _style  # noqa: E402
+
+RAW_COLUMNS = {
+    "Global_reactive_power": "ReactivePower",
+    "Voltage": "Voltage",
+    "Sub_metering_1": "Kitchen",
+    "Sub_metering_2": "Laundry",
+    "Sub_metering_3": "HeatingCooling",
+}
+MINUTES_PER_DAY = 24 * 60
+MIN_DAILY_COVERAGE = 0.75
+
+
+def load_daily() -> tuple[pd.DataFrame, dict]:
+    """Read minute data and form coverage-checked daily energy and supply series."""
+    source = download() if not DATA_PATH.exists() else DATA_PATH
+    raw = pd.read_csv(source, sep=";", na_values=["?"], low_memory=False)
+    raw["datetime"] = pd.to_datetime(
+        raw["Date"].astype(str) + " " + raw["Time"].astype(str),
+        format="%d/%m/%Y %H:%M:%S",
+        errors="coerce",
+    )
+    values = raw[list(RAW_COLUMNS)].apply(pd.to_numeric, errors="coerce")
+    values.index = pd.DatetimeIndex(raw["datetime"], name="date")
+    values = values.loc[values.index.notna()].sort_index()
+
+    observed = values.resample("D").count()
+    means = values.resample("D").mean()
+    coverage = observed.div(MINUTES_PER_DAY)
+    keep = coverage[list(RAW_COLUMNS)].ge(MIN_DAILY_COVERAGE).all(axis=1)
+    daily = means.loc[keep, list(RAW_COLUMNS)].rename(columns=RAW_COLUMNS)
+
+    # Sub-meter channels are Wh recorded for each minute. Rescaling their daily
+    # observed means to 1,440 minutes compensates for small, scattered outages.
+    for col in ("Kitchen", "Laundry", "HeatingCooling"):
+        daily[col] = daily[col] * MINUTES_PER_DAY / 1000.0
+    daily = daily[["Kitchen", "Laundry", "HeatingCooling", "ReactivePower", "Voltage"]]
+    daily = daily.dropna().astype(float)
+    coverage_summary = {
+        "source_rows": int(len(raw)),
+        "source_missing_rows": int(raw[list(RAW_COLUMNS)].isna().any(axis=1).sum()),
+        "source_missing_share": float(raw[list(RAW_COLUMNS)].isna().any(axis=1).mean()),
+        "retained_days": int(len(daily)),
+        "dropped_days": int(len(coverage) - keep.sum()),
+        "minimum_coverage": MIN_DAILY_COVERAGE,
+        "median_daily_coverage": float(coverage.loc[keep].min(axis=1).median()),
+        "date_start": str(daily.index.min().date()),
+        "date_end": str(daily.index.max().date()),
+    }
+    return daily, coverage_summary
+
+
+def encode_states(daily: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Encode daily variables into up to three ordered, quantile-based states."""
+    coded = {}
+    rows = []
+    for col in daily:
+        state, edges = pd.qcut(daily[col], q=3, labels=False, retbins=True, duplicates="drop")
+        coded[col] = state.astype("int64")
+        rows.append({
+            "variable": col,
+            "states": int(state.nunique()),
+            "lower_cut": float(edges[1]) if len(edges) > 2 else np.nan,
+            "upper_cut": float(edges[-2]) if len(edges) > 2 else np.nan,
+            "units": "kWh/day" if col in {"Kitchen", "Laundry", "HeatingCooling"}
+                    else "kW" if col == "ReactivePower" else "V",
+        })
+    return pd.DataFrame(coded, index=daily.index), pd.DataFrame(rows)
+
+
+def write_tex_summary(stats: dict, model, bootstrap, change) -> None:
+    """Write real result macros for the LaTeX paper after an actual data run."""
+    graph_summary = model.report(details=False)
+    boot = bootstrap.summary()
+    q_values = change.table.get("q_bh", pd.Series(dtype=float))
+    changed = int((q_values < 0.05).sum())
+    p_change = float(change.omnibus["p_value"])
+    edge_count = int(len(model.edges))
+    macros = {
+        "UCISourceRows": f"{stats['source_rows']:,}",
+        "UCIDateRange": f"{stats['date_start']} -- {stats['date_end']}",
+        "UCIDays": str(stats["retained_days"]),
+        "UCIEdges": str(edge_count),
+        "UCIPenalty": f"{model.params['c']:.3g}",
+        "UCIJaccard": f"{boot['mean_jaccard']:.3f}",
+        "UCIChangeP": f"{p_change:.3g}",
+        "UCIChangedEdges": str(changed),
+    }
+    lines = ["% Automatically generated by applications/uci_household/analyze.py."]
+    lines.extend(f"\\renewcommand{{\\{key}}}{{{value}}}" for key, value in macros.items())
+    (OUT / "analysis_results.tex").write_text("\n".join(lines) + "\n")
+    (OUT / "graph_report.txt").write_text(str(graph_summary) + "\n")
+
+
+def save_figures(daily: pd.DataFrame, model, bootstrap, change) -> None:
+    """Save a small, publication-ready set of plots in PDF and PNG."""
+    # Monthly medians make four years of daily data legible without hiding peaks.
+    monthly = daily[["Kitchen", "Laundry", "HeatingCooling"]].resample("MS").median()
+    fig, axes = plt.subplots(3, 1, figsize=(10.5, 7), sharex=True)
+    for ax, col, color in zip(axes, monthly.columns, PALETTE[:3]):
+        _style(ax)
+        ax.plot(monthly.index, monthly[col], color=color, linewidth=1.5)
+        ax.set_ylabel("kWh/day")
+        ax.set_title(col.replace("HeatingCooling", "Water heater / air conditioning"), loc="left", fontsize=10)
+    fig.suptitle("Monthly median electricity use by sub-metered area", x=0.01, ha="left", fontsize=13)
+    fig.tight_layout()
+    fig.savefig(OUT / "01_daily_profiles.pdf")
+    fig.savefig(OUT / "01_daily_profiles.png")
+    plt.close(fig)
+
+    for name, result in (("02_conditional_graph", model), ("03_block_bootstrap", bootstrap),
+                         ("04_interaction_change", change)):
+        fig = result.plot()
+        fig.savefig(OUT / f"{name}.pdf")
+        fig.savefig(OUT / f"{name}.png")
+        plt.close(fig)
+
+
+def main() -> None:
+    daily, stats = load_daily()
+    X, coding = encode_states(daily)
+    coding.to_csv(OUT / "state_coding.csv", index=False)
+    daily.to_csv(OUT / "daily_measurements.csv", index_label="date")
+    (OUT / "data_quality.json").write_text(json.dumps(stats, indent=2))
+
+    # Day-of-week and quarter are nuisance covariates, not graph nodes.
+    result = tg.fit_graph(
+        X,
+        method="global",
+        tune=True,
+        grid=[0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0],
+        cv="temporal",
+        rule_select="one_se",
+        max_degree=3,
+        adjust_for=["weekday", "quarter"],
+        random_state=0,
+    )
+    temporal = tg.analyze_temporal(X, nlags=14)
+    bootstrap = result.bootstrap(n_boot=100, scheme="mbb", random_state=1)
+    annual = result.test_dependence_change(groups=X.index.year.to_numpy(), n_boot=200, random_state=2)
+
+    result.edges.to_csv(OUT / "edges.csv", index=False)
+    (OUT / "temporal_diagnostics.txt").write_text(str(temporal) + "\n")
+    (OUT / "bootstrap_report.txt").write_text(str(bootstrap) + "\n")
+    (OUT / "annual_change_report.txt").write_text(str(annual) + "\n")
+    save_figures(daily, result, bootstrap, annual)
+    write_tex_summary(stats, result, bootstrap, annual)
+    print(f"Analysis complete: {len(daily):,} days, {len(result.edges)} edges; outputs in {OUT}")
+
+
+if __name__ == "__main__":
+    main()

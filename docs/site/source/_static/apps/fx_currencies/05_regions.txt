@@ -1,0 +1,13 @@
+[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+==============================================================================
+ tangara | Regional structure of the currency graph
+==============================================================================
+ edges ................... 14
+ share within a region ... 0.500
+ expected at random ...... 0.206
+ ratio ................... 2.427
+ assortativity r ......... 0.274
+ p-value ................. 0.009
+ > Reading: a ratio above 1 with a small p-value says that currencies are
+   linked mostly to currencies of the same region.
+==============================================================================

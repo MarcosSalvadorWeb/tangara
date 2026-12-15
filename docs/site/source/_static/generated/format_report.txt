@@ -1,0 +1,23 @@
+==============================================================================
+ tangara | Data formatting
+ what format_data changed to put the table in the format of tangara
+==============================================================================
+ rows x columns .......... 120 x 3
+ index ................... DatetimeIndex (dia)
+ columns dropped ......... id, pais
+------------------------------------------------------------------------------
+ Changes
+------------------------------------------------------------------------------
+  * 'dia' read as dates (day first: 01/02/2024 = 1 February)
+  * rows sorted by 'dia' (they were not in time order)
+  * 'humor': spaces and upper/lower case unified (2 spelling variants
+    merged)
+  * 'sono': numbers written as text converted to numbers (decimal comma)
+  * 'treino': yes/no answers (Não, S, Sim, não) converted to True/False
+  * 'id' removed: 120 different texts in 120 rows looks like an identifier
+    or free text, not a state
+  * 'pais' removed: constant (it carries no dependence)
+ > Reading: check the changes, then run tg.check_data(X) and
+   tg.fit_graph(X) (or tg.prepare(X) first when there are continuous
+   columns or missing values).
+==============================================================================

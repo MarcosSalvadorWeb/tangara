@@ -1,0 +1,18 @@
+[birds_traits | mode FULL | tangara 0.5.0 | 2026-12-13T08:32:14]
+==============================================================================
+ tangara | Coding of the variables
+==============================================================================
+   variable    states  meaning
+   ----------  ------  ----------------------------------------
+   BeakLength       3  tertiles of log trait (0 small, 2 large)
+   BeakWidth        3  tertiles of log trait (0 small, 2 large)
+   BeakDepth        3  tertiles of log trait (0 small, 2 large)
+   Tarsus           3  tertiles of log trait (0 small, 2 large)
+   Wing             3  tertiles of log trait (0 small, 2 large)
+   HWI              3  tertiles of log trait (0 small, 2 large)
+   Tail             3  tertiles of log trait (0 small, 2 large)
+   Mass             3  tertiles of log trait (0 small, 2 large)
+   Habitat          4  Aquatic / Forest / Open / Woodland/Shrub
+   Diet             3  Carnivore / Herbivore / Omnivore
+   Lifestyle        5  Aerial / Aquatic / Generalist / Inses...
+==============================================================================

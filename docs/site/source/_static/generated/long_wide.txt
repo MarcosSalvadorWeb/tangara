@@ -1,0 +1,4 @@
+           EQ_EU EQ_US  GOLD
+date                        
+2024-01-01    up    up  down
+2024-01-02  flat  down    up

@@ -1,0 +1,81 @@
+% ---------------------------------------------------------------------------------------------
+\section{Discussão}\label{sec:discussao}
+
+\subsection{O que as aplicações mostram sobre o pacote}
+
+As três aplicações usam o pacote como um pesquisador o usaria: preparar os dados, verificar a dependência
+temporal, escolher a penalização por validação cruzada, estimar, validar e comparar com estruturas externas. Três
+lições gerais aparecem.
+
+\begin{enumerate}
+  \item \textbf{A preparação decide boa parte do resultado.} No câmbio, a forma de remover o dólar mudou o grafo
+        (Jaccard de 0,15 a 0,35 entre variantes), e só três ligações são robustas a todas as escolhas. Nas aves,
+        incluir uma variável derivada teria produzido arestas aritméticas, e remover o tamanho mudou boa parte do
+        grafo. O pacote agora torna essas escolhas explícitas (\code{prepare}, capítulo ``Preparando seus
+        dados'') e oferece ferramentas para calibrá-las (dados substitutos, variantes, análise de sensibilidade).
+  \item \textbf{Testes válidos exigem atenção ao desenho.} A primeira versão da análise de câmbio concluía por
+        uma mudança em 2007. O conselho de revisores mostrou três motivos de otimismo: retornos não
+        desvolatilizados, janelas dependentes e um teste anexado à varredura escolhido pelos próprios dados. Com
+        as correções, a evidência ficou moderada e sem localização clara. O pacote agora mede a dependência entre
+        janelas, oferece um nulo por blocos de janelas, avisa sobre mudanças nas marginais e não imprime p-valores
+        inválidos. Na versão 0.5, o teste de mudança de dependência com marginais fixas mostrou que \FXdepchanged{}
+        das \FXdepn{} interações cambiais mudaram entre as eras, o que aponta para uma mudança real de
+        dependência, e não só de marginais.
+  \item \textbf{Estrutura de arestas não é estrutura de blocos.} As arestas cambiais são regionais, mas as
+        comunidades de moedas não superam grafos aleatórios com os mesmos graus. A versão 0.5 testa a
+        modularidade contra esse nulo justamente para evitar ler blocos onde há só homofilia de arestas.
+  \item \textbf{Grafos entre unidades respondem bem a perguntas agregadas.} Nas aves e na Califórnia, arestas
+        individuais são instáveis, mas homofilia, distâncias, correlogramas e comunidades são estáveis e
+        interpretáveis: as aves se agrupam por família, e as comunidades de perfil socioeconômico ocupam regiões
+        contíguas do mapa.
+\end{enumerate}
+
+\subsection{Limitações}
+
+\begin{itemize}
+  \item O Teorema~\ref{thm:consist} garante consistência assintótica; em amostras finitas, a escolha de $c$ e a
+        dependência serial importam. A validação cruzada ajuda, mas não substitui a validação do grafo.
+  \item O diagnóstico de $\psi$-mixing é marginal e não verifica a condição conjunta do teorema.
+  \item Os testes de mudança comparam grafos \emph{estimados}: diferenças nas marginais podem produzir rejeições.
+        O diagnóstico de dependência entre janelas tem pouco poder com poucas janelas; o nulo por blocos é mais
+        seguro, mas tem menos poder \citep{tangara_eficacia}.
+  \item O teste de mudança de dependência só separa marginais de interação quando o conjunto $S$ contém todos
+        os vizinhos do par e cada período é homogêneo; arestas omitidas pelo grafo estimado e divisões fora do
+        ponto de mudança podem fazer uma mudança de marginais parecer mudança de interação.
+  \item O teste de modularidade tem pouco poder em grafos pequenos, como os de 10 a 20 variáveis.
+  \item Os testes por aresta na mesma amostra que selecionou o grafo são otimistas; use \code{split=True}.
+  \item Nas aves, a taxonomia é usada como aproximação da filogenia.
+\end{itemize}
+
+\subsection{Próximos passos}
+
+\begin{enumerate}
+  \item Permutações e contrastes estruturados pela filogenia (árvore de consenso do BirdTree) para os testes nas
+        aves.
+  \item Uma opção \code{adjust\_for=} que remova fatores de confusão de forma padronizada e calibrada.
+  \item Comparação com modelos gráficos gaussianos (lasso gráfico, \emph{nonparanormal}) nos dados não
+        discretizados.
+  \item A interação ao longo do tempo, $\lambda(t)$, em janelas móveis com faixas de bootstrap, e a localização do
+        ponto de mudança da interação antes do teste.
+  \item Bootstrap por pesos num único cálculo de tabelas (estimativa de 5 a 20 vezes mais rápido) e um núcleo
+        opcional em \pkg{numba}.
+  \item Rótulos dos estados em todas as tabelas e gráficos, exportação dos relatórios e um tutorial ``a
+        dependência mudou?'' com dados datados.
+  \item Dados de comércio bilateral (por exemplo, BACI/CEPII) para comparar o grafo cambial com a rede de
+        comércio, como sugerido na proposta original.
+\end{enumerate}
+
+\section{Conclusão}
+
+O \pkg{tangara} 0.5 implementa a estimação de grafos de campos aleatórios de Markov discretos com as
+garantias teóricas de \citet{leonardi2023psi}. Em volta do estimador, oferece o ciclo completo de uma análise:
+preparação, diagnóstico, ajuste, validação, testes de interação e de mudança, comunidades e comparação com
+estruturas externas, agora em paralelo e com barras de progresso. As saídas
+são padronizadas e interpretadas automaticamente, com notas geradas a partir dos resultados. Os estudos de
+simulação mostram que os estimadores convergem, que os testes de mudança mantêm o nível sob a hipótese nula e
+têm alto poder, e que a subamostragem em blocos dá uma medida de estabilidade próxima da variabilidade real. O
+primeiro conselho de revisores identificou 28 problemas (23 corrigidos, 4 mitigados, 1 documentado); o segundo,
+24 (19 corrigidos, 3 documentados e 2 abertos de baixa gravidade), entre eles um viés que fazia todas as
+interações das aves parecerem diferentes entre os clados. A lição mais importante veio da aplicação ao câmbio: um resultado aparentemente
+claro desapareceu quando o desenho do teste foi corrigido. É esse tipo de verificação que o pacote procura
+tornar rotineiro.

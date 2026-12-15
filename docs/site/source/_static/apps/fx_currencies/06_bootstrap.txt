@@ -1,0 +1,52 @@
+[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+==============================================================================
+ tangara | Graph bootstrap (Jaccard concordance)
+ re-estimate the graph on resampled data and compare with the full-data
+ graph
+==============================================================================
+ scheme .................. block subsampling (half the blocks, no replacement)
+ block size .............. 2.0
+ replicates .............. 100
+------------------------------------------------------------------------------
+ Concordance
+------------------------------------------------------------------------------
+ mean Jaccard ............ 0.460  (95% interval 0.300 - 0.688, MC se 0.011)
+ reference edges found ... 57.2% on average (missed edges lower Jaccard)
+ extra edges ............. 3.70 per replicate on average (added edges lower
+                           Jaccard)
+ replicates = reference .. 0.0%
+ stable graph (>= 60%) ... Jaccard 0.467 with the reference
+------------------------------------------------------------------------------
+ Edge support (proportion of replicates containing the edge)
+------------------------------------------------------------------------------
+   u    v    support  in reference
+   ---  ---  -------  ------------
+   EUR  DKK    1.000  yes
+   SEK  NOK    1.000  yes
+   AUD  NZD    1.000  yes
+   EUR  CHF    0.920  yes
+   MXN  BRL    0.920  yes
+   SEK  DKK    0.890  yes
+   JPY  CAD    0.750  no
+   GBP  BRL    0.630  yes
+   EUR  KRW    0.480  no
+   CHF  MXN    0.430  no
+   MXN  ZAR    0.420  yes
+   CHF  JPY    0.410  yes
+   NOK  INR    0.410  no
+   NOK  JPY    0.410  yes
+   KRW  SGD    0.340  yes
+   KRW  INR    0.250  no
+   CHF  ZAR    0.190  no
+   AUD  CAD    0.170  no
+   GBP  MXN    0.150  no
+   GBP  INR    0.140  no
+   ... 8 more rows (see the DataFrame attribute for the full table)
+ > Reading: Jaccard = shared edges / edges in either graph (1 = identical).
+   Here half of the blocks of consecutive rows were drawn without
+   replacement (no duplicated rows; each replicate has half the data, so
+   weak edges may be missed). Concordance is low: individual edges should
+   be treated with caution. A low Jaccard can come from missed reference
+   edges or from extra edges; the two lines above separate them. Edges with
+   support >= 60% form the stable graph (stability selection).
+==============================================================================

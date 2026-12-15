@@ -1,0 +1,53 @@
+======================================================================================
+ tangara | Graph structure
+ centralities, key nodes, bridges and motifs of the estimated Markov graph
+======================================================================================
+ nodes / edges ........... 12 / 15 (density 0.227)
+ components .............. 1 (largest 12 nodes, 0 isolated)
+ diameter / mean path .... 7 / 3.06 (largest component)
+ transitivity ............ 0.250  (random graphs, same degrees: 0.109)
+ small-world ratios ...... C/C_null = 2.30, L/L_null = 1.21
+ degree assortativity .... -0.111
+--------------------------------------------------------------------------------------
+ Key nodes (best mean rank of degree, strength and betweenness)
+--------------------------------------------------------------------------------------
+   node    degree  strength  betweenness  clustering  articulation  P(key)  degree 90%
+   ------  ------  --------  -----------  ----------  ------------  ------  ----------
+   Gil          3    1237.3        0.561        0.00  yes             0.88  [3, 3]
+   Carla        3    1095.6        0.327        0.33  yes             0.12  [3, 3]
+   Fabio        3    1018.1        0.545        0.33  yes             0.82  [3, 3]
+   Julia        3    1024.1        0.297        0.00  no              0.06  [3, 3]
+   Davi         3     972.1        0.436        0.33  yes             0.90  [3, 4]
+   Igor         3    1002.2        0.133        0.00  no              0.02  [3, 3]
+   Helena       2     851.1        0.106        0.00  no              0.10  [2, 3]
+   Kaio         2     715.7        0.052        0.00  no              0.04  [2, 3]
+   Lara         2     697.0        0.015        0.00  no              0.02  [2, 2]
+   Ana          2     653.9        0.000        1.00  no              0.02  [2, 3]
+ articulation points ..... Carla, Davi, Fabio, Gil
+--------------------------------------------------------------------------------------
+ Bridges (edges whose removal disconnects the graph)
+--------------------------------------------------------------------------------------
+   u      v     strength  edge betweenness  P(present)  P(bridge)
+   -----  ----  --------  ----------------  ----------  ---------
+   Fabio  Gil      382.9             0.545       1.000      0.780
+   Carla  Davi     355.3             0.409       1.000      0.860
+--------------------------------------------------------------------------------------
+ Motifs vs 200 degree-preserving random graphs
+--------------------------------------------------------------------------------------
+   motif        observed  null mean  null sd      z  boot 90%  p-value
+   -----------  --------  ---------  -------  -----  --------  -------  
+   triangles           2        0.9      0.9   1.21  [2, 2]    0.428
+   open triads        18       21.4      2.8  -1.21  [18, 23]  0.428
+   3-stars             6        6.0      0.0   0.00  [6, 10]   1.000
+   4-cycles            2        1.0      0.9   1.18  [2, 3]    0.507
+   4-cliques           0        0.0      0.0   0.00  [0, 0]    1.000
+ > Reading: in a Markov graph the neighbours of a node are its Markov
+   blanket: degree is the number of variables a node depends on directly,
+   betweenness how much of the dependence between other variables runs
+   through it, and an articulation point separates the graph (the parts are
+   conditionally independent given it). Motif z-scores compare the graph
+   with random graphs that have the same degrees: z > 2 for triangles means
+   dependence organised in tight groups beyond what the degrees imply.
+   P(key) is the share of 50 bootstrap graphs in which the node is among
+   the 3 key nodes; P(bridge) the share in which the edge is a bridge.
+======================================================================================

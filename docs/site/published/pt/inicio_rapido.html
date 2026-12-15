@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Tour de cinco minutos &#8212; tangara 0.6.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../static/custom.css?v=59b2c633" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../static/documentation_options.js?v=3437f9b5"></script>
+    <script src="../static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"R": "\\mathbb{R}", "P": "\\mathbb{P}", "E": "\\mathbb{E}", "ind": "\\mathbf{1}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pt/inicio_rapido';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Guia do usuário" href="guia/index.html" />
+    <link rel="prev" title="Instalação" href="instalacao.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.6.1" />
+  
+    
+    <script src="../static/searchtools.js"></script>
+    <script src="../static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">tangara 0.6.1</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../en/index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../en/index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="instalacao.html">Instalação</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Tour de cinco minutos</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="guia/index.html">Guia do usuário</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="guia/formatacao.html">Formato dos dados</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/dados.html">Codificação e discretização</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/temporal.html">Dependência serial e mistura</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/grafos.html">Estimação do grafo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/ajuste.html">Ajuste por covariáveis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/validacao.html">Validação do grafo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/mudanca.html">Mudança do grafo ao longo do tempo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/interacao.html">Interação de uma aresta e mudança de dependência</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/comunidades.html">Comunidades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/estrutura.html">Estrutura do grafo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/unidades.html">Grafos entre unidades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/saidas.html">Relatórios, figuras e exportação</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/exemplos.html">Exemplos e tutorial: a dependência mudou?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/faltantes.html">Extra: posso usar isso para dados faltantes?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/desempenho.html">Desempenho e cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/componentes.html">Componentes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/cuidados.html">Cuidados e limitações</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="metodos.html">Métodos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="aplicacoes.html">Aplicações com dados públicos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="teoria.html">Teoria</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossario.html">Glossário</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mudancas.html">Novidades da 0.6.1</a></li>
+
+
+
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">tangara — documentação em português</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Tour de cinco minutos</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="tour-de-cinco-minutos">
+<h1>Tour de cinco minutos<a class="headerlink" href="#tour-de-cinco-minutos" title="Link to this heading">#</a></h1>
+<p>Os dados são uma tabela: <strong>linhas são observações</strong> (instantes de tempo ou unidades independentes)
+e <strong>colunas são variáveis discretas</strong> codificadas como inteiros <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">...</span></code>. Variáveis contínuas
+são discretizadas antes (<code class="docutils literal notranslate"><span class="pre">tg.discretize</span></code>, tercis com <code class="docutils literal notranslate"><span class="pre">pandas.qcut</span></code>, …).</p>
+<p>Usamos o exemplo embutido de rede social: a opinião binária de 12 pessoas ao longo de 3000
+instantes, simulada a partir de um grafo conhecido para que possamos conferir as respostas.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">tangara</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">load_example</span><span class="p">(</span><span class="s2">"social"</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">X</span>                      <span class="c1"># DataFrame 3000 x 12, valores 0/1</span>
+</pre></div>
+</div>
+<section id="existe-dependencia-temporal">
+<h2>1. Existe dependência temporal?<a class="headerlink" href="#existe-dependencia-temporal" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">temporal</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">analyze_temporal</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">temporal</span><span class="p">)</span>                 <span class="c1"># relatório formatado</span>
+<span class="n">temporal</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>                 <span class="c1"># visão geral de todas as variáveis</span>
+<span class="n">temporal</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">variable</span><span class="o">=</span><span class="s2">"Ana"</span><span class="p">)</span>   <span class="c1"># detalhe em seis painéis de uma variável</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>==============================================================================
+ tangara | Temporal analysis
+ serial dependence (ACF, Ljung-Box), block length and psi-mixing, per
+ variable
+==============================================================================
+ observations (n) ........ 3000
+ variables (p) ........... 12
+ dependent (LB p&lt;.05) .... 12 of 12 (codes or |x|)
+ median lag-1 ACF ........ 0.867
+ median PW block ......... 75.0
+ psi decays (marginal) ... 11 of 12 variables
+------------------------------------------------------------------------------
+ Per-variable tests (Ljung-Box at lag 20)
+------------------------------------------------------------------------------
+   variable  ACF(1)  LB p     LB |x| p  block  verdict
+   --------  ------  -------  --------  -----  ---------
+   Ana        0.863  &lt; 0.001  -          67.3  dependent
+   Bruno      0.866  &lt; 0.001  -          64.1  dependent
+   Carla      0.873  &lt; 0.001  -          72.4  dependent
+   Davi       0.882  &lt; 0.001  -          63.8  dependent
+   Elisa      0.867  &lt; 0.001  -          85.7  dependent
+   Fabio      0.881  &lt; 0.001  -          76.2  dependent
+   Gil        0.869  &lt; 0.001  -          75.8  dependent
+   Helena     0.844  &lt; 0.001  -          85.0  dependent
+   Igor       0.879  &lt; 0.001  -          82.8  dependent
+   Julia      0.866  &lt; 0.001  -          82.0  dependent
+   Kaio       0.841  &lt; 0.001  -          74.2  dependent
+   Lara       0.826  &lt; 0.001  -          48.0  dependent
+ &gt; Reading: ACF(1) is the lag-1 autocorrelation. LB p is the Ljung-Box
+   p-value of the codes (small = serial dependence); 'LB |x| p' is the same
+   test on the distance of the code from its median, which detects
+   volatility clustering (calm and turbulent periods). 'block' is the
+   Politis-White block length used by the graph bootstrap (the edge and
+   interaction tests use the larger, conservative rule of
+   tg.block_lengths(X)). 'psi decays' counts variables whose marginal psi-
+   mixing coefficient psi(l) decays with the lag: no evidence against the
+   mixing condition of Leonardi &amp; Severino (2023), though not a proof of it
+   (the condition is about the joint process). report(details=True) adds
+   the runs test, Markov order, psi-mixing fit and the joint chain.
+==============================================================================
+</pre></div>
+</div>
+<p><img alt="visão geral" src="../images/temporal_social_overview.png" /></p>
+<p><img alt="detalhe" src="../images/temporal_social_Ana.png" /></p>
+<p><strong>Como ler.</strong> Todas as séries são fortemente autocorrelacionadas (ACF no lag 1 em torno de 0,87,
+Ljung–Box com p &lt; 0,001) e se comportam como cadeias de Markov de ordem 1. Os coeficientes de
+<span class="math notranslate nohighlight">\(\psi\)</span>-mixing decaem geometricamente (<span class="math notranslate nohighlight">\(\rho \approx 0{,}9\)</span>): não há evidência contra a condição de
+mistura sob a qual o estimador global é consistente (a checagem é marginal: apoia, mas não prova, a condição). O tamanho de bloco de Politis–White (cerca de 75) é o que o bootstrap em
+blocos e os testes de permutação em blocos vão usar.</p>
+</section>
+<section id="estimar-o-grafo">
+<h2>2. Estimar o grafo<a class="headerlink" href="#estimar-o-grafo" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">fit_graph</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">tune</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+<span class="n">result</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">true_adjacency</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">adjacency</span><span class="p">)</span>
+<span class="n">result</span><span class="o">.</span><span class="n">plot_tuning</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>==============================================================================
+ tangara | Graph estimate
+ global penalised pseudo-likelihood (Leonardi &amp; Severino, 2023); parameter c
+==============================================================================
+ method .................. global
+ parameters .............. c = 0.5, max_degree = 4
+ observations (n) ........ 3000
+ variables (p) ........... 12
+ states per variable ..... Ana:2, Bruno:2, Carla:2, Davi:2, Elisa:2, Fabio:2,
+                           Gil:2, Helena:2, Igor:2, Julia:2, Kaio:2, Lara:2
+ edges ................... 15
+ density ................. 0.227
+ degree .................. mean 2.50, max 3
+------------------------------------------------------------------------------
+ Tuning of c by cross-validation (pseudo_loglik_mean)
+------------------------------------------------------------------------------
+   value  pseudo_loglik_mean  n_edges_mean  chosen
+   -----  ------------------  ------------  ------
+   0.100              -6.205        30.400
+   0.250              -6.071        21.200
+   0.500              -5.884        15.200  &lt;--
+   1.000              -5.901        14.400
+   2.000              -5.953        13.600
+   4.000              -6.235        11.000
+ chosen c ................ 0.500
+------------------------------------------------------------------------------
+ Edge list (strongest first)
+------------------------------------------------------------------------------
+   u       v       LL drop  CMI (nats)  assoc.  sign
+   ------  ------  -------  ----------  ------  ----
+   Gil     Julia     464.2      0.0774  +0.357  +
+   Helena  Igor      460.9      0.0768  +0.389  +
+   Ana     Carla     392.6      0.0654  +0.383  +
+   Gil     Helena    390.2      0.0650  +0.303  +
+   Fabio   Gil       382.9      0.0638  +0.266  +
+   Kaio    Lara      377.3      0.0629  +0.355  +
+   Carla   Davi      355.3      0.0592  +0.265  +
+   Bruno   Carla     347.7      0.0579  +0.347  +
+   Julia   Kaio      338.4      0.0564  +0.319  +
+   Elisa   Fabio     336.1      0.0560  +0.322  +
+   Igor    Lara      319.8      0.0533  +0.314  +
+   Davi    Elisa     317.8      0.0530  +0.318  +
+   Davi    Fabio     299.0      0.0498  +0.256  +
+   Ana     Bruno     261.3      0.0436  +0.315  +
+   Igor    Julia     221.5      0.0369  +0.273  +
+ &gt; Reading: an edge u - v means that u and v are dependent given all the
+   other variables (conditional dependence). 'LL drop' = loss in pseudo-
+   log-likelihood when the edge is removed: how much the data support the
+   edge (it grows with n). 'CMI' = conditional mutual information per
+   observation, an effect size comparable across data sets. 'assoc.' =
+   conditional rank correlation of the codes (+ the two tend to be high
+   together, - one high when the other is low; only meaningful for ordered
+   codes). For the full conditional probabilities use
+   result.conditional_table(variable).
+==============================================================================
+</pre></div>
+</div>
+<p><img alt="grafo" src="../images/graph_social.png" /></p>
+<p><img alt="ajuste" src="../images/graph_social_tuning.png" /></p>
+<p><strong>Como ler.</strong> A constante de penalização <span class="math notranslate nohighlight">\(c\)</span> foi escolhida por validação cruzada temporal
+(pseudo-log-verossimilhança fora da amostra; a regra de um erro-padrão também está disponível).
+As 15 arestas estimadas são exatamente as 15 verdadeiras (azul na figura; uma aresta falsa
+apareceria tracejada em laranja e uma perdida pontilhada em cinza).</p>
+</section>
+<section id="o-grafo-e-confiavel">
+<h2>3. O grafo é confiável?<a class="headerlink" href="#o-grafo-e-confiavel" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">boot</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">bootstrap</span><span class="p">(</span><span class="n">n_boot</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>   <span class="c1"># subamostragem em blocos</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">boot</span><span class="p">);</span> <span class="n">boot</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">tests</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">test_edges</span><span class="p">(</span><span class="n">n_perm</span><span class="o">=</span><span class="mi">999</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># permutação em blocos por aresta</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tests</span><span class="p">);</span> <span class="n">tests</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">conv</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">convergence_curve</span><span class="p">(</span><span class="n">n_rep</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># Jaccard vs tamanho da amostra</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">conv</span><span class="p">);</span> <span class="n">conv</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>==============================================================================
+ tangara | Graph bootstrap (Jaccard concordance)
+ re-estimate the graph on resampled data and compare with the full-data
+ graph
+==============================================================================
+ scheme .................. block subsampling (half the blocks, no replacement)
+ block size .............. 75.0
+ replicates .............. 100
+------------------------------------------------------------------------------
+ Concordance
+------------------------------------------------------------------------------
+ mean Jaccard ............ 0.979  (95% interval 0.909 - 1.000, MC se 0.003)
+ reference edges found ... 100.0% on average (missed edges lower Jaccard)
+ extra edges ............. 0.34 per replicate on average (added edges lower
+                           Jaccard)
+ replicates = reference .. 69.0%
+ stable graph (&gt;= 60%) ... Jaccard 1.000 with the reference
+------------------------------------------------------------------------------
+ Edge support (proportion of replicates containing the edge)
+------------------------------------------------------------------------------
+   u       v       support  in reference
+   ------  ------  -------  ------------
+   Ana     Bruno     1.000  yes
+   Ana     Carla     1.000  yes
+   Bruno   Carla     1.000  yes
+   Davi    Elisa     1.000  yes
+   Carla   Davi      1.000  yes
+   Davi    Fabio     1.000  yes
+   Elisa   Fabio     1.000  yes
+   Gil     Helena    1.000  yes
+   Fabio   Gil       1.000  yes
+   Igor    Julia     1.000  yes
+   Igor    Lara      1.000  yes
+   Gil     Julia     1.000  yes
+   Helena  Igor      1.000  yes
+   Julia   Kaio      1.000  yes
+   Kaio    Lara      1.000  yes
+   Ana     Elisa     0.080  no
+   Bruno   Julia     0.060  no
+ &gt; Reading: Jaccard = shared edges / edges in either graph (1 = identical).
+   Here half of the blocks of consecutive rows were drawn without
+   replacement (no duplicated rows; each replicate has half the data, so
+   weak edges may be missed). Concordance is high. A low Jaccard can come
+   from missed reference edges or from extra edges; the two lines above
+   separate them. Edges with support &gt;= 60% form the stable graph
+   (stability selection).
+==============================================================================
+</pre></div>
+</div>
+<p><img alt="bootstrap" src="../images/bootstrap_social.png" /></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>==============================================================================
+ tangara | Edge permutation tests
+ H0: u and v are independent given the neighbours of v (each edge tested in
+ both directions)
+==============================================================================
+ method .................. block_conditional
+ edges selected on ....... same data
+ block size .............. 98
+ permutations ............ 999
+ smallest p possible ..... 0.002
+ significant (BH 5%) ..... 15 of 15 pairs
+------------------------------------------------------------------------------
+ Tests (sorted by p-value)
+------------------------------------------------------------------------------
+   u       v          CMI  p-value    BH q
+   ------  ------  ------  ---------  -----  --
+   Ana     Bruno   0.0436  &lt;= 0.0020  0.002  **
+   Ana     Carla   0.0686  &lt;= 0.0020  0.002  **
+   Bruno   Carla   0.0635  &lt;= 0.0020  0.002  **
+   Carla   Davi    0.0637  &lt;= 0.0020  0.002  **
+   Davi    Elisa   0.0542  &lt;= 0.0020  0.002  **
+   Davi    Fabio   0.0509  &lt;= 0.0020  0.002  **
+   Elisa   Fabio   0.0615  &lt;= 0.0020  0.002  **
+   Fabio   Gil     0.0648  &lt;= 0.0020  0.002  **
+   Gil     Helena  0.0769  &lt;= 0.0020  0.002  **
+   Gil     Julia   0.0803  &lt;= 0.0020  0.002  **
+   Helena  Igor    0.0799  &lt;= 0.0020  0.002  **
+   Igor    Julia   0.0397  &lt;= 0.0020  0.002  **
+   Igor    Lara    0.0590  &lt;= 0.0020  0.002  **
+   Julia   Kaio    0.0636  &lt;= 0.0020  0.002  **
+   Kaio    Lara    0.0655  &lt;= 0.0020  0.002  **
+ Signif. codes (BH q): *** 0.001  ** 0.01  * 0.05  . 0.1
+ &gt; Reading: CMI is the conditional mutual information (nats) between u and
+   v given the other neighbours (the larger of the two directions); the
+   test permutes u within strata of the neighbours in blocks of consecutive
+   rows (keeps the time dependence), and takes twice the smaller of the two
+   directional p-values (Bonferroni). BH q controls the false discovery
+   rate (report(details=True) adds both directions and Holm). These edges
+   were selected on the same data, so the tests are optimistic (post-
+   selection): use test_edges(split=True) to select on one half and test on
+   the other.
+==============================================================================
+</pre></div>
+</div>
+</section>
+<section id="todo-resultado-imprime-do-mesmo-jeito">
+<h2>4. Todo resultado imprime do mesmo jeito<a class="headerlink" href="#todo-resultado-imprime-do-mesmo-jeito" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>chamada</p></th>
+<th class="head"><p>o que você recebe</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">print(result)</span></code></p></td>
+<td><p>o relatório formatado (linhas <code class="docutils literal notranslate"><span class="pre">====</span></code>, tabelas alinhadas, nota <em>Reading</em>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">result.report()</span></code></p></td>
+<td><p>imprime o relatório e o devolve como texto</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">result.report(plot=True)</span></code></p></td>
+<td><p>imprime o relatório e devolve <code class="docutils literal notranslate"><span class="pre">(texto,</span> <span class="pre">figura)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">result.report(show=False)</span></code></p></td>
+<td><p>só devolve o texto (para arquivos, logs, e-mails)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">result.plot()</span></code></p></td>
+<td><p>só a figura</p></td>
+</tr>
+<tr class="row-odd"><td><p>atributos (<code class="docutils literal notranslate"><span class="pre">result.edges</span></code>, <code class="docutils literal notranslate"><span class="pre">boot.edge_frequency</span></code>, <code class="docutils literal notranslate"><span class="pre">tests.table</span></code>, …)</p></td>
+<td><p>os números como DataFrames</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Os relatórios impressos estão em inglês (como em scikit-learn e statsmodels); esta documentação
+explica cada campo em português.</p>
+<p>Próximo passo: o <a class="reference internal" href="guia/index.html"><span class="doc">guia do usuário</span></a>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="instalacao.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Instalação</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="guia/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Guia do usuário</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#existe-dependencia-temporal">1. Existe dependência temporal?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estimar-o-grafo">2. Estimar o grafo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#o-grafo-e-confiavel">3. O grafo é confiável?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#todo-resultado-imprime-do-mesmo-jeito">4. Todo resultado imprime do mesmo jeito</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Marcos Salvador.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage{mrfstyle}
+\renewcommand{\mrfshorttitle}{tangara 0.4 · eficácia e revisão}
+\input{gen/numbers.tex}
+\input{gen/eficacia_text.tex}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{1.2cm}
+\noindent{\sffamily\small\color{mrfgray} RELATÓRIO COMPLEMENTAR \hfill Versão 0.4.0 \quad\today}\par
+\vspace{0.4cm}\noindent\color{mrfblue}\rule{\linewidth}{1.4pt}\color{black}\par
+\vspace{1.2cm}
+{\sffamily\bfseries\fontsize{24}{29}\selectfont tangara 0.4: eficácia, convergência e revisão independente\par}
+\vspace{1.4cm}
+{\large\bfseries Marcos Salvador}\par
+{\small Instituto de Matemática e Estatística, Universidade de São Paulo\par}
+\vspace{1.2cm}
+\begin{tcolorbox}[enhanced,colback=boxblue,colframe=mrfblue,boxrule=0.6pt,arc=2pt,left=10pt,right=10pt,top=8pt,bottom=8pt,fontupper=\small]
+\textbf{\sffamily Resumo.} Este relatório verifica por simulação cada método do \pkg{tangara}:
+\begin{itemize}
+  \item recuperação do grafo em função de $n$;
+  \item escolha da penalização por validação cruzada;
+  \item calibração e poder dos testes por aresta e dos testes de mudança, inclusive com janelas dependentes;
+  \item comparação entre esquemas de bootstrap e amostras novas do mesmo modelo;
+  \item recuperação de grupos por grafos entre unidades;
+  \item convergência de Monte Carlo.
+\end{itemize}
+Também documenta a revisão por um conselho de quatro revisores independentes e uma revisão cruzada anônima,
+no formato do \emph{llm-council}, e o que foi corrigido em consequência.
+\end{tcolorbox}
+\vfill
+\end{titlepage}
+{\small\tableofcontents}
+\newpage
+\input{eficacia_corpo.tex}
+\bibliography{referencias}
+\end{document}

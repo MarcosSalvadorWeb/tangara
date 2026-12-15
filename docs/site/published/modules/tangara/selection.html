@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tangara.selection &#8212; tangara 0.6.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../static/custom.css?v=59b2c633" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../static/documentation_options.js?v=3437f9b5"></script>
+    <script src="../../static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'modules/tangara/selection';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.6.1" />
+  
+    
+    <script src="../../static/searchtools.js"></script>
+    <script src="../../static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">tangara 0.6.1</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../en/index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../en/index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">tangara.selection</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for tangara.selection</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Neighbourhood selection by penalised conditional likelihood.</span>
+
+<span class="sd">For a target ``y`` and candidate variables ``x_1, ..., x_p`` the selector looks</span>
+<span class="sd">for the neighbourhood ``W`` maximising::</span>
+
+<span class="sd">    score(W) = LL(W) - c0 * pen(n_params(W), n)</span>
+
+<span class="sd">where ``LL(W)`` is the conditional log-likelihood of the empirical model</span>
+<span class="sd">``P(y | x_W)``, computed either on the whole training set</span>
+<span class="sd">(``criterion="penalized_likelihood"``, as in the IC) or out-of-sample with a</span>
+<span class="sd">temporal cross-validation (``criterion="cv"``).</span>
+
+<span class="sd">Key implementation detail: for a fixed model size the penalty is constant, so</span>
+<span class="sd">the best neighbourhood of each size does not depend on ``c0``. The selector</span>
+<span class="sd">stores this *path* (``path_``) and any ``c0`` can then be applied instantly</span>
+<span class="sd">with :func:`select_from_path` — this is what makes :class:`~tangara.MRFSearchCV`</span>
+<span class="sd">cheap.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">joblib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel</span><span class="p">,</span> <span class="n">delayed</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._core</span><span class="w"> </span><span class="kn">import</span> <span class="n">neighborhood_log_likelihoods</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._parallel</span><span class="w"> </span><span class="kn">import</span> <span class="n">default_rng</span> <span class="k">as</span> <span class="n">_default_rng</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">LRUCache</span><span class="p">,</span> <span class="n">cache_enabled</span><span class="p">,</span> <span class="n">data_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThresholdLike</span><span class="p">,</span> <span class="n">_EmpiricalConditionalBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.penalties</span><span class="w"> </span><span class="kn">import</span> <span class="n">PenaltyLike</span><span class="p">,</span> <span class="n">get_penalty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.screening</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScreeningLike</span><span class="p">,</span> <span class="n">screen_features</span>
+
+<span class="c1"># The path (best neighbourhood of each size) does not depend on the penalty constant c0, so fits</span>
+<span class="c1"># on the same data with different c0 (tuning, the global estimator's start) share it.</span>
+<span class="n">_PATH_CACHE</span> <span class="o">=</span> <span class="n">LRUCache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">256</span><span class="p">)</span>
+
+
+<span class="c1"># --------------------------------------------------------------------------</span>
+<span class="c1"># path computation</span>
+<span class="c1"># --------------------------------------------------------------------------</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_chunks</span><span class="p">(</span><span class="n">seq</span><span class="p">:</span> <span class="n">List</span><span class="p">,</span> <span class="n">n_chunks</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">n_chunks</span> <span class="o">&lt;=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n_chunks</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">seq</span><span class="p">]</span>
+    <span class="n">size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span> <span class="o">/</span> <span class="n">n_chunks</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">seq</span><span class="p">[</span><span class="n">i</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="n">size</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="p">),</span> <span class="n">size</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_score_combos</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">combos</span><span class="p">,</span> <span class="n">n_states</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">splits</span><span class="p">,</span> <span class="n">n_jobs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Objective for each combo.</span>
+
+<span class="sd">    Returns ``(objective, objective_std)``; with ``splits=None`` the objective</span>
+<span class="sd">    is the in-sample log-likelihood, otherwise the mean held-out</span>
+<span class="sd">    log-likelihood across folds.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">chunk</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">splits</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ll</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">neighborhood_log_likelihoods</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">chunk</span><span class="p">,</span> <span class="n">n_states</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">,</span> <span class="n">alpha</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">ll</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">ll</span><span class="p">)</span>
+        <span class="n">per_fold</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">tr</span><span class="p">,</span> <span class="n">va</span> <span class="ow">in</span> <span class="n">splits</span><span class="p">:</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">ll_va</span> <span class="o">=</span> <span class="n">neighborhood_log_likelihoods</span><span class="p">(</span>
+                <span class="n">X</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span> <span class="n">chunk</span><span class="p">,</span> <span class="n">n_states</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">X_eval</span><span class="o">=</span><span class="n">X</span><span class="p">[</span><span class="n">va</span><span class="p">],</span> <span class="n">y_eval</span><span class="o">=</span><span class="n">y</span><span class="p">[</span><span class="n">va</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="n">per_fold</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ll_va</span><span class="p">)</span>
+        <span class="n">per_fold</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">per_fold</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">per_fold</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">per_fold</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+    <span class="n">parts</span> <span class="o">=</span> <span class="n">_chunks</span><span class="p">(</span><span class="n">combos</span><span class="p">,</span> <span class="n">n_jobs</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="p">[</span><span class="n">run</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">Parallel</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=</span><span class="n">n_jobs</span><span class="p">)(</span><span class="n">delayed</span><span class="p">(</span><span class="n">run</span><span class="p">)(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">res</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">res</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_path</span><span class="p">(</span>
+    <span class="n">X</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">candidates</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+    <span class="n">n_states</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">n_classes</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">k_min</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">k_max</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">penalty</span><span class="p">:</span> <span class="n">PenaltyLike</span> <span class="o">=</span> <span class="s2">"log"</span><span class="p">,</span>
+    <span class="n">search</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"exhaustive"</span><span class="p">,</span>
+    <span class="n">splits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">anneal_params</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Best neighbourhood for each model size.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    X, y : integer-coded arrays</span>
+<span class="sd">    candidates : column indices, in enumeration order</span>
+<span class="sd">    splits : list of (train_idx, val_idx), optional</span>
+<span class="sd">        When given, the objective is the mean held-out log-likelihood.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    DataFrame with one row per ``(k, n_params)`` and columns ``k``,</span>
+<span class="sd">    ``neighbors``, ``n_params``, ``objective``, ``objective_std`` and</span>
+<span class="sd">    ``pen_base`` (the penalty for ``c0 = 1``; averaged over folds for CV).</span>
+<span class="sd">    """</span>
+    <span class="n">cacheable</span> <span class="o">=</span> <span class="n">cache_enabled</span><span class="p">()</span> <span class="ow">and</span> <span class="n">splits</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">penalty</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">search</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"exhaustive"</span><span class="p">,</span>
+                                                                                               <span class="s2">"forward"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cacheable</span><span class="p">:</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">data_key</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">n_states</span><span class="p">)),</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">),</span>
+               <span class="nb">int</span><span class="p">(</span><span class="n">n_classes</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">k_min</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">k_max</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="p">),</span> <span class="n">penalty</span><span class="p">,</span> <span class="n">search</span><span class="p">)</span>
+        <span class="n">hit</span> <span class="o">=</span> <span class="n">_PATH_CACHE</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">hit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">hit</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">_compute_path</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="n">n_states</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">,</span> <span class="n">k_min</span><span class="o">=</span><span class="n">k_min</span><span class="p">,</span> <span class="n">k_max</span><span class="o">=</span><span class="n">k_max</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+                         <span class="n">penalty</span><span class="o">=</span><span class="n">penalty</span><span class="p">,</span> <span class="n">search</span><span class="o">=</span><span class="n">search</span><span class="p">,</span> <span class="n">splits</span><span class="o">=</span><span class="n">splits</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=</span><span class="n">n_jobs</span><span class="p">,</span>
+                         <span class="n">anneal_params</span><span class="o">=</span><span class="n">anneal_params</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">random_state</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cacheable</span><span class="p">:</span>
+        <span class="n">_PATH_CACHE</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">path</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_compute_path</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="n">n_states</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">k_min</span><span class="p">,</span> <span class="n">k_max</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">penalty</span><span class="p">,</span> <span class="n">search</span><span class="p">,</span> <span class="n">splits</span><span class="p">,</span> <span class="n">n_jobs</span><span class="p">,</span>
+                  <span class="n">anneal_params</span><span class="p">,</span> <span class="n">random_state</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+    <span class="n">pen</span> <span class="o">=</span> <span class="n">get_penalty</span><span class="p">(</span><span class="n">penalty</span><span class="p">)</span>
+    <span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">]</span>
+    <span class="n">k_max</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">k_max</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">k_min</span> <span class="o">&gt;</span> <span class="n">k_max</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"k_min=</span><span class="si">{</span><span class="n">k_min</span><span class="si">}</span><span class="s2"> is larger than the number of usable candidates (</span><span class="si">{</span><span class="n">k_max</span><span class="si">}</span><span class="s2">)."</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">splits</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">n_list</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">splits</span> <span class="o">=</span> <span class="p">[(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">tr</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">va</span><span class="p">))</span> <span class="k">for</span> <span class="n">tr</span><span class="p">,</span> <span class="n">va</span> <span class="ow">in</span> <span class="n">splits</span><span class="p">]</span>
+        <span class="n">n_list</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span> <span class="k">for</span> <span class="n">tr</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">splits</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">pen_base</span><span class="p">(</span><span class="n">n_params</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">pen</span><span class="p">(</span><span class="n">n_params</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">n_list</span><span class="p">]))</span>
+
+    <span class="n">rows</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_rows</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">combos</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">obj_sd</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">params</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">n_classes</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">params</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">n_states</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">combos</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">n_classes</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">params</span><span class="p">):</span>
+            <span class="n">idx_p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">params</span> <span class="o">==</span> <span class="n">p</span><span class="p">)</span>
+            <span class="n">best</span> <span class="o">=</span> <span class="n">idx_p</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">obj</span><span class="p">[</span><span class="n">idx_p</span><span class="p">]))]</span>  <span class="c1"># first maximum -&gt; ties keep order</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"k"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="p">),</span>
+                    <span class="s2">"neighbors"</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">combos</span><span class="p">[</span><span class="n">best</span><span class="p">]),</span>
+                    <span class="s2">"n_params"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="p">),</span>
+                    <span class="s2">"objective"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">obj</span><span class="p">[</span><span class="n">best</span><span class="p">]),</span>
+                    <span class="s2">"objective_std"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">obj_sd</span><span class="p">[</span><span class="n">best</span><span class="p">]),</span>
+                    <span class="s2">"pen_base"</span><span class="p">:</span> <span class="n">pen_base</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="p">)),</span>
+                    <span class="s2">"n_evaluated"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">combos</span><span class="p">)),</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">search</span> <span class="o">==</span> <span class="s2">"exhaustive"</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k_min</span><span class="p">,</span> <span class="n">k_max</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">combos</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">combinations</span><span class="p">(</span><span class="n">candidates</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+            <span class="n">obj</span><span class="p">,</span> <span class="n">sd</span> <span class="o">=</span> <span class="n">_score_combos</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">combos</span><span class="p">,</span> <span class="n">n_states</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">splits</span><span class="p">,</span> <span class="n">n_jobs</span><span class="p">)</span>
+            <span class="n">add_rows</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">combos</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">sd</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">search</span> <span class="o">==</span> <span class="s2">"forward"</span><span class="p">:</span>
+        <span class="n">current</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">()</span>
+        <span class="k">if</span> <span class="n">k_min</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">obj</span><span class="p">,</span> <span class="n">sd</span> <span class="o">=</span> <span class="n">_score_combos</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="p">[()],</span> <span class="n">n_states</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">splits</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">add_rows</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">[()],</span> <span class="n">obj</span><span class="p">,</span> <span class="n">sd</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k_max</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">remaining</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">candidates</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">current</span><span class="p">]</span>
+            <span class="n">combos</span> <span class="o">=</span> <span class="p">[</span><span class="n">current</span> <span class="o">+</span> <span class="p">(</span><span class="n">c</span><span class="p">,)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">remaining</span><span class="p">]</span>
+            <span class="n">obj</span><span class="p">,</span> <span class="n">sd</span> <span class="o">=</span> <span class="n">_score_combos</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">combos</span><span class="p">,</span> <span class="n">n_states</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">splits</span><span class="p">,</span> <span class="n">n_jobs</span><span class="p">)</span>
+            <span class="n">best</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">obj</span><span class="p">))</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">combos</span><span class="p">[</span><span class="n">best</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">k</span> <span class="o">&gt;=</span> <span class="n">k_min</span><span class="p">:</span>
+                <span class="n">add_rows</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="p">[</span><span class="n">current</span><span class="p">],</span> <span class="n">obj</span><span class="p">[[</span><span class="n">best</span><span class="p">]],</span> <span class="n">sd</span><span class="p">[[</span><span class="n">best</span><span class="p">]])</span>
+    <span class="k">elif</span> <span class="n">search</span> <span class="o">==</span> <span class="s2">"annealing"</span><span class="p">:</span>
+        <span class="n">ap</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"T0"</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">,</span> <span class="s2">"n_iter"</span><span class="p">:</span> <span class="mi">500</span><span class="p">,</span> <span class="s2">"cooling"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">anneal_params</span> <span class="ow">or</span> <span class="p">{})}</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">_default_rng</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k_min</span><span class="p">,</span> <span class="n">k_max</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">best_c</span><span class="p">,</span> <span class="n">best_o</span><span class="p">,</span> <span class="n">best_sd</span><span class="p">,</span> <span class="n">n_eval</span> <span class="o">=</span> <span class="n">_anneal_size_k</span><span class="p">(</span>
+                <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">n_states</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">splits</span><span class="p">,</span> <span class="n">ap</span><span class="p">,</span> <span class="n">rng</span>
+            <span class="p">)</span>
+            <span class="n">add_rows</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="p">[</span><span class="n">best_c</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">best_o</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">best_sd</span><span class="p">]))</span>
+            <span class="n">rows</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">"n_evaluated"</span><span class="p">]</span> <span class="o">=</span> <span class="n">n_eval</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"search must be 'exhaustive', 'forward' or 'annealing'."</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_anneal_size_k</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">n_states</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">splits</span><span class="p">,</span> <span class="n">ap</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Simulated annealing over neighbourhoods of fixed size ``k``.</span>
+
+<span class="sd">    State: a k-subset of the candidates. Move: swap one member for one</span>
+<span class="sd">    non-member (uniformly). A worse move is accepted with probability</span>
+<span class="sd">    ``exp(delta / T)``; ``T`` starts at ``T0`` and is multiplied by</span>
+<span class="sd">    ``cooling`` after every iteration. Evaluations are memoised. The best</span>
+<span class="sd">    state ever visited is returned. Starting state: the first k candidates</span>
+<span class="sd">    (i.e. the k best-screened variables).</span>
+<span class="sd">    """</span>
+    <span class="n">cache</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">c</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cache</span><span class="p">:</span>
+            <span class="n">o</span><span class="p">,</span> <span class="n">sd</span> <span class="o">=</span> <span class="n">_score_combos</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">c</span><span class="p">)],</span> <span class="n">n_states</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">splits</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">o</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">sd</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="n">cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">k</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">):</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">candidates</span><span class="p">[:</span><span class="n">k</span><span class="p">])</span>
+        <span class="n">o</span><span class="p">,</span> <span class="n">sd</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">c</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">sd</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cache</span><span class="p">)</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">candidates</span><span class="p">[:</span><span class="n">k</span><span class="p">])</span>
+    <span class="n">cur_o</span><span class="p">,</span> <span class="n">cur_sd</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+    <span class="n">best</span><span class="p">,</span> <span class="n">best_o</span><span class="p">,</span> <span class="n">best_sd</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">current</span><span class="p">),</span> <span class="n">cur_o</span><span class="p">,</span> <span class="n">cur_sd</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ap</span><span class="p">[</span><span class="s2">"T0"</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">ap</span><span class="p">[</span><span class="s2">"n_iter"</span><span class="p">])):</span>
+        <span class="n">outside</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">candidates</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">current</span><span class="p">]</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="n">outside</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">outside</span><span class="p">)))]</span>
+        <span class="n">prop</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+        <span class="n">prop</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">j</span>
+        <span class="n">o</span><span class="p">,</span> <span class="n">sd</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">prop</span><span class="p">)</span>
+        <span class="n">delta</span> <span class="o">=</span> <span class="n">o</span> <span class="o">-</span> <span class="n">cur_o</span>
+        <span class="k">if</span> <span class="n">delta</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">delta</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="mf">1e-12</span><span class="p">)):</span>
+            <span class="n">current</span><span class="p">,</span> <span class="n">cur_o</span><span class="p">,</span> <span class="n">cur_sd</span> <span class="o">=</span> <span class="n">prop</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">sd</span>
+            <span class="k">if</span> <span class="n">o</span> <span class="o">&gt;</span> <span class="n">best_o</span><span class="p">:</span>
+                <span class="n">best</span><span class="p">,</span> <span class="n">best_o</span><span class="p">,</span> <span class="n">best_sd</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">prop</span><span class="p">),</span> <span class="n">o</span><span class="p">,</span> <span class="n">sd</span>
+        <span class="n">T</span> <span class="o">*=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ap</span><span class="p">[</span><span class="s2">"cooling"</span><span class="p">])</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">r</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">candidates</span><span class="p">)}</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">order</span><span class="o">.</span><span class="n">get</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">best</span><span class="p">,</span> <span class="n">best_o</span><span class="p">,</span> <span class="n">best_sd</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cache</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">select_from_path</span><span class="p">(</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">c0</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">k_min</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">k_max</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Row of ``path`` maximising ``objective - c0 * pen_base``.</span>
+
+<span class="sd">    Ties are broken in favour of the smallest model (first row).</span>
+<span class="sd">    """</span>
+    <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">k_min</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">mask</span> <span class="o">&amp;=</span> <span class="n">path</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="n">k_min</span>
+    <span class="k">if</span> <span class="n">k_max</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">mask</span> <span class="o">&amp;=</span> <span class="n">path</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">&lt;=</span> <span class="n">k_max</span>
+    <span class="n">sub</span> <span class="o">=</span> <span class="n">path</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">sub</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No model in the path satisfies the k constraints."</span><span class="p">)</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"objective"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">c0</span><span class="p">)</span> <span class="o">*</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"pen_base"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="n">sub</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">scores</span><span class="p">))]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">row</span><span class="p">[</span><span class="s2">"penalty"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">c0</span><span class="p">)</span> <span class="o">*</span> <span class="n">row</span><span class="p">[</span><span class="s2">"pen_base"</span><span class="p">]</span>
+    <span class="n">row</span><span class="p">[</span><span class="s2">"score"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"objective"</span><span class="p">]</span> <span class="o">-</span> <span class="n">row</span><span class="p">[</span><span class="s2">"penalty"</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">row</span>
+
+
+<span class="c1"># --------------------------------------------------------------------------</span>
+<span class="c1"># estimator</span>
+<span class="c1"># --------------------------------------------------------------------------</span>
+<div class="viewcode-block" id="NeighborhoodSelector">
+<a class="viewcode-back" href="../../generated/tangara.NeighborhoodSelector.html#tangara.NeighborhoodSelector">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NeighborhoodSelector</span><span class="p">(</span><span class="n">_EmpiricalConditionalBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Select the Markov neighbourhood of a discrete target and fit ``P(y | x_W)``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    c0 : float, default=0.3</span>
+<span class="sd">        Penalty constant.</span>
+<span class="sd">    k_min, k_max : int, default=1, 3</span>
+<span class="sd">        Range of neighbourhood sizes searched.</span>
+<span class="sd">    alpha : float, default=1.0</span>
+<span class="sd">        Laplace smoothing of the conditional probabilities (0 = unsmoothed</span>
+<span class="sd">        maximum likelihood, as in the R package mrfse).</span>
+<span class="sd">    penalty : {"log", "bic", "aic", "mrfse"} or callable, default="log"</span>
+<span class="sd">        See :mod:`tangara.penalties`; callables ``f(n_params, n[, n_classes])``.</span>
+<span class="sd">    criterion : {"penalized_likelihood", "cv"}, default="penalized_likelihood"</span>
+<span class="sd">        Use the in-sample likelihood, or the mean held-out likelihood over</span>
+<span class="sd">        the folds of ``cv``.</span>
+<span class="sd">    cv : splitter, optional</span>
+<span class="sd">        Any object with ``split(X)`` (default :class:`~tangara.TemporalSplit`).</span>
+<span class="sd">        Only used when ``criterion="cv"``.</span>
+<span class="sd">    screening : None, "correlation", "mutual_info" or callable, default="correlation"</span>
+<span class="sd">        Marginal ranking of candidates (computed on the training data). For</span>
+<span class="sd">        multiclass targets "correlation" falls back to "mutual_info".</span>
+<span class="sd">    max_candidates : int, optional</span>
+<span class="sd">        Keep only the best ``max_candidates`` screened features.</span>
+<span class="sd">    search : {"exhaustive", "forward", "annealing"}, default="exhaustive"</span>
+<span class="sd">        Exhaustive enumeration, greedy forward selection, or simulated</span>
+<span class="sd">        annealing over subsets of each size (swap moves; see</span>
+<span class="sd">        ``anneal_T0``, ``anneal_iter``, ``anneal_cooling``). The last two</span>
+<span class="sd">        scale to many candidates.</span>
+<span class="sd">    unseen : {"laplace", "marginal"}, default="laplace"</span>
+<span class="sd">        Probability used for configurations not seen in training.</span>
+<span class="sd">    threshold : float or "f1", default=0.5</span>
+<span class="sd">        Decision threshold for binary ``predict``.</span>
+<span class="sd">    n_jobs : int, default=1</span>
+<span class="sd">        Parallel workers for the enumeration.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    neighbors_ : ndarray of int</span>
+<span class="sd">        Selected neighbourhood (column indices).</span>
+<span class="sd">    neighbors_names_ : list</span>
+<span class="sd">        Selected neighbourhood by column name.</span>
+<span class="sd">    k_ : int</span>
+<span class="sd">    path_ : DataFrame</span>
+<span class="sd">        Best neighbourhood per model size (independent of ``c0``).</span>
+<span class="sd">    log_likelihood_, penalty_, score_ : float</span>
+<span class="sd">        Objective, penalty and penalised score of the selected model.</span>
+<span class="sd">    candidates_ : ndarray</span>
+<span class="sd">        Screened candidate columns, in ranking order.</span>
+<span class="sd">    screening_scores_ : ndarray or None</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="NeighborhoodSelector.__init__">
+<a class="viewcode-back" href="../../generated/tangara.NeighborhoodSelector.html#tangara.NeighborhoodSelector.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">c0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">,</span>
+        <span class="n">k_min</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">k_max</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">penalty</span><span class="p">:</span> <span class="n">PenaltyLike</span> <span class="o">=</span> <span class="s2">"log"</span><span class="p">,</span>
+        <span class="n">criterion</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"penalized_likelihood"</span><span class="p">,</span>
+        <span class="n">cv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">screening</span><span class="p">:</span> <span class="n">ScreeningLike</span> <span class="o">=</span> <span class="s2">"correlation"</span><span class="p">,</span>
+        <span class="n">max_candidates</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">search</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"exhaustive"</span><span class="p">,</span>
+        <span class="n">unseen</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"laplace"</span><span class="p">,</span>
+        <span class="n">threshold</span><span class="p">:</span> <span class="n">ThresholdLike</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+        <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">anneal_T0</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+        <span class="n">anneal_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span><span class="p">,</span>
+        <span class="n">anneal_cooling</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.99</span><span class="p">,</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">c0</span> <span class="o">=</span> <span class="n">c0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">k_min</span> <span class="o">=</span> <span class="n">k_min</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">k_max</span> <span class="o">=</span> <span class="n">k_max</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="n">alpha</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">penalty</span> <span class="o">=</span> <span class="n">penalty</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">criterion</span> <span class="o">=</span> <span class="n">criterion</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cv</span> <span class="o">=</span> <span class="n">cv</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">screening</span> <span class="o">=</span> <span class="n">screening</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_candidates</span> <span class="o">=</span> <span class="n">max_candidates</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">search</span> <span class="o">=</span> <span class="n">search</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">unseen</span> <span class="o">=</span> <span class="n">unseen</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">threshold</span> <span class="o">=</span> <span class="n">threshold</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_jobs</span> <span class="o">=</span> <span class="n">n_jobs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">anneal_T0</span> <span class="o">=</span> <span class="n">anneal_T0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">anneal_iter</span> <span class="o">=</span> <span class="n">anneal_iter</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">anneal_cooling</span> <span class="o">=</span> <span class="n">anneal_cooling</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">random_state</span> <span class="o">=</span> <span class="n">random_state</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_params_local</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">c0</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"c0 must be &gt;= 0."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">k_min</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">k_max</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">k_min</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Require 0 &lt;= k_min &lt;= k_max."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"alpha must be &gt;= 0 (0 = unsmoothed MLE)."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">criterion</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"penalized_likelihood"</span><span class="p">,</span> <span class="s2">"cv"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"criterion must be 'penalized_likelihood' or 'cv'."</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_screen</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">Xc</span><span class="p">,</span> <span class="n">y_codes</span><span class="p">):</span>
+        <span class="n">method</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">screening</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"correlation"</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">classes_</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">method</span> <span class="o">=</span> <span class="s2">"mutual_info"</span>
+        <span class="k">return</span> <span class="n">screen_features</span><span class="p">(</span><span class="n">Xc</span><span class="p">,</span> <span class="n">y_codes</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_candidates</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_splits</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">Xc</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">criterion</span> <span class="o">!=</span> <span class="s2">"cv"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.splitters</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_cv</span>
+
+        <span class="n">splits</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">make_cv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cv</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">Xc</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_y_codes_</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">splits</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The cross-validation splitter produced no folds."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">splits</span>
+
+<div class="viewcode-block" id="NeighborhoodSelector.fit">
+<a class="viewcode-back" href="../../generated/tangara.NeighborhoodSelector.html#tangara.NeighborhoodSelector.fit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Select the neighbourhood and fit the conditional model."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_validate_params_local</span><span class="p">()</span>
+        <span class="n">Xc</span><span class="p">,</span> <span class="n">y_codes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_prepare_fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">classes_</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"y has a single class; the model is degenerate."</span><span class="p">,</span> <span class="ne">UserWarning</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_y_codes_</span> <span class="o">=</span> <span class="n">y_codes</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">candidates_</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">screening_scores_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_screen</span><span class="p">(</span><span class="n">Xc</span><span class="p">,</span> <span class="n">y_codes</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">path_</span> <span class="o">=</span> <span class="n">compute_path</span><span class="p">(</span>
+            <span class="n">Xc</span><span class="p">,</span>
+            <span class="n">y_codes</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">candidates_</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">n_states_</span><span class="p">,</span>
+            <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">classes_</span><span class="p">),</span>
+            <span class="n">k_min</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">k_min</span><span class="p">,</span>
+            <span class="n">k_max</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">k_max</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span>
+            <span class="n">penalty</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">penalty</span><span class="p">,</span>
+            <span class="n">search</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">search</span><span class="p">,</span>
+            <span class="n">splits</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_splits</span><span class="p">(</span><span class="n">Xc</span><span class="p">),</span>
+            <span class="n">n_jobs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">n_jobs</span><span class="p">,</span>
+            <span class="n">anneal_params</span><span class="o">=</span><span class="p">{</span><span class="s2">"T0"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">anneal_T0</span><span class="p">,</span> <span class="s2">"n_iter"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">anneal_iter</span><span class="p">,</span> <span class="s2">"cooling"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">anneal_cooling</span><span class="p">},</span>
+            <span class="n">random_state</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">random_state</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_y_codes_</span>
+        <span class="n">best</span> <span class="o">=</span> <span class="n">select_from_path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path_</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">c0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">neighbors_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">best</span><span class="p">[</span><span class="s2">"neighbors"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">k_</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">best</span><span class="p">[</span><span class="s2">"k"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">log_likelihood_</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">best</span><span class="p">[</span><span class="s2">"objective"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">penalty_</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">best</span><span class="p">[</span><span class="s2">"penalty"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">score_</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">best</span><span class="p">[</span><span class="s2">"score"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_fit_table</span><span class="p">(</span><span class="n">Xc</span><span class="p">,</span> <span class="n">y_codes</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+<div class="viewcode-block" id="NeighborhoodSelector.path_summary">
+<a class="viewcode-back" href="../../generated/tangara.NeighborhoodSelector.html#tangara.NeighborhoodSelector.path_summary">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">path_summary</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">c0_grid</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Selected model for each value of ``c0`` (no refitting needed)."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.utils.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_is_fitted</span>
+
+        <span class="n">check_is_fitted</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"path_"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">c0_grid</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">c0_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">c0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">),</span> <span class="mi">21</span><span class="p">),</span> <span class="mi">6</span><span class="p">)</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">c0</span> <span class="ow">in</span> <span class="n">c0_grid</span><span class="p">:</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="n">select_from_path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path_</span><span class="p">,</span> <span class="n">c0</span><span class="p">)</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"c0"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">c0</span><span class="p">),</span>
+                    <span class="s2">"k"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"k"</span><span class="p">]),</span>
+                    <span class="s2">"neighbors"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_names</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"neighbors"</span><span class="p">]),</span>
+                    <span class="s2">"objective"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"objective"</span><span class="p">]),</span>
+                    <span class="s2">"penalty"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"penalty"</span><span class="p">]),</span>
+                    <span class="s2">"score"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"score"</span><span class="p">]),</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_names</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_names_in_</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">idx</span><span class="p">]</span>
+        <span class="k">return</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_names_in_</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">idx</span><span class="p">]</span></div>
+
+
+
+<span class="c1"># Backward-compatible aliases (names used up to v0.3).</span>
+<span class="n">MRFNeighborhoodSelector</span> <span class="o">=</span> <span class="n">NeighborhoodSelector</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Marcos Salvador.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

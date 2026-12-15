@@ -1,0 +1,49 @@
+==============================================================================
+ tangara | Graph change test
+ Cerqueira et al. (2017) W statistic and Jaccard contrast, permutation
+ p-values
+==============================================================================
+ groups (graphs) ......... before: 12, after: 12
+ nodes ................... 6
+ null distribution ....... shuffled blocks of consecutive windows (999)
+ window dependence ....... Jaccard lag 1 1.000 vs lag>=2 1.000, p = 1.000
+ marginal shift (TV) ..... 0.017 (f)
+------------------------------------------------------------------------------
+ Tests
+------------------------------------------------------------------------------
+   statistic                         value  null mean  p-value
+   --------------------------------  -----  ---------  -------  -
+   W   (L1 distance of mean graphs)  6.000      1.523  0.021    *
+   D_J (Jaccard within - between)    0.750      0.073  0.021    *
+ Signif. codes: *** 0.001  ** 0.01  * 0.05  . 0.1
+ p-values, exchangeable null .. W 0.001, D_J 0.001
+ (block null: blocks of consecutive windows are shuffled; valid if the
+ dependence between window graphs does not reach beyond a block)
+------------------------------------------------------------------------------
+ Jaccard similarity
+------------------------------------------------------------------------------
+ within before ........... 1.000
+ within after ............ 1.000
+ between groups .......... 0.250
+------------------------------------------------------------------------------
+ Edges that changed most
+------------------------------------------------------------------------------
+   u  v  freq_before  freq_after  difference
+   -  -  -----------  ----------  ----------
+   a  f        0.000       1.000       1.000
+   c  d        1.000       0.000       1.000
+   c  e        0.000       1.000       1.000
+   d  e        1.000       0.000       1.000
+   d  f        0.000       1.000       1.000
+   e  f        1.000       0.000       1.000
+   a  b        1.000       1.000       0.000
+   b  c        1.000       1.000       0.000
+ > Reading: W measures how many edges changed frequency between the groups
+   (in edge units: W = 1 means one edge went from always present to always
+   absent). W test: the graphs of the groups differ at the 5% level (p =
+   0.021). D_J compares the Jaccard similarity of graphs within and between
+   groups. freq_* is the proportion of graphs of each group that contain
+   the edge. report(details=True) adds the max-type statistic M and per-
+   edge p-values; test_dependence_change() tests each edge's interaction
+   with the marginals held fixed.
+==============================================================================

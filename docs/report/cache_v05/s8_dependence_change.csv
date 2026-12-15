@@ -1,0 +1,751 @@
+scenario,rep,graph,test,omnibus,any_edge_bh,edge_rate,changed_edge,tv
+nothing,0,true,dependence (Wald),False,False,0.1,True,0.04466666666666666
+nothing,0,estimated,dependence (Wald),False,False,0.1,True,0.04466666666666666
+nothing,0,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,True,0.04466666666666666
+nothing,0,window graphs,W (Cerqueira),False,False,,,0.0446666666666668
+nothing,1,true,dependence (Wald),False,False,0.0,False,0.1013333333333333
+nothing,1,estimated,dependence (Wald),False,False,0.0,False,0.1013333333333333
+nothing,1,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.1013333333333333
+nothing,1,window graphs,W (Cerqueira),False,True,,,0.10133333333333333
+nothing,2,true,dependence (Wald),False,False,0.0,False,0.06800000000000003
+nothing,2,estimated,dependence (Wald),False,False,0.0,False,0.06800000000000003
+nothing,2,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.06800000000000003
+nothing,2,window graphs,W (Cerqueira),False,False,,,0.06800000000000006
+nothing,3,true,dependence (Wald),False,False,0.0,False,0.08266666666666667
+nothing,3,estimated,dependence (Wald),False,False,0.0,False,0.08266666666666667
+nothing,3,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.08266666666666667
+nothing,3,window graphs,W (Cerqueira),False,False,,,0.08266666666666661
+nothing,4,true,dependence (Wald),False,False,0.2,False,0.02733333333333332
+nothing,4,estimated,dependence (Wald),False,False,0.2,False,0.02733333333333332
+nothing,4,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.02733333333333332
+nothing,4,window graphs,W (Cerqueira),False,False,,,0.027333333333333487
+nothing,5,true,dependence (Wald),True,True,0.2,False,0.09333333333333338
+nothing,5,estimated,dependence (Wald),True,True,0.2,False,0.09333333333333338
+nothing,5,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,False,0.09333333333333338
+nothing,5,window graphs,W (Cerqueira),False,False,,,0.09333333333333332
+nothing,6,true,dependence (Wald),False,False,0.0,False,0.11733333333333332
+nothing,6,estimated,dependence (Wald),False,False,0.0,False,0.11733333333333332
+nothing,6,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.11733333333333332
+nothing,6,window graphs,W (Cerqueira),False,False,,,0.11733333333333335
+nothing,7,true,dependence (Wald),False,False,0.0,False,0.126
+nothing,7,estimated,dependence (Wald),False,False,0.0,False,0.126
+nothing,7,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.126
+nothing,7,window graphs,W (Cerqueira),False,False,,,0.126
+nothing,8,true,dependence (Wald),True,True,0.1,False,0.12999999999999998
+nothing,8,estimated,dependence (Wald),True,True,0.1,False,0.12999999999999998
+nothing,8,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,False,0.12999999999999998
+nothing,8,window graphs,W (Cerqueira),False,False,,,0.13000000000000006
+nothing,9,true,dependence (Wald),False,False,0.1,False,0.10066666666666668
+nothing,9,estimated,dependence (Wald),False,False,0.1,False,0.10066666666666668
+nothing,9,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.10066666666666668
+nothing,9,window graphs,W (Cerqueira),False,False,,,0.10066666666666668
+nothing,10,true,dependence (Wald),False,False,0.1,False,0.06733333333333333
+nothing,10,estimated,dependence (Wald),False,False,0.1,False,0.06733333333333333
+nothing,10,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.06733333333333333
+nothing,10,window graphs,W (Cerqueira),False,False,,,0.0673333333333333
+nothing,11,true,dependence (Wald),True,True,0.2,False,0.04866666666666669
+nothing,11,estimated,dependence (Wald),True,True,0.2,False,0.04866666666666669
+nothing,11,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.04866666666666669
+nothing,11,window graphs,W (Cerqueira),False,True,,,0.04866666666666675
+nothing,12,true,dependence (Wald),False,False,0.0,False,0.09133333333333335
+nothing,12,estimated,dependence (Wald),False,False,0.0,False,0.09133333333333335
+nothing,12,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.09133333333333335
+nothing,12,window graphs,W (Cerqueira),False,False,,,0.09133333333333338
+nothing,13,true,dependence (Wald),False,False,0.0,False,0.058000000000000024
+nothing,13,estimated,dependence (Wald),False,False,0.0,False,0.058000000000000024
+nothing,13,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.058000000000000024
+nothing,13,window graphs,W (Cerqueira),False,False,,,0.05799999999999994
+nothing,14,true,dependence (Wald),False,False,0.1,False,0.16533333333333333
+nothing,14,estimated,dependence (Wald),False,False,0.1,False,0.16533333333333333
+nothing,14,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.16533333333333333
+nothing,14,window graphs,W (Cerqueira),False,False,,,0.16533333333333328
+nothing,15,true,dependence (Wald),False,False,0.1,False,0.10266666666666668
+nothing,15,estimated,dependence (Wald),False,False,0.1,False,0.10266666666666668
+nothing,15,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,False,0.10266666666666668
+nothing,15,window graphs,W (Cerqueira),False,False,,,0.10266666666666668
+nothing,16,true,dependence (Wald),False,False,0.2,True,0.08133333333333334
+nothing,16,estimated,dependence (Wald),False,False,0.2,True,0.08133333333333334
+nothing,16,true minus x0-x4,dependence (Wald),False,False,0.2222222222222222,True,0.08133333333333334
+nothing,16,window graphs,W (Cerqueira),False,False,,,0.08133333333333331
+nothing,17,true,dependence (Wald),False,False,0.0,False,0.07333333333333333
+nothing,17,estimated,dependence (Wald),False,False,0.0,False,0.07333333333333333
+nothing,17,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.07333333333333333
+nothing,17,window graphs,W (Cerqueira),False,False,,,0.0733333333333333
+nothing,18,true,dependence (Wald),False,False,0.2,False,0.10066666666666665
+nothing,18,estimated,dependence (Wald),False,False,0.2,False,0.10066666666666665
+nothing,18,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.10066666666666665
+nothing,18,window graphs,W (Cerqueira),False,False,,,0.10066666666666674
+nothing,19,true,dependence (Wald),False,False,0.1,False,0.134
+nothing,19,estimated,dependence (Wald),False,False,0.1,False,0.134
+nothing,19,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.134
+nothing,19,window graphs,W (Cerqueira),False,False,,,0.13400000000000006
+nothing,20,true,dependence (Wald),False,False,0.3,False,0.0286666666666667
+nothing,20,estimated,dependence (Wald),False,False,0.3,False,0.0286666666666667
+nothing,20,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.0286666666666667
+nothing,20,window graphs,W (Cerqueira),False,False,,,0.028666666666666618
+nothing,21,true,dependence (Wald),False,False,0.1,False,0.1413333333333333
+nothing,21,estimated,dependence (Wald),False,False,0.1,False,0.1413333333333333
+nothing,21,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.1413333333333333
+nothing,21,window graphs,W (Cerqueira),False,False,,,0.1413333333333333
+nothing,22,true,dependence (Wald),False,False,0.0,False,0.033333333333333326
+nothing,22,estimated,dependence (Wald),False,False,0.0,False,0.033333333333333326
+nothing,22,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.033333333333333326
+nothing,22,window graphs,W (Cerqueira),False,False,,,0.033333333333333326
+nothing,23,true,dependence (Wald),False,False,0.1,False,0.122
+nothing,23,estimated,dependence (Wald),False,False,0.1,False,0.122
+nothing,23,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.122
+nothing,23,window graphs,W (Cerqueira),False,False,,,0.12200000000000011
+nothing,24,true,dependence (Wald),False,False,0.3,False,0.033333333333333326
+nothing,24,estimated,dependence (Wald),False,False,0.3,False,0.033333333333333326
+nothing,24,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.033333333333333326
+nothing,24,window graphs,W (Cerqueira),False,False,,,0.03333333333333344
+nothing,25,true,dependence (Wald),False,False,0.0,False,0.06800000000000003
+nothing,25,estimated,dependence (Wald),False,False,0.0,False,0.06800000000000003
+nothing,25,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.06800000000000003
+nothing,25,window graphs,W (Cerqueira),False,False,,,0.06800000000000012
+nothing,26,true,dependence (Wald),False,False,0.0,False,0.07533333333333334
+nothing,26,estimated,dependence (Wald),False,False,0.0,False,0.07533333333333334
+nothing,26,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.07533333333333334
+nothing,26,window graphs,W (Cerqueira),False,False,,,0.07533333333333342
+nothing,27,true,dependence (Wald),False,False,0.0,False,0.060666666666666674
+nothing,27,estimated,dependence (Wald),False,False,0.0,False,0.060666666666666674
+nothing,27,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.060666666666666674
+nothing,27,window graphs,W (Cerqueira),False,False,,,0.0606666666666667
+nothing,28,true,dependence (Wald),True,True,0.2,False,0.0993333333333333
+nothing,28,estimated,dependence (Wald),True,True,0.2,False,0.0993333333333333
+nothing,28,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,False,0.0993333333333333
+nothing,28,window graphs,W (Cerqueira),False,False,,,0.09933333333333327
+nothing,29,true,dependence (Wald),False,False,0.0,False,0.096
+nothing,29,estimated,dependence (Wald),False,False,0.0,False,0.096
+nothing,29,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.096
+nothing,29,window graphs,W (Cerqueira),False,False,,,0.09600000000000003
+nothing,30,true,dependence (Wald),False,False,0.0,False,0.07066666666666668
+nothing,30,estimated,dependence (Wald),False,False,0.0,False,0.07066666666666668
+nothing,30,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.07066666666666668
+nothing,30,window graphs,W (Cerqueira),False,False,,,0.07066666666666677
+nothing,31,true,dependence (Wald),False,False,0.1,False,0.10466666666666669
+nothing,31,estimated,dependence (Wald),False,False,0.1,False,0.10466666666666669
+nothing,31,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.10466666666666669
+nothing,31,window graphs,W (Cerqueira),False,False,,,0.10466666666666674
+nothing,32,true,dependence (Wald),False,False,0.0,False,0.05666666666666664
+nothing,32,estimated,dependence (Wald),False,False,0.0,False,0.05666666666666664
+nothing,32,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.05666666666666664
+nothing,32,window graphs,W (Cerqueira),False,True,,,0.05666666666666664
+nothing,33,true,dependence (Wald),False,False,0.0,False,0.08866666666666667
+nothing,33,estimated,dependence (Wald),False,False,0.0,False,0.08866666666666667
+nothing,33,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.08866666666666667
+nothing,33,window graphs,W (Cerqueira),False,False,,,0.08866666666666673
+nothing,34,true,dependence (Wald),False,False,0.1,False,0.09
+nothing,34,estimated,dependence (Wald),False,False,0.1,False,0.09
+nothing,34,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.09
+nothing,34,window graphs,W (Cerqueira),False,False,,,0.08999999999999997
+nothing,35,true,dependence (Wald),False,False,0.1,False,0.11733333333333329
+nothing,35,estimated,dependence (Wald),False,False,0.1,False,0.11733333333333329
+nothing,35,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.11733333333333329
+nothing,35,window graphs,W (Cerqueira),False,False,,,0.11733333333333323
+nothing,36,true,dependence (Wald),False,False,0.0,False,0.132
+nothing,36,estimated,dependence (Wald),False,False,0.0,False,0.132
+nothing,36,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.132
+nothing,36,window graphs,W (Cerqueira),False,False,,,0.13200000000000006
+nothing,37,true,dependence (Wald),False,False,0.0,False,0.10199999999999998
+nothing,37,estimated,dependence (Wald),False,False,0.0,False,0.10199999999999998
+nothing,37,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.10199999999999998
+nothing,37,window graphs,W (Cerqueira),False,False,,,0.10199999999999998
+nothing,38,true,dependence (Wald),False,False,0.0,False,0.06533333333333335
+nothing,38,estimated,dependence (Wald),False,False,0.0,False,0.06533333333333335
+nothing,38,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.06533333333333335
+nothing,38,window graphs,W (Cerqueira),False,False,,,0.06533333333333335
+nothing,39,true,dependence (Wald),False,False,0.1,False,0.08466666666666667
+nothing,39,estimated,dependence (Wald),False,False,0.1,False,0.08466666666666667
+nothing,39,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.08466666666666667
+nothing,39,window graphs,W (Cerqueira),False,False,,,0.08466666666666672
+nothing,40,true,dependence (Wald),False,False,0.1,False,0.03733333333333333
+nothing,40,estimated,dependence (Wald),False,False,0.1,False,0.03733333333333333
+nothing,40,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.03733333333333333
+nothing,40,window graphs,W (Cerqueira),False,False,,,0.037333333333333385
+nothing,41,true,dependence (Wald),False,False,0.2,False,0.06399999999999997
+nothing,41,estimated,dependence (Wald),False,False,0.2,False,0.06399999999999997
+nothing,41,true minus x0-x4,dependence (Wald),False,False,0.2222222222222222,False,0.06399999999999997
+nothing,41,window graphs,W (Cerqueira),False,False,,,0.064
+nothing,42,true,dependence (Wald),False,False,0.0,False,0.058000000000000024
+nothing,42,estimated,dependence (Wald),False,False,0.0,False,0.058000000000000024
+nothing,42,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.058000000000000024
+nothing,42,window graphs,W (Cerqueira),False,False,,,0.057999999999999996
+nothing,43,true,dependence (Wald),False,False,0.0,False,0.038000000000000006
+nothing,43,estimated,dependence (Wald),False,False,0.0,False,0.038000000000000006
+nothing,43,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.038000000000000006
+nothing,43,window graphs,W (Cerqueira),False,False,,,0.03799999999999992
+nothing,44,true,dependence (Wald),False,False,0.1,False,0.092
+nothing,44,estimated,dependence (Wald),False,False,0.1,False,0.092
+nothing,44,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.092
+nothing,44,window graphs,W (Cerqueira),True,True,,,0.09200000000000008
+nothing,45,true,dependence (Wald),False,False,0.0,False,0.07133333333333333
+nothing,45,estimated,dependence (Wald),False,False,0.0,False,0.07133333333333333
+nothing,45,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.07133333333333333
+nothing,45,window graphs,W (Cerqueira),False,False,,,0.07133333333333353
+nothing,46,true,dependence (Wald),False,False,0.1,False,0.04466666666666669
+nothing,46,estimated,dependence (Wald),False,False,0.1,False,0.04466666666666669
+nothing,46,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.04466666666666669
+nothing,46,window graphs,W (Cerqueira),False,False,,,0.04466666666666674
+nothing,47,true,dependence (Wald),False,False,0.0,False,0.052000000000000046
+nothing,47,estimated,dependence (Wald),False,False,0.0,False,0.052000000000000046
+nothing,47,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.052000000000000046
+nothing,47,window graphs,W (Cerqueira),False,False,,,0.052000000000000046
+nothing,48,true,dependence (Wald),False,False,0.2,False,0.09199999999999997
+nothing,48,estimated,dependence (Wald),False,False,0.2,False,0.09199999999999997
+nothing,48,true minus x0-x4,dependence (Wald),False,False,0.2222222222222222,False,0.09199999999999997
+nothing,48,window graphs,W (Cerqueira),False,False,,,0.09199999999999997
+nothing,49,true,dependence (Wald),True,True,0.1,False,0.0566666666666667
+nothing,49,estimated,dependence (Wald),True,True,0.1,False,0.0566666666666667
+nothing,49,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,False,0.0566666666666667
+nothing,49,window graphs,W (Cerqueira),False,True,,,0.056666666666666754
+"nothing, unequal",0,true,dependence (Wald),True,True,0.1,False,0.12333333333333335
+"nothing, unequal",0,estimated,dependence (Wald),True,True,0.1,False,0.12333333333333335
+"nothing, unequal",0,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,False,0.12333333333333335
+"nothing, unequal",1,true,dependence (Wald),False,False,0.0,False,0.13481481481481483
+"nothing, unequal",1,estimated,dependence (Wald),False,False,0.0,False,0.13481481481481483
+"nothing, unequal",1,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.13481481481481483
+"nothing, unequal",2,true,dependence (Wald),False,False,0.0,False,0.16740740740740745
+"nothing, unequal",2,estimated,dependence (Wald),False,False,0.0,False,0.16740740740740745
+"nothing, unequal",2,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.16740740740740745
+"nothing, unequal",3,true,dependence (Wald),False,False,0.0,False,0.06962962962962962
+"nothing, unequal",3,estimated,dependence (Wald),False,False,0.0,False,0.06962962962962962
+"nothing, unequal",3,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.06962962962962962
+"nothing, unequal",4,true,dependence (Wald),False,False,0.2,True,0.11555555555555552
+"nothing, unequal",4,estimated,dependence (Wald),False,False,0.2,True,0.11555555555555552
+"nothing, unequal",4,true minus x0-x4,dependence (Wald),False,False,0.2222222222222222,True,0.11555555555555552
+"nothing, unequal",5,true,dependence (Wald),False,False,0.0,False,0.13185185185185186
+"nothing, unequal",5,estimated,dependence (Wald),False,False,0.0,False,0.13185185185185186
+"nothing, unequal",5,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.13185185185185186
+"nothing, unequal",6,true,dependence (Wald),False,False,0.0,False,0.11592592592592596
+"nothing, unequal",6,estimated,dependence (Wald),False,False,0.0,False,0.11592592592592596
+"nothing, unequal",6,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.11592592592592596
+"nothing, unequal",7,true,dependence (Wald),False,False,0.0,False,0.09111111111111109
+"nothing, unequal",7,estimated,dependence (Wald),False,False,0.0,False,0.09111111111111109
+"nothing, unequal",7,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.09111111111111109
+"nothing, unequal",8,true,dependence (Wald),True,True,0.1,False,0.15629629629629627
+"nothing, unequal",8,estimated,dependence (Wald),True,True,0.1,False,0.15629629629629627
+"nothing, unequal",8,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,False,0.15629629629629627
+"nothing, unequal",9,true,dependence (Wald),False,False,0.1,False,0.18703703703703703
+"nothing, unequal",9,estimated,dependence (Wald),False,False,0.1,False,0.18703703703703703
+"nothing, unequal",9,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.18703703703703703
+"nothing, unequal",10,true,dependence (Wald),False,False,0.1,False,0.15666666666666665
+"nothing, unequal",10,estimated,dependence (Wald),False,False,0.1,False,0.15666666666666665
+"nothing, unequal",10,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.15666666666666665
+"nothing, unequal",11,true,dependence (Wald),False,False,0.0,False,0.11037037037037037
+"nothing, unequal",11,estimated,dependence (Wald),False,False,0.0,False,0.11037037037037037
+"nothing, unequal",11,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.11037037037037037
+"nothing, unequal",12,true,dependence (Wald),False,False,0.0,False,0.16333333333333333
+"nothing, unequal",12,estimated,dependence (Wald),False,False,0.0,False,0.16333333333333333
+"nothing, unequal",12,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.16333333333333333
+"nothing, unequal",13,true,dependence (Wald),False,False,0.0,False,0.21037037037037035
+"nothing, unequal",13,estimated,dependence (Wald),False,False,0.0,False,0.21037037037037035
+"nothing, unequal",13,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.21037037037037035
+"nothing, unequal",14,true,dependence (Wald),False,False,0.1,False,0.17999999999999997
+"nothing, unequal",14,estimated,dependence (Wald),False,False,0.1,False,0.17999999999999997
+"nothing, unequal",14,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.17999999999999997
+"nothing, unequal",15,true,dependence (Wald),False,False,0.0,False,0.11296296296296296
+"nothing, unequal",15,estimated,dependence (Wald),False,False,0.0,False,0.11296296296296296
+"nothing, unequal",15,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.11296296296296296
+"nothing, unequal",16,true,dependence (Wald),False,False,0.0,False,0.1888888888888889
+"nothing, unequal",16,estimated,dependence (Wald),False,False,0.0,False,0.1888888888888889
+"nothing, unequal",16,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.1888888888888889
+"nothing, unequal",17,true,dependence (Wald),False,False,0.1,False,0.06703703703703703
+"nothing, unequal",17,estimated,dependence (Wald),False,False,0.1,False,0.06703703703703703
+"nothing, unequal",17,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,False,0.06703703703703703
+"nothing, unequal",18,true,dependence (Wald),False,False,0.1,False,0.13777777777777778
+"nothing, unequal",18,estimated,dependence (Wald),False,False,0.1,False,0.13777777777777778
+"nothing, unequal",18,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.13777777777777778
+"nothing, unequal",19,true,dependence (Wald),False,False,0.1,False,0.24518518518518517
+"nothing, unequal",19,estimated,dependence (Wald),False,False,0.1,False,0.24518518518518517
+"nothing, unequal",19,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.24518518518518517
+"nothing, unequal",20,true,dependence (Wald),False,False,0.0,False,0.12740740740740739
+"nothing, unequal",20,estimated,dependence (Wald),False,False,0.0,False,0.12740740740740739
+"nothing, unequal",20,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.12740740740740739
+"nothing, unequal",21,true,dependence (Wald),False,False,0.0,False,0.0985185185185185
+"nothing, unequal",21,estimated,dependence (Wald),False,False,0.0,False,0.0985185185185185
+"nothing, unequal",21,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.0985185185185185
+"nothing, unequal",22,true,dependence (Wald),False,False,0.1,False,0.2274074074074074
+"nothing, unequal",22,estimated,dependence (Wald),False,False,0.1,False,0.2274074074074074
+"nothing, unequal",22,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.2274074074074074
+"nothing, unequal",23,true,dependence (Wald),False,False,0.1,False,0.0962962962962963
+"nothing, unequal",23,estimated,dependence (Wald),False,False,0.1,False,0.0962962962962963
+"nothing, unequal",23,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.0962962962962963
+"nothing, unequal",24,true,dependence (Wald),False,False,0.2,False,0.0725925925925926
+"nothing, unequal",24,estimated,dependence (Wald),False,False,0.2,False,0.0725925925925926
+"nothing, unequal",24,true minus x0-x4,dependence (Wald),False,False,0.2222222222222222,False,0.0725925925925926
+"nothing, unequal",25,true,dependence (Wald),False,False,0.1,False,0.2062962962962963
+"nothing, unequal",25,estimated,dependence (Wald),False,False,0.1,False,0.2062962962962963
+"nothing, unequal",25,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,False,0.2062962962962963
+"nothing, unequal",26,true,dependence (Wald),False,False,0.0,False,0.23111111111111113
+"nothing, unequal",26,estimated,dependence (Wald),False,False,0.0,False,0.23111111111111113
+"nothing, unequal",26,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.23111111111111113
+"nothing, unequal",27,true,dependence (Wald),False,False,0.0,False,0.20629629629629628
+"nothing, unequal",27,estimated,dependence (Wald),False,False,0.0,False,0.20629629629629628
+"nothing, unequal",27,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.20629629629629628
+"nothing, unequal",28,true,dependence (Wald),True,True,0.2,True,0.11074074074074078
+"nothing, unequal",28,estimated,dependence (Wald),True,True,0.2,True,0.11074074074074078
+"nothing, unequal",28,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,True,0.11074074074074078
+"nothing, unequal",29,true,dependence (Wald),False,False,0.0,False,0.12407407407407409
+"nothing, unequal",29,estimated,dependence (Wald),False,False,0.0,False,0.12407407407407409
+"nothing, unequal",29,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.12407407407407409
+"nothing, unequal",30,true,dependence (Wald),False,False,0.0,False,0.07148148148148148
+"nothing, unequal",30,estimated,dependence (Wald),False,False,0.0,False,0.07148148148148148
+"nothing, unequal",30,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.07148148148148148
+"nothing, unequal",31,true,dependence (Wald),False,False,0.2,False,0.13185185185185183
+"nothing, unequal",31,estimated,dependence (Wald),False,False,0.2,False,0.13185185185185183
+"nothing, unequal",31,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.13185185185185183
+"nothing, unequal",32,true,dependence (Wald),False,False,0.0,False,0.11888888888888888
+"nothing, unequal",32,estimated,dependence (Wald),False,False,0.0,False,0.11888888888888888
+"nothing, unequal",32,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.11888888888888888
+"nothing, unequal",33,true,dependence (Wald),False,False,0.0,False,0.20851851851851852
+"nothing, unequal",33,estimated,dependence (Wald),False,False,0.0,False,0.20851851851851852
+"nothing, unequal",33,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.20851851851851852
+"nothing, unequal",34,true,dependence (Wald),False,False,0.0,False,0.13888888888888887
+"nothing, unequal",34,estimated,dependence (Wald),False,False,0.0,False,0.13888888888888887
+"nothing, unequal",34,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.13888888888888887
+"nothing, unequal",35,true,dependence (Wald),False,False,0.0,False,0.0677777777777778
+"nothing, unequal",35,estimated,dependence (Wald),False,False,0.0,False,0.0677777777777778
+"nothing, unequal",35,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.0677777777777778
+"nothing, unequal",36,true,dependence (Wald),False,False,0.0,False,0.09629629629629627
+"nothing, unequal",36,estimated,dependence (Wald),False,False,0.0,False,0.09629629629629627
+"nothing, unequal",36,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.09629629629629627
+"nothing, unequal",37,true,dependence (Wald),False,False,0.1,False,0.15592592592592594
+"nothing, unequal",37,estimated,dependence (Wald),False,False,0.1,False,0.15592592592592594
+"nothing, unequal",37,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.15592592592592594
+"nothing, unequal",38,true,dependence (Wald),True,True,0.1,False,0.19185185185185186
+"nothing, unequal",38,estimated,dependence (Wald),True,True,0.1,False,0.19185185185185186
+"nothing, unequal",38,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,False,0.19185185185185186
+"nothing, unequal",39,true,dependence (Wald),False,False,0.0,False,0.23444444444444446
+"nothing, unequal",39,estimated,dependence (Wald),False,False,0.0,False,0.23444444444444446
+"nothing, unequal",39,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.23444444444444446
+"nothing, unequal",40,true,dependence (Wald),False,False,0.2,False,0.20518518518518516
+"nothing, unequal",40,estimated,dependence (Wald),False,False,0.2,False,0.20518518518518516
+"nothing, unequal",40,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.20518518518518516
+"nothing, unequal",41,true,dependence (Wald),False,False,0.0,False,0.11370370370370372
+"nothing, unequal",41,estimated,dependence (Wald),False,False,0.0,False,0.11370370370370372
+"nothing, unequal",41,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.11370370370370372
+"nothing, unequal",42,true,dependence (Wald),True,True,0.2,False,0.11814814814814817
+"nothing, unequal",42,estimated,dependence (Wald),True,True,0.2,False,0.11814814814814817
+"nothing, unequal",42,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,False,0.11814814814814817
+"nothing, unequal",43,true,dependence (Wald),False,False,0.0,False,0.1544444444444444
+"nothing, unequal",43,estimated,dependence (Wald),False,False,0.0,False,0.1544444444444444
+"nothing, unequal",43,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.1544444444444444
+"nothing, unequal",44,true,dependence (Wald),False,False,0.0,False,0.13296296296296295
+"nothing, unequal",44,estimated,dependence (Wald),False,False,0.0,False,0.13296296296296295
+"nothing, unequal",44,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.13296296296296295
+"nothing, unequal",45,true,dependence (Wald),False,False,0.0,False,0.2540740740740741
+"nothing, unequal",45,estimated,dependence (Wald),False,False,0.0,False,0.2540740740740741
+"nothing, unequal",45,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.2540740740740741
+"nothing, unequal",46,true,dependence (Wald),False,False,0.1,False,0.1077777777777778
+"nothing, unequal",46,estimated,dependence (Wald),False,False,0.1,False,0.1077777777777778
+"nothing, unequal",46,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.1077777777777778
+"nothing, unequal",47,true,dependence (Wald),False,False,0.0,False,0.14592592592592593
+"nothing, unequal",47,estimated,dependence (Wald),False,False,0.0,False,0.14592592592592593
+"nothing, unequal",47,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.14592592592592593
+"nothing, unequal",48,true,dependence (Wald),False,False,0.1,False,0.16333333333333333
+"nothing, unequal",48,estimated,dependence (Wald),False,False,0.1,False,0.16333333333333333
+"nothing, unequal",48,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.16333333333333333
+"nothing, unequal",49,true,dependence (Wald),False,False,0.0,False,0.27407407407407414
+"nothing, unequal",49,estimated,dependence (Wald),False,False,0.0,False,0.27407407407407414
+"nothing, unequal",49,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.27407407407407414
+marginal,0,true,dependence (Wald),False,False,0.2,True,0.14933333333333332
+marginal,0,estimated,dependence (Wald),False,False,0.2,True,0.14933333333333332
+marginal,0,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,True,0.14933333333333332
+marginal,0,window graphs,W (Cerqueira),False,False,,,0.14933333333333348
+marginal,1,true,dependence (Wald),False,False,0.2,False,0.17399999999999996
+marginal,1,estimated,dependence (Wald),False,False,0.2,False,0.17399999999999996
+marginal,1,true minus x0-x4,dependence (Wald),False,False,0.2222222222222222,False,0.17399999999999996
+marginal,1,window graphs,W (Cerqueira),True,True,,,0.17400000000000015
+marginal,2,true,dependence (Wald),False,False,0.0,False,0.19399999999999998
+marginal,2,estimated,dependence (Wald),False,False,0.0,False,0.19399999999999998
+marginal,2,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.19399999999999998
+marginal,2,window graphs,W (Cerqueira),False,False,,,0.19400000000000006
+marginal,3,true,dependence (Wald),False,False,0.0,False,0.174
+marginal,3,estimated,dependence (Wald),False,False,0.0,False,0.174
+marginal,3,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.174
+marginal,3,window graphs,W (Cerqueira),False,False,,,0.174
+marginal,4,true,dependence (Wald),False,False,0.1,False,0.12666666666666668
+marginal,4,estimated,dependence (Wald),False,False,0.1,False,0.12666666666666668
+marginal,4,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.12666666666666668
+marginal,4,window graphs,W (Cerqueira),False,False,,,0.12666666666666676
+marginal,5,true,dependence (Wald),True,True,0.3,False,0.14533333333333331
+marginal,5,estimated,dependence (Wald),True,True,0.3,False,0.14533333333333331
+marginal,5,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,False,0.14533333333333331
+marginal,5,window graphs,W (Cerqueira),False,False,,,0.14533333333333348
+marginal,6,true,dependence (Wald),False,False,0.1,False,0.22866666666666668
+marginal,6,estimated,dependence (Wald),False,False,0.1,False,0.22866666666666668
+marginal,6,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.22866666666666668
+marginal,6,window graphs,W (Cerqueira),False,False,,,0.22866666666666674
+marginal,7,true,dependence (Wald),False,False,0.0,False,0.2153333333333333
+marginal,7,estimated,dependence (Wald),False,False,0.0,False,0.2153333333333333
+marginal,7,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.2153333333333333
+marginal,7,window graphs,W (Cerqueira),False,False,,,0.21533333333333332
+marginal,8,true,dependence (Wald),True,True,0.1,False,0.10266666666666666
+marginal,8,estimated,dependence (Wald),True,True,0.1,False,0.10266666666666666
+marginal,8,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,False,0.10266666666666666
+marginal,8,window graphs,W (Cerqueira),False,False,,,0.10266666666666668
+marginal,9,true,dependence (Wald),False,False,0.1,False,0.17533333333333334
+marginal,9,estimated,dependence (Wald),False,False,0.1,False,0.17533333333333334
+marginal,9,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.17533333333333334
+marginal,9,window graphs,W (Cerqueira),False,False,,,0.17533333333333334
+marginal,10,true,dependence (Wald),False,False,0.1,False,0.13066666666666663
+marginal,10,estimated,dependence (Wald),False,False,0.1,False,0.13066666666666663
+marginal,10,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.13066666666666663
+marginal,10,window graphs,W (Cerqueira),False,False,,,0.13066666666666654
+marginal,11,true,dependence (Wald),False,False,0.2,False,0.15266666666666664
+marginal,11,estimated,dependence (Wald),False,False,0.2,False,0.15266666666666664
+marginal,11,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.15266666666666664
+marginal,11,window graphs,W (Cerqueira),False,False,,,0.15266666666666673
+marginal,12,true,dependence (Wald),False,False,0.0,False,0.19666666666666668
+marginal,12,estimated,dependence (Wald),False,False,0.0,False,0.19666666666666668
+marginal,12,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.19666666666666668
+marginal,12,window graphs,W (Cerqueira),False,False,,,0.19666666666666666
+marginal,13,true,dependence (Wald),False,False,0.0,False,0.14533333333333337
+marginal,13,estimated,dependence (Wald),False,False,0.0,False,0.14533333333333337
+marginal,13,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.14533333333333337
+marginal,13,window graphs,W (Cerqueira),False,False,,,0.14533333333333326
+marginal,14,true,dependence (Wald),False,False,0.1,False,0.18333333333333335
+marginal,14,estimated,dependence (Wald),False,False,0.1,False,0.18333333333333335
+marginal,14,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.18333333333333335
+marginal,14,window graphs,W (Cerqueira),False,False,,,0.1833333333333333
+marginal,15,true,dependence (Wald),False,False,0.0,False,0.17799999999999996
+marginal,15,estimated,dependence (Wald),False,False,0.0,False,0.17799999999999996
+marginal,15,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.17799999999999996
+marginal,15,window graphs,W (Cerqueira),False,False,,,0.1780000000000001
+marginal,16,true,dependence (Wald),False,False,0.2,True,0.19933333333333333
+marginal,16,estimated,dependence (Wald),False,False,0.2,True,0.19933333333333333
+marginal,16,true minus x0-x4,dependence (Wald),False,False,0.2222222222222222,True,0.19933333333333333
+marginal,16,window graphs,W (Cerqueira),False,False,,,0.1993333333333333
+marginal,17,true,dependence (Wald),False,False,0.0,False,0.16599999999999998
+marginal,17,estimated,dependence (Wald),False,False,0.0,False,0.16599999999999998
+marginal,17,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.16599999999999998
+marginal,17,window graphs,W (Cerqueira),False,False,,,0.16599999999999998
+marginal,18,true,dependence (Wald),False,False,0.0,False,0.12533333333333335
+marginal,18,estimated,dependence (Wald),False,False,0.0,False,0.12533333333333335
+marginal,18,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.12533333333333335
+marginal,18,window graphs,W (Cerqueira),False,False,,,0.1253333333333333
+marginal,19,true,dependence (Wald),False,False,0.0,False,0.15533333333333338
+marginal,19,estimated,dependence (Wald),False,False,0.0,False,0.15533333333333338
+marginal,19,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.15533333333333338
+marginal,19,window graphs,W (Cerqueira),False,False,,,0.15533333333333327
+marginal,20,true,dependence (Wald),False,False,0.1,False,0.15533333333333332
+marginal,20,estimated,dependence (Wald),False,False,0.1,False,0.15533333333333332
+marginal,20,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.15533333333333332
+marginal,20,window graphs,W (Cerqueira),False,False,,,0.15533333333333332
+marginal,21,true,dependence (Wald),False,False,0.0,False,0.15866666666666665
+marginal,21,estimated,dependence (Wald),False,False,0.0,False,0.15866666666666665
+marginal,21,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.15866666666666665
+marginal,21,window graphs,W (Cerqueira),False,False,,,0.15866666666666673
+marginal,22,true,dependence (Wald),False,False,0.0,False,0.124
+marginal,22,estimated,dependence (Wald),False,False,0.0,False,0.124
+marginal,22,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.124
+marginal,22,window graphs,W (Cerqueira),False,False,,,0.12400000000000005
+marginal,23,true,dependence (Wald),False,False,0.0,False,0.17933333333333334
+marginal,23,estimated,dependence (Wald),False,False,0.0,False,0.17933333333333334
+marginal,23,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.17933333333333334
+marginal,23,window graphs,W (Cerqueira),False,False,,,0.1793333333333334
+marginal,24,true,dependence (Wald),False,False,0.1,False,0.12666666666666662
+marginal,24,estimated,dependence (Wald),False,False,0.1,False,0.12666666666666662
+marginal,24,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.12666666666666662
+marginal,24,window graphs,W (Cerqueira),False,False,,,0.12666666666666676
+marginal,25,true,dependence (Wald),False,False,0.0,False,0.16866666666666666
+marginal,25,estimated,dependence (Wald),False,False,0.0,False,0.16866666666666666
+marginal,25,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.16866666666666666
+marginal,25,window graphs,W (Cerqueira),False,False,,,0.1686666666666667
+marginal,26,true,dependence (Wald),False,False,0.0,False,0.19866666666666666
+marginal,26,estimated,dependence (Wald),False,False,0.0,False,0.19866666666666666
+marginal,26,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.19866666666666666
+marginal,26,window graphs,W (Cerqueira),False,False,,,0.19866666666666666
+marginal,27,true,dependence (Wald),False,False,0.0,False,0.10200000000000001
+marginal,27,estimated,dependence (Wald),False,False,0.0,False,0.10200000000000001
+marginal,27,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.10200000000000001
+marginal,27,window graphs,W (Cerqueira),False,False,,,0.10199999999999998
+marginal,28,true,dependence (Wald),False,False,0.1,False,0.15933333333333335
+marginal,28,estimated,dependence (Wald),False,False,0.1,False,0.15933333333333335
+marginal,28,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.15933333333333335
+marginal,28,window graphs,W (Cerqueira),False,False,,,0.15933333333333338
+marginal,29,true,dependence (Wald),False,False,0.1,False,0.12666666666666668
+marginal,29,estimated,dependence (Wald),False,False,0.1,False,0.12666666666666668
+marginal,29,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.12666666666666668
+marginal,29,window graphs,W (Cerqueira),False,False,,,0.1266666666666667
+marginal,30,true,dependence (Wald),False,False,0.0,False,0.122
+marginal,30,estimated,dependence (Wald),False,False,0.0,False,0.122
+marginal,30,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.122
+marginal,30,window graphs,W (Cerqueira),False,False,,,0.12200000000000016
+marginal,31,true,dependence (Wald),False,False,0.0,False,0.11733333333333337
+marginal,31,estimated,dependence (Wald),False,False,0.0,False,0.11733333333333337
+marginal,31,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.11733333333333337
+marginal,31,window graphs,W (Cerqueira),False,False,,,0.11733333333333323
+marginal,32,true,dependence (Wald),False,False,0.0,False,0.12
+marginal,32,estimated,dependence (Wald),False,False,0.0,False,0.12
+marginal,32,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.12
+marginal,32,window graphs,W (Cerqueira),False,True,,,0.12000000000000005
+marginal,33,true,dependence (Wald),False,False,0.0,False,0.14799999999999996
+marginal,33,estimated,dependence (Wald),False,False,0.0,False,0.14799999999999996
+marginal,33,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.14799999999999996
+marginal,33,window graphs,W (Cerqueira),False,False,,,0.14800000000000002
+marginal,34,true,dependence (Wald),False,False,0.0,False,0.1413333333333333
+marginal,34,estimated,dependence (Wald),False,False,0.0,False,0.1413333333333333
+marginal,34,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.1413333333333333
+marginal,34,window graphs,W (Cerqueira),False,False,,,0.1413333333333333
+marginal,35,true,dependence (Wald),False,False,0.0,False,0.20599999999999996
+marginal,35,estimated,dependence (Wald),False,False,0.0,False,0.20599999999999996
+marginal,35,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.20599999999999996
+marginal,35,window graphs,W (Cerqueira),False,False,,,0.20600000000000007
+marginal,36,true,dependence (Wald),False,False,0.1,False,0.14333333333333334
+marginal,36,estimated,dependence (Wald),False,False,0.1,False,0.14333333333333334
+marginal,36,true minus x0-x4,dependence (Wald),False,False,0.2222222222222222,False,0.14333333333333334
+marginal,36,window graphs,W (Cerqueira),False,False,,,0.14333333333333348
+marginal,37,true,dependence (Wald),False,False,0.0,False,0.16999999999999996
+marginal,37,estimated,dependence (Wald),False,False,0.0,False,0.16999999999999996
+marginal,37,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.16999999999999996
+marginal,37,window graphs,W (Cerqueira),False,False,,,0.17000000000000004
+marginal,38,true,dependence (Wald),False,False,0.0,False,0.1353333333333333
+marginal,38,estimated,dependence (Wald),False,False,0.0,False,0.1353333333333333
+marginal,38,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.1353333333333333
+marginal,38,window graphs,W (Cerqueira),False,False,,,0.1353333333333333
+marginal,39,true,dependence (Wald),False,False,0.1,False,0.14333333333333337
+marginal,39,estimated,dependence (Wald),False,False,0.1,False,0.14333333333333337
+marginal,39,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.14333333333333337
+marginal,39,window graphs,W (Cerqueira),False,False,,,0.14333333333333348
+marginal,40,true,dependence (Wald),False,False,0.1,False,0.11133333333333331
+marginal,40,estimated,dependence (Wald),False,False,0.1,False,0.11133333333333331
+marginal,40,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.11133333333333331
+marginal,40,window graphs,W (Cerqueira),False,False,,,0.11133333333333345
+marginal,41,true,dependence (Wald),False,False,0.1,False,0.11066666666666666
+marginal,41,estimated,dependence (Wald),False,False,0.1,False,0.11066666666666666
+marginal,41,true minus x0-x4,dependence (Wald),False,False,0.1111111111111111,False,0.11066666666666666
+marginal,41,window graphs,W (Cerqueira),False,True,,,0.11066666666666675
+marginal,42,true,dependence (Wald),False,False,0.0,False,0.16333333333333333
+marginal,42,estimated,dependence (Wald),False,False,0.0,False,0.16333333333333333
+marginal,42,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.16333333333333333
+marginal,42,window graphs,W (Cerqueira),False,False,,,0.16333333333333327
+marginal,43,true,dependence (Wald),False,False,0.0,False,0.13533333333333333
+marginal,43,estimated,dependence (Wald),False,False,0.0,False,0.13533333333333333
+marginal,43,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.13533333333333333
+marginal,43,window graphs,W (Cerqueira),False,False,,,0.13533333333333336
+marginal,44,true,dependence (Wald),False,False,0.0,False,0.18999999999999997
+marginal,44,estimated,dependence (Wald),False,False,0.0,False,0.18999999999999997
+marginal,44,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.18999999999999997
+marginal,44,window graphs,W (Cerqueira),True,True,,,0.18999999999999995
+marginal,45,true,dependence (Wald),False,False,0.0,False,0.14933333333333337
+marginal,45,estimated,dependence (Wald),False,False,0.0,False,0.14933333333333337
+marginal,45,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.14933333333333337
+marginal,45,window graphs,W (Cerqueira),False,False,,,0.14933333333333332
+marginal,46,true,dependence (Wald),True,True,0.1,False,0.12933333333333333
+marginal,46,estimated,dependence (Wald),True,True,0.1,False,0.12933333333333333
+marginal,46,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.12933333333333333
+marginal,46,window graphs,W (Cerqueira),False,False,,,0.12933333333333347
+marginal,47,true,dependence (Wald),False,False,0.0,False,0.15666666666666668
+marginal,47,estimated,dependence (Wald),False,False,0.0,False,0.15666666666666668
+marginal,47,true minus x0-x4,dependence (Wald),False,False,0.0,False,0.15666666666666668
+marginal,47,window graphs,W (Cerqueira),False,False,,,0.1566666666666668
+marginal,48,true,dependence (Wald),False,False,0.2,False,0.13133333333333333
+marginal,48,estimated,dependence (Wald),False,False,0.2,False,0.13133333333333333
+marginal,48,true minus x0-x4,dependence (Wald),False,False,0.2222222222222222,False,0.13133333333333333
+marginal,48,window graphs,W (Cerqueira),False,False,,,0.1313333333333333
+marginal,49,true,dependence (Wald),True,True,0.2,False,0.11933333333333332
+marginal,49,estimated,dependence (Wald),True,True,0.2,False,0.11933333333333332
+marginal,49,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,False,0.11933333333333332
+marginal,49,window graphs,W (Cerqueira),True,True,,,0.11933333333333346
+coupling,0,true,dependence (Wald),True,True,0.1,True,0.04466666666666666
+coupling,0,estimated,dependence (Wald),True,True,0.1,True,0.04466666666666666
+coupling,0,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.04466666666666666
+coupling,0,window graphs,W (Cerqueira),False,False,,,0.04466666666666674
+coupling,1,true,dependence (Wald),True,True,0.1,True,0.08799999999999997
+coupling,1,estimated,dependence (Wald),True,True,0.1,True,0.08799999999999997
+coupling,1,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.08799999999999997
+coupling,1,window graphs,W (Cerqueira),False,True,,,0.08800000000000013
+coupling,2,true,dependence (Wald),True,True,0.2,True,0.04733333333333334
+coupling,2,estimated,dependence (Wald),True,True,0.2,True,0.04733333333333334
+coupling,2,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.04733333333333334
+coupling,2,window graphs,W (Cerqueira),False,False,,,0.047333333333333394
+coupling,3,true,dependence (Wald),True,True,0.1,True,0.07199999999999998
+coupling,3,estimated,dependence (Wald),True,True,0.1,True,0.07199999999999998
+coupling,3,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.07199999999999998
+coupling,3,window graphs,W (Cerqueira),False,False,,,0.0719999999999999
+coupling,4,true,dependence (Wald),True,True,0.3,True,0.07333333333333333
+coupling,4,estimated,dependence (Wald),True,True,0.3,True,0.07333333333333333
+coupling,4,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,True,0.07333333333333333
+coupling,4,window graphs,W (Cerqueira),False,True,,,0.07333333333333336
+coupling,5,true,dependence (Wald),True,True,0.3,True,0.08000000000000004
+coupling,5,estimated,dependence (Wald),True,True,0.3,True,0.08000000000000004
+coupling,5,true minus x0-x4,dependence (Wald),True,True,0.3333333333333333,True,0.08000000000000004
+coupling,5,window graphs,W (Cerqueira),False,False,,,0.08000000000000002
+coupling,6,true,dependence (Wald),True,True,0.1,True,0.11733333333333332
+coupling,6,estimated,dependence (Wald),True,True,0.1,True,0.11733333333333332
+coupling,6,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.11733333333333332
+coupling,6,window graphs,W (Cerqueira),True,True,,,0.11733333333333335
+coupling,7,true,dependence (Wald),True,True,0.1,True,0.11533333333333329
+coupling,7,estimated,dependence (Wald),True,True,0.1,True,0.11533333333333329
+coupling,7,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.11533333333333329
+coupling,7,window graphs,W (Cerqueira),False,False,,,0.1153333333333334
+coupling,8,true,dependence (Wald),True,True,0.2,True,0.10199999999999998
+coupling,8,estimated,dependence (Wald),True,True,0.2,True,0.10199999999999998
+coupling,8,true minus x0-x4,dependence (Wald),True,True,0.3333333333333333,True,0.10199999999999998
+coupling,8,window graphs,W (Cerqueira),False,False,,,0.10200000000000009
+coupling,9,true,dependence (Wald),True,True,0.1,True,0.10733333333333336
+coupling,9,estimated,dependence (Wald),True,True,0.1,True,0.10733333333333336
+coupling,9,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.10733333333333336
+coupling,9,window graphs,W (Cerqueira),True,True,,,0.10733333333333345
+coupling,10,true,dependence (Wald),True,True,0.1,True,0.07866666666666666
+coupling,10,estimated,dependence (Wald),True,True,0.1,True,0.07866666666666666
+coupling,10,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.07866666666666666
+coupling,10,window graphs,W (Cerqueira),False,True,,,0.07866666666666677
+coupling,11,true,dependence (Wald),True,True,0.2,True,0.08333333333333334
+coupling,11,estimated,dependence (Wald),True,True,0.2,True,0.08333333333333334
+coupling,11,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.08333333333333334
+coupling,11,window graphs,W (Cerqueira),True,True,,,0.08333333333333343
+coupling,12,true,dependence (Wald),True,True,0.1,True,0.09599999999999997
+coupling,12,estimated,dependence (Wald),True,True,0.1,True,0.09599999999999997
+coupling,12,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.09599999999999997
+coupling,12,window graphs,W (Cerqueira),False,True,,,0.09600000000000003
+coupling,13,true,dependence (Wald),True,True,0.2,True,0.06200000000000003
+coupling,13,estimated,dependence (Wald),True,True,0.2,True,0.06200000000000003
+coupling,13,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.06200000000000003
+coupling,13,window graphs,W (Cerqueira),False,True,,,0.062000000000000055
+coupling,14,true,dependence (Wald),True,True,0.1,True,0.15733333333333333
+coupling,14,estimated,dependence (Wald),True,True,0.1,True,0.15733333333333333
+coupling,14,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.15733333333333333
+coupling,14,window graphs,W (Cerqueira),False,False,,,0.15733333333333333
+coupling,15,true,dependence (Wald),True,True,0.3,True,0.0673333333333333
+coupling,15,estimated,dependence (Wald),True,True,0.3,True,0.0673333333333333
+coupling,15,true minus x0-x4,dependence (Wald),True,True,0.3333333333333333,True,0.0673333333333333
+coupling,15,window graphs,W (Cerqueira),False,False,,,0.0673333333333333
+coupling,16,true,dependence (Wald),True,True,0.4,True,0.06266666666666665
+coupling,16,estimated,dependence (Wald),True,True,0.4,True,0.06266666666666665
+coupling,16,true minus x0-x4,dependence (Wald),True,True,0.4444444444444444,True,0.06266666666666665
+coupling,16,window graphs,W (Cerqueira),False,True,,,0.06266666666666659
+coupling,17,true,dependence (Wald),True,True,0.1,True,0.07666666666666672
+coupling,17,estimated,dependence (Wald),True,True,0.1,True,0.07666666666666672
+coupling,17,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.07666666666666672
+coupling,17,window graphs,W (Cerqueira),False,False,,,0.07666666666666672
+coupling,18,true,dependence (Wald),True,True,0.2,True,0.09866666666666665
+coupling,18,estimated,dependence (Wald),True,True,0.2,True,0.09866666666666665
+coupling,18,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.09866666666666665
+coupling,18,window graphs,W (Cerqueira),False,False,,,0.09866666666666674
+coupling,19,true,dependence (Wald),True,True,0.3,True,0.15799999999999997
+coupling,19,estimated,dependence (Wald),True,True,0.3,True,0.15799999999999997
+coupling,19,true minus x0-x4,dependence (Wald),True,True,0.3333333333333333,True,0.15799999999999997
+coupling,19,window graphs,W (Cerqueira),False,False,,,0.15800000000000003
+coupling,20,true,dependence (Wald),True,True,0.2,True,0.07800000000000004
+coupling,20,estimated,dependence (Wald),True,True,0.2,True,0.07800000000000004
+coupling,20,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.07800000000000004
+coupling,20,window graphs,W (Cerqueira),True,True,,,0.07800000000000007
+coupling,21,true,dependence (Wald),True,True,0.1,True,0.12266666666666667
+coupling,21,estimated,dependence (Wald),True,True,0.1,True,0.12266666666666667
+coupling,21,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.12266666666666667
+coupling,21,window graphs,W (Cerqueira),True,True,,,0.1226666666666667
+coupling,22,true,dependence (Wald),True,True,0.1,True,0.07399999999999998
+coupling,22,estimated,dependence (Wald),True,True,0.1,True,0.07399999999999998
+coupling,22,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.07399999999999998
+coupling,22,window graphs,W (Cerqueira),False,False,,,0.0739999999999999
+coupling,23,true,dependence (Wald),True,True,0.3,True,0.096
+coupling,23,estimated,dependence (Wald),True,True,0.3,True,0.096
+coupling,23,true minus x0-x4,dependence (Wald),True,True,0.3333333333333333,True,0.096
+coupling,23,window graphs,W (Cerqueira),True,True,,,0.09599999999999997
+coupling,24,true,dependence (Wald),True,True,0.1,True,0.033333333333333354
+coupling,24,estimated,dependence (Wald),True,True,0.1,True,0.033333333333333354
+coupling,24,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.033333333333333354
+coupling,24,window graphs,W (Cerqueira),False,False,,,0.03333333333333344
+coupling,25,true,dependence (Wald),True,True,0.1,True,0.08466666666666667
+coupling,25,estimated,dependence (Wald),True,True,0.1,True,0.08466666666666667
+coupling,25,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.08466666666666667
+coupling,25,window graphs,W (Cerqueira),False,True,,,0.08466666666666672
+coupling,26,true,dependence (Wald),True,True,0.1,True,0.06266666666666665
+coupling,26,estimated,dependence (Wald),True,True,0.1,True,0.06266666666666665
+coupling,26,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.06266666666666665
+coupling,26,window graphs,W (Cerqueira),False,False,,,0.06266666666666665
+coupling,27,true,dependence (Wald),True,True,0.1,True,0.03666666666666665
+coupling,27,estimated,dependence (Wald),True,True,0.1,True,0.03666666666666665
+coupling,27,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.03666666666666665
+coupling,27,window graphs,W (Cerqueira),True,True,,,0.03666666666666668
+coupling,28,true,dependence (Wald),True,True,0.2,True,0.07933333333333334
+coupling,28,estimated,dependence (Wald),True,True,0.2,True,0.07933333333333334
+coupling,28,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,True,0.07933333333333334
+coupling,28,window graphs,W (Cerqueira),False,True,,,0.07933333333333342
+coupling,29,true,dependence (Wald),True,True,0.1,True,0.04733333333333334
+coupling,29,estimated,dependence (Wald),True,True,0.1,True,0.04733333333333334
+coupling,29,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.04733333333333334
+coupling,29,window graphs,W (Cerqueira),False,False,,,0.047333333333333394
+coupling,30,true,dependence (Wald),True,True,0.2,True,0.08466666666666667
+coupling,30,estimated,dependence (Wald),True,True,0.2,True,0.08466666666666667
+coupling,30,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,True,0.08466666666666667
+coupling,30,window graphs,W (Cerqueira),False,False,,,0.08466666666666672
+coupling,31,true,dependence (Wald),True,True,0.1,True,0.06666666666666665
+coupling,31,estimated,dependence (Wald),True,True,0.1,True,0.06666666666666665
+coupling,31,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.06666666666666665
+coupling,31,window graphs,W (Cerqueira),False,True,,,0.06666666666666654
+coupling,32,true,dependence (Wald),True,True,0.1,True,0.06999999999999998
+coupling,32,estimated,dependence (Wald),True,True,0.1,True,0.06999999999999998
+coupling,32,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.06999999999999998
+coupling,32,window graphs,W (Cerqueira),False,True,,,0.07
+coupling,33,true,dependence (Wald),True,True,0.1,True,0.07866666666666669
+coupling,33,estimated,dependence (Wald),True,True,0.1,True,0.07866666666666669
+coupling,33,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.07866666666666669
+coupling,33,window graphs,W (Cerqueira),True,True,,,0.07866666666666666
+coupling,34,true,dependence (Wald),True,True,0.1,True,0.08600000000000002
+coupling,34,estimated,dependence (Wald),True,True,0.1,True,0.08600000000000002
+coupling,34,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.08600000000000002
+coupling,34,window graphs,W (Cerqueira),False,False,,,0.08599999999999997
+coupling,35,true,dependence (Wald),True,True,0.2,True,0.10599999999999998
+coupling,35,estimated,dependence (Wald),True,True,0.2,True,0.10599999999999998
+coupling,35,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,True,0.10599999999999998
+coupling,35,window graphs,W (Cerqueira),False,True,,,0.10599999999999987
+coupling,36,true,dependence (Wald),True,True,0.1,True,0.11933333333333337
+coupling,36,estimated,dependence (Wald),True,True,0.1,True,0.11933333333333337
+coupling,36,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.11933333333333337
+coupling,36,window graphs,W (Cerqueira),False,False,,,0.1193333333333334
+coupling,37,true,dependence (Wald),True,True,0.1,True,0.05133333333333334
+coupling,37,estimated,dependence (Wald),True,True,0.1,True,0.05133333333333334
+coupling,37,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.05133333333333334
+coupling,37,window graphs,W (Cerqueira),False,False,,,0.0513333333333334
+coupling,38,true,dependence (Wald),True,True,0.1,True,0.08266666666666667
+coupling,38,estimated,dependence (Wald),True,True,0.1,True,0.08266666666666667
+coupling,38,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.08266666666666667
+coupling,38,window graphs,W (Cerqueira),False,True,,,0.08266666666666667
+coupling,39,true,dependence (Wald),True,True,0.2,True,0.09133333333333335
+coupling,39,estimated,dependence (Wald),True,True,0.2,True,0.09133333333333335
+coupling,39,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,True,0.09133333333333335
+coupling,39,window graphs,W (Cerqueira),False,False,,,0.09133333333333343
+coupling,40,true,dependence (Wald),True,True,0.2,True,0.04733333333333334
+coupling,40,estimated,dependence (Wald),True,True,0.2,True,0.04733333333333334
+coupling,40,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,True,0.04733333333333334
+coupling,40,window graphs,W (Cerqueira),False,False,,,0.047333333333333394
+coupling,41,true,dependence (Wald),True,True,0.3,True,0.05933333333333335
+coupling,41,estimated,dependence (Wald),True,True,0.3,True,0.05933333333333335
+coupling,41,true minus x0-x4,dependence (Wald),True,True,0.3333333333333333,True,0.05933333333333335
+coupling,41,window graphs,W (Cerqueira),False,True,,,0.059333333333333405
+coupling,42,true,dependence (Wald),True,True,0.1,True,0.06599999999999998
+coupling,42,estimated,dependence (Wald),True,True,0.1,True,0.06599999999999998
+coupling,42,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,True,0.06599999999999998
+coupling,42,window graphs,W (Cerqueira),False,True,,,0.06600000000000017
+coupling,43,true,dependence (Wald),True,True,0.1,True,0.04933333333333334
+coupling,43,estimated,dependence (Wald),True,True,0.1,True,0.04933333333333334
+coupling,43,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.04933333333333334
+coupling,43,window graphs,W (Cerqueira),False,False,,,0.049333333333333396
+coupling,44,true,dependence (Wald),True,True,0.3,True,0.10466666666666669
+coupling,44,estimated,dependence (Wald),True,True,0.3,True,0.10466666666666669
+coupling,44,true minus x0-x4,dependence (Wald),True,True,0.3333333333333333,True,0.10466666666666669
+coupling,44,window graphs,W (Cerqueira),True,True,,,0.10466666666666674
+coupling,45,true,dependence (Wald),True,True,0.1,True,0.06600000000000003
+coupling,45,estimated,dependence (Wald),True,True,0.1,True,0.06600000000000003
+coupling,45,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.06600000000000003
+coupling,45,window graphs,W (Cerqueira),False,True,,,0.06599999999999995
+coupling,46,true,dependence (Wald),True,True,0.1,True,0.08133333333333334
+coupling,46,estimated,dependence (Wald),True,True,0.1,True,0.08133333333333334
+coupling,46,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.08133333333333334
+coupling,46,window graphs,W (Cerqueira),False,True,,,0.08133333333333337
+coupling,47,true,dependence (Wald),True,True,0.1,True,0.09866666666666665
+coupling,47,estimated,dependence (Wald),True,True,0.1,True,0.09866666666666665
+coupling,47,true minus x0-x4,dependence (Wald),True,True,0.1111111111111111,True,0.09866666666666665
+coupling,47,window graphs,W (Cerqueira),False,False,,,0.09866666666666668
+coupling,48,true,dependence (Wald),True,True,0.3,True,0.09066666666666667
+coupling,48,estimated,dependence (Wald),True,True,0.3,True,0.09066666666666667
+coupling,48,true minus x0-x4,dependence (Wald),True,True,0.3333333333333333,True,0.09066666666666667
+coupling,48,window graphs,W (Cerqueira),False,False,,,0.09066666666666667
+coupling,49,true,dependence (Wald),True,True,0.2,True,0.06133333333333335
+coupling,49,estimated,dependence (Wald),True,True,0.2,True,0.06133333333333335
+coupling,49,true minus x0-x4,dependence (Wald),True,True,0.2222222222222222,True,0.06133333333333335
+coupling,49,window graphs,W (Cerqueira),True,True,,,0.06133333333333346

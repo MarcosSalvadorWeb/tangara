@@ -1,0 +1,201 @@
+% ---------------------------------------------------------------------------------------------
+\section{Aplicação 1 --- quais moedas se movem juntas?}\label{sec:fx}
+
+\subsection{Pergunta e dados}
+
+O câmbio resume como o mercado precifica cada economia. Se duas moedas continuam se movendo juntas
+\emph{depois} de considerar todas as outras, as economias estão ligadas por comércio, finanças, uma
+paridade fixa ou a exposição a uma mesma commodity. Usamos as cotações diárias de 16 moedas contra o
+dólar americano (taxas de compra ao meio-dia em Nova York, release H.10 do Federal Reserve, redistribuídas
+em \citealp{fed_h10}), de janeiro de 1999 (nascimento do euro) a dezembro de 2026: \FXdays{} dias úteis
+com todas as cotações, distribuídos em cinco regiões. As perguntas são:
+\begin{enumerate}[label=(\alph*)]
+  \item qual é o grafo de dependência condicional entre as moedas;
+  \item ele é organizado por região;
+  \item quanto do grafo é robusto às escolhas de modelagem;
+  \item o grafo mudou ao longo do tempo, em particular entre o período anterior à crise de 2008
+        (1999--2007), a década seguinte (2010--2019) e a pandemia e o período posterior (2020--2026).
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fx_currencies_01_currency_paths.pdf}
+\caption{Valor de cada moeda em dólares (janeiro de 1999 $=100$, escala logarítmica), colorido por região.}
+\label{fig:fxpaths}
+\end{figure}
+
+\subsection{Preparação: o fator dólar e a volatilidade}
+
+Todas as cotações são contra o dólar, de modo que qualquer movimento do dólar aparece em todas as moedas
+ao mesmo tempo. O primeiro componente principal dos retornos diários explica \FXpcone{} da variância
+(Figura~\ref{fig:fxcorr}, à esquerda): sem tratamento, o grafo descreveria sobretudo o dólar. Fizemos duas
+transformações, ambas com justificativa estatística:
+\begin{enumerate}
+  \item \textbf{Desvolatilização.} Cada retorno foi dividido pelo desvio-padrão dos 60 dias anteriores (sem
+        olhar o futuro). Assim, anos calmos e turbulentos produzem a mesma proporção de movimentos
+        ``grandes''. Sem isso, os estados refletiriam regimes de volatilidade, e o teste de mudança
+        detectaria mudanças de regime em vez de mudanças de dependência.
+  \item \textbf{Cesta.} Cada retorno desvolatilizado foi comparado com a média das 16 moedas (excluir a
+        própria moeda da cesta apenas reescala o retorno relativo e dá os mesmos tercis). Os tercis desse
+        retorno relativo definem três estados por dia: a moeda se enfraqueceu (0), ficou estável (1) ou se
+        fortaleceu (2) em relação às outras.
+\end{enumerate}
+
+Como a cesta é estimada a partir das próprias variáveis, ela cria uma dependência fraca entre elas. Isso
+foi medido diretamente (Seção~\ref{sec:fxcal}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fx_currencies_02_correlations.pdf}
+\caption{Correlações dos retornos diários: brutos contra o dólar (esquerda) e desvolatilizados em relação à
+cesta (direita).}\label{fig:fxcorr}
+\end{figure}
+
+\subsection{Dependência temporal}
+
+Os códigos têm autocorrelação quase nula (ACF mediana no lag 1 de \FXacf). Mesmo assim, o teste de
+Ljung--Box sobre o afastamento do estado mediano rejeita para todas as moedas: resta agrupamento de
+volatilidade mesmo depois da desvolatilização. O tamanho de bloco (máximo entre códigos e afastamento)
+chegou a \FXgap{} dias, e esse foi o intervalo usado entre janelas nos testes de mudança. A cadeia conjunta,
+com $3^{16}$ estados possíveis, não é estimável, e o relatório diz isso explicitamente.
+
+\subsection{O grafo}
+
+A penalização foi escolhida por validação cruzada temporal com a regra de um erro-padrão ($c=\FXc$). O
+grafo tem \FXedges{} arestas (Figura~\ref{fig:fxgraph}, Tabela~\ref{tab:fxedges}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fx_currencies_05_graph.pdf}
+\caption{Grafo de dependência condicional entre as moedas, 1999--2026 (estimador global). A espessura das
+arestas é proporcional à perda de pseudo-verossimilhança; as cores indicam a região.}\label{fig:fxgraph}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Arestas estimadas, com o tamanho do efeito (CMI, em nats por observação) e o sinal da associação
+condicional. ``Acima do nulo'': CMI maior que o percentil 95 da maior CMI em 20 conjuntos de dados
+substitutos com as moedas tornadas independentes.}\label{tab:fxedges}
+\input{gen/fx_edges.tex}
+\end{table}
+
+\begin{reading}
+\textbf{Leitura.} A aresta mais forte, de longe, é EUR--DKK: a coroa dinamarquesa é atrelada ao euro (ERM II),
+um controle positivo de que o método encontra uma dependência conhecida. Seguem AUD--NZD (economias vizinhas
+exportadoras de commodities), EUR--CHF, SEK--NOK (escandinavas), MXN--BRL e MXN--ZAR (emergentes de alto juro)
+e CHF--JPY (as duas moedas de ``porto seguro''). Metade das arestas liga moedas da mesma região, contra
+\FXregexp{} esperado ao acaso (razão \FXregratio, $p=\FXregp$). O sinal ajuda a interpretar: as arestas
+dentro da Europa, entre portos seguros e entre emergentes são positivas (as moedas se fortalecem juntas). As
+arestas negativas são todas fracas e ligam pares sem afinidade econômica óbvia; elas devem ser lidas com
+cautela, porque a remoção de um fator comum estimado induz justamente associações negativas fracas. O dólar canadense ficou isolado: ele acompanha o
+dólar americano, e por isso se move como a média da cesta.
+\end{reading}
+
+\paragraph{Comunidades.} As regiões organizam as arestas, mas formam blocos? A partição de maior
+modularidade tem \FXcomn{} comunidades e $Q=\FXcomQ$ com os pesos das arestas (Figura~\ref{fig:fxcom}). No
+grafo 0/1, $Q=\FXcomQzero$, e grafos aleatórios com os mesmos graus atingem, em média, $\FXcomQnull$
+($p=\FXcomp$). Na reestimação por subamostragem a partição é pouco estável (ARI médio \FXcomstab). A concordância com as regiões é baixa (ARI \FXcomari, NMI \FXcomnmi).
+\textbf{Leitura:} com 14 arestas, a modularidade não distingue blocos de moedas de um grafo aleatório. A
+homofilia regional existe no nível das arestas, mas não forma módulos separados: as ligações entre regiões
+(CHF--JPY, MXN--ZAR, GBP--BRL) costuram os grupos.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fx_currencies_05_communities.pdf}
+\caption{Comunidades do grafo cambial (esquerda) e frequência com que cada par de moedas cai na mesma
+comunidade em 100 reestimações por subamostragem (direita).}\label{fig:fxcom}
+\end{figure}
+
+\subsection{O quanto confiar}\label{sec:fxcal}
+
+\paragraph{Calibração nula.} Aplicamos o \emph{mesmo} procedimento (desvolatilização, cesta, tercis, mesmo $c$)
+a 20 conjuntos substitutos em que cada moeda foi deslocada no tempo por uma quantidade aleatória diferente.
+Isso preserva a dinâmica e a distribuição de cada moeda, mas destrói as ligações entre elas. Os substitutos
+produziram em média \FXnullmean{} arestas (no máximo \FXnullmax), todas fracas: o percentil 95 da maior CMI foi
+\FXnullthr{} nats. As \FXnullabove{} arestas reais estão acima desse limiar, de modo que nenhuma é explicável
+pelo artefato da cesta.
+
+\paragraph{Sensibilidade à modelagem.} A Tabela~\ref{tab:fxsens} repete a estimação removendo o dólar de outras
+formas. O índice de Jaccard com o grafo principal fica entre \FXsensmin{} e \FXsensmax: além das arestas mais
+fortes, o grafo depende bastante de como o fator comum é removido. Só \FXrobust{} aparecem em pelo menos quatro
+das cinco variantes. Essas são as conclusões que não dependem da modelagem.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Sensibilidade do grafo a escolhas de modelagem (mesmo $c$).}\label{tab:fxsens}
+\input{gen/fx_sensitivity.tex}
+\end{table}
+
+\paragraph{Estabilidade e testes.} Na subamostragem em blocos (metade dos blocos, sem reposição), o Jaccard
+médio com o grafo completo foi \FXbootj, e as réplicas encontram em média \FXbootrec{} das arestas de
+referência. Com metade dos dados as arestas fracas somem: o grafo é estável no núcleo e frágil na periferia.
+Para os testes por aresta, o grafo foi reestimado na primeira metade da série e suas \FXtestn{} arestas foram
+testadas na segunda metade (permutação em blocos). Foram significativas pelo critério de Benjamini--Hochberg
+\FXtestsig{} delas.
+
+\subsection{O grafo mudou?}
+
+Dividimos a série em janelas de 250 dias úteis (cerca de um ano), separadas por \FXgap{} dias, e estimamos um
+grafo por janela com o mesmo $c$ (Figura~\ref{fig:fxscan}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fx_currencies_07_change_scan.pdf}
+\caption{Varredura do ponto de mudança: estatística $T(k)$ (esquerda), Jaccard entre os grafos das janelas
+(centro) e presença, ano a ano, das arestas que mais diferem antes e depois da divisão (direita).}
+\label{fig:fxscan}
+\end{figure}
+
+\consolefile[\texttt{print(result.scan\_change(window=250, gap=\FXgap, labels=anos))}]{../../../applications/output/fx_currencies/07_change_scan.txt}
+
+\begin{reading}
+\textbf{Leitura.} O máximo de $T(k)$ ocorre na divisão antes de \FXscanlabel{} ($p=\FXscanp$ com o nulo
+permutável e $\FXscanpb$ com o nulo por blocos). Há porém outro máximo quase igual em 2007, e o relatório avisa
+que a localização é mal identificada: os dados são mais compatíveis com uma mudança gradual entre 2005 e 2011
+do que com uma quebra única. Nas comparações definidas antes de olhar os dados, as diferenças entre
+1999--2007 e 2010--2019 e entre 2010--2019 e 2020--2026 não são significativas depois da correção de Holm
+($p=\FXholmA$ e $\FXholmB$). O teste com as três amostras rejeita a homogeneidade ($W_k$: $p=\FXthreep$, nulo
+por blocos). A maior distância de variação total entre as marginais dos períodos é $\FXthreetv$, logo acima do
+limiar de 0,1: parte da diferença pode vir de mudanças nas distribuições marginais, e não na dependência.
+\textbf{Conclusão:} há evidência moderada de que a estrutura de dependência entre as moedas não foi constante
+em 1999--2026. Não há evidência de uma ruptura bem localizada. Esta conclusão é mais fraca do que a da
+primeira versão desta análise, que usava retornos sem desvolatilização e um nulo que ignorava a dependência
+entre janelas: o conselho de revisores mostrou que aquela análise era otimista (Seção~\ref{sec:discussao}).
+\end{reading}
+
+\subsection{As interações mudaram? (marginais livres)}\label{sec:fxdep}
+
+O teste com três amostras de grafos rejeita, mas as marginais também mudaram. O teste da
+Seção~\ref{sec:interacao} compara, aresta por aresta, a interação $\lambda$ entre as três eras com as
+marginais e a dependência em relação aos demais vizinhos livres (Tabela~\ref{tab:fxdep},
+Figura~\ref{fig:fxdep}). Como as variáveis têm três estados, cada aresta tem quatro log-razões de chances; a
+tabela mostra a raiz da média dos seus quadrados, e o teste usa as quatro.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Mudança das interações entre as eras com as marginais livres: tamanho da interação em cada era (rms das
+log-razões de chances), estatística de Wald com covariâncias bootstrap em blocos dentro de cada era, graus de
+liberdade e p-valores.}\label{tab:fxdep}
+\input{gen/fx_dependence.tex}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figs/fx_currencies_07_dependence_change.pdf}
+\caption{Interações por era, com intervalos de 95\%. Asterisco: mudança significativa (BH, 5\%).}\label{fig:fxdep}
+\end{figure}
+
+\begin{reading}
+\textbf{Leitura.} Com as marginais livres, \FXdepchanged{} das \FXdepn{} arestas mudaram de interação entre as
+eras (Benjamini--Hochberg a 5\%; teste global de Simes, $p=\FXdepp$).
+A mudança de dependência, portanto, não é só um efeito das marginais. Mudaram MXN--ZAR (mais forte depois da
+primeira era), AUD--NZD, KRW--SGD (mais fraca em 2020--2026), MXN--BRL, SEK--NOK e EUR--DKK. Na versão 0.5,
+EUR--DKK aparecia como não estimável: a regra antiga media a estimabilidade por um critério que descartava entradas
+bem estimadas. Com a variância de \citet{robins1986} (versão 0.6), duas das quatro log-razões da paridade são
+estimáveis em todas as eras, e o teste as usa (2 graus de liberdade por era); as outras duas, de movimentos
+discordantes quase inexistentes, continuam de fora. A
+interpretação econômica de cada mudança deve ser confirmada com dados de política cambial, porque o teste diz
+que a dependência mudou, não por quê. Uma ressalva vem da
+Observação~\ref{rem:blanket}: o condicionamento usa os vizinhos do grafo estimado em todo o período, e arestas
+que só existem numa era podem ter ficado de fora.
+\end{reading}

@@ -1,0 +1,20 @@
+[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+==============================================================================
+ tangara | Sensitivity of the currency graph to modelling choices
+ same penalty c = 1
+==============================================================================
+   variant                                      n  edges  Jaccard with main
+   ----------------------------------------  ----  -----  -----------------
+   main: devolatilised, basket of the 16     6940     14              1.000
+   not devolatilised                         6940     15              0.318
+   residuals of the first 2 principal co...  6940     16              0.154
+   weekly returns                            1456     10              0.200
+   external numeraire (THB+TWD basket)       6940     18              0.280
+   raw returns against the dollar            6940     19              0.375
+ edges in >= 4 of 5 ...... EUR-DKK, SEK-NOK, AUD-NZD
+ > Reading: the 'relative' variants remove the dollar in different ways;
+   edges found in (almost) all of them do not depend on that choice. The
+   raw-returns graph answers a different question (co-movement against the
+   dollar, dominated by the common dollar factor) and is shown only for
+   contrast.
+==============================================================================

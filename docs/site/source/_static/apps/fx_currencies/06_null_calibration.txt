@@ -1,0 +1,28 @@
+[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+==============================================================================
+ tangara | Null calibration: the same pipeline on currencies made independent
+ 20 surrogate data sets (each currency shifted in time by a random amount)
+==============================================================================
+ surrogate edges ......... mean 3.1, max 5
+ 95% of max surrogate CMI .. 0.0040 nats
+ real edges above it ..... 14 of 14
+   u    v       cmi  association  above_null
+   ---  ---  ------  -----------  ----------
+   EUR  DKK  0.7004       +0.903  yes
+   AUD  NZD  0.1045       +0.433  yes
+   EUR  CHF  0.0947       +0.128  yes
+   SEK  NOK  0.0539       +0.270  yes
+   MXN  BRL  0.0373       +0.249  yes
+   SEK  DKK  0.0324       +0.065  yes
+   CHF  JPY  0.0252       +0.223  yes
+   EUR  INR  0.0247       -0.062  yes
+   MXN  ZAR  0.0181       +0.167  yes
+   NOK  JPY  0.0151       -0.140  yes
+   GBP  BRL  0.0126       -0.132  yes
+   INR  AUD  0.0109       -0.131  yes
+   GBP  KRW  0.0096       -0.120  yes
+   KRW  SGD  0.0081       +0.108  yes
+ > Reading: edges marked 'no' are as weak as the links that the basket
+   construction creates between independent currencies; only the others are
+   interpreted as economic links.
+==============================================================================

@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>API reference / Referência da API &#8212; tangara 0.6.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="static/custom.css?v=59b2c633" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="static/documentation_options.js?v=3437f9b5"></script>
+    <script src="static/doctools.js?v=fd6eb6e6"></script>
+    <script src="static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="tangara.fit_graph" href="generated/tangara.fit_graph.html" />
+    <link rel="prev" title="Novidades da 0.6.1" href="pt/mudancas.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.6.1" />
+  
+    
+    <script src="static/searchtools.js"></script>
+    <script src="static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">tangara 0.6.1</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="en/index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="en/index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.fit_graph.html">tangara.fit_graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.analyze_temporal.html">tangara.analyze_temporal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.fit_unit_graph.html">tangara.fit_unit_graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.scan_graph_change.html">tangara.scan_graph_change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.test_graph_change.html">tangara.test_graph_change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.graph_samples.html">tangara.graph_samples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.test_dependence_change.html">tangara.test_dependence_change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.test_interaction.html">tangara.test_interaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.find_communities.html">tangara.find_communities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.analyze_graph.html">tangara.analyze_graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.check_data.html">tangara.check_data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.check_mixing.html">tangara.check_mixing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.load_example.html">tangara.load_example</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.input_format.html">tangara.input_format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.format_data.html">tangara.format_data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.from_long.html">tangara.from_long</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.events_to_table.html">tangara.events_to_table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.impute_missing.html">tangara.impute_missing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.FormattedData.html">tangara.FormattedData</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.prepare.html">tangara.prepare</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.block_lengths.html">tangara.block_lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.set_seed.html">tangara.set_seed</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.export_graph.html">tangara.export_graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.passes_to_table.html">tangara.passes_to_table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.simulate_football.html">tangara.simulate_football</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.dated_markets.html">tangara.dated_markets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.motif_counts.html">tangara.motif_counts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.DataCheck.html">tangara.DataCheck</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.MixingCheck.html">tangara.MixingCheck</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.GraphStructure.html">tangara.GraphStructure</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.GraphResult.html">tangara.GraphResult</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.TemporalAnalysis.html">tangara.TemporalAnalysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.UnitGraph.html">tangara.UnitGraph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.GraphSample.html">tangara.GraphSample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.GraphChangeTest.html">tangara.GraphChangeTest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.GraphChangeScan.html">tangara.GraphChangeScan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.Communities.html">tangara.Communities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.InteractionTest.html">tangara.InteractionTest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.DependenceChangeTest.html">tangara.DependenceChangeTest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.inference.GraphBootstrapResult.html">tangara.inference.GraphBootstrapResult</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.inference.EdgeTestResult.html">tangara.inference.EdgeTestResult</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.inference.ConvergenceResult.html">tangara.inference.ConvergenceResult</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.bootstrap_graph.html">tangara.bootstrap_graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.test_edges.html">tangara.test_edges</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.convergence_curve.html">tangara.convergence_curve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.compare_bootstrap_schemes.html">tangara.compare_bootstrap_schemes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.jaccard.html">tangara.jaccard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.homophily_test.html">tangara.homophily_test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.graph_overlap_test.html">tangara.graph_overlap_test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.mantel_test.html">tangara.mantel_test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.morans_i.html">tangara.morans_i</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.spatial_knn_graph.html">tangara.spatial_knn_graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.haversine_matrix.html">tangara.haversine_matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.taxonomic_distance.html">tangara.taxonomic_distance</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.GlobalGraphEstimator.html">tangara.GlobalGraphEstimator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.NodewiseGraphEstimator.html">tangara.NodewiseGraphEstimator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.NeighborhoodSelector.html">tangara.NeighborhoodSelector</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.GreedyInfluenceSelector.html">tangara.GreedyInfluenceSelector</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.ConditionalProbabilityModel.html">tangara.ConditionalProbabilityModel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.GradientConditionalModel.html">tangara.GradientConditionalModel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.NeighborhoodSearchCV.html">tangara.NeighborhoodSearchCV</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.tune_hyperparameters.html">tangara.tune_hyperparameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.tune_graph.html">tangara.tune_graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.make_graph_estimator.html">tangara.make_graph_estimator</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.TemporalSplit.html">tangara.TemporalSplit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.HoldoutSplit.html">tangara.HoldoutSplit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.KFoldSplit.html">tangara.KFoldSplit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.BlockedKFold.html">tangara.BlockedKFold</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.MonteCarloSplit.html">tangara.MonteCarloSplit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.RepeatedKFold.html">tangara.RepeatedKFold</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.StratifiedKFoldSplit.html">tangara.StratifiedKFoldSplit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.make_cv.html">tangara.make_cv</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.SearchSpace.html">tangara.SearchSpace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.Grid.html">tangara.Grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.Uniform.html">tangara.Uniform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.LogUniform.html">tangara.LogUniform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.IntUniform.html">tangara.IntUniform</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.simulate_glauber.html">tangara.simulate_glauber</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.simulate_binary_mrf.html">tangara.simulate_binary_mrf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.simulate_dag_mrf.html">tangara.simulate_dag_mrf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.social_network_opinions.html">tangara.social_network_opinions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.stock_market_moves.html">tangara.stock_market_moves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.eeg_like_activity.html">tangara.eeg_like_activity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.binarize.html">tangara.binarize</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.discretize.html">tangara.discretize</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.add_lags.html">tangara.add_lags</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.diagnostics.temporal_report.html">tangara.diagnostics.temporal_report</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.diagnostics.acf_test.html">tangara.diagnostics.acf_test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.diagnostics.ljung_box.html">tangara.diagnostics.ljung_box</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.diagnostics.runs_test.html">tangara.diagnostics.runs_test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.diagnostics.markov_order_test.html">tangara.diagnostics.markov_order_test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.diagnostics.optimal_block_length.html">tangara.diagnostics.optimal_block_length</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.diagnostics.psi_coefficients.html">tangara.diagnostics.psi_coefficients</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.diagnostics.fit_mixing_rate.html">tangara.diagnostics.fit_mixing_rate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.diagnostics.markov_mixing.html">tangara.diagnostics.markov_mixing</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.set_config.html">tangara.set_config</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.get_config.html">tangara.get_config</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.config_context.html">tangara.config_context</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.bird_palette.html">tangara.bird_palette</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.bird_palettes.html">tangara.bird_palettes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.bird_cmap.html">tangara.bird_cmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.use_birds.html">tangara.use_birds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/tangara.show_birds.html">tangara.show_birds</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">API reference / Referência da API</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="api-reference-referencia-da-api">
+<h1>API reference / Referência da API<a class="headerlink" href="#api-reference-referencia-da-api" title="Link to this heading">#</a></h1>
+<p>Docstrings are in English. Every function and class listed here is importable from the top level
+(<code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">tangara</span> <span class="pre">as</span> <span class="pre">tg</span></code>). / As docstrings estão em inglês; tudo é importável de <code class="docutils literal notranslate"><span class="pre">tangara</span></code>.</p>
+<section id="start-here-comece-aqui">
+<h2>Start here / Comece aqui<a class="headerlink" href="#start-here-comece-aqui" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.fit_graph.html#tangara.fit_graph" title="tangara.fit_graph"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit_graph</span></code></a></p></td>
+<td><p>Estimate the Markov graph of a multivariate discrete series in one call.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.analyze_temporal.html#tangara.analyze_temporal" title="tangara.analyze_temporal"><code class="xref py py-obj docutils literal notranslate"><span class="pre">analyze_temporal</span></code></a></p></td>
+<td><p>Dependence and mixing diagnostics for every variable (and the joint chain when feasible).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.fit_unit_graph.html#tangara.fit_unit_graph" title="tangara.fit_unit_graph"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit_unit_graph</span></code></a></p></td>
+<td><p>Build a graph between units from their covariates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.scan_graph_change.html#tangara.scan_graph_change" title="tangara.scan_graph_change"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scan_graph_change</span></code></a></p></td>
+<td><p>Locate a change in the graph along a series of window graphs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.test_graph_change.html#tangara.test_graph_change" title="tangara.test_graph_change"><code class="xref py py-obj docutils literal notranslate"><span class="pre">test_graph_change</span></code></a></p></td>
+<td><p>Test whether two (or more) samples of graphs come from the same distribution.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.graph_samples.html#tangara.graph_samples" title="tangara.graph_samples"><code class="xref py py-obj docutils literal notranslate"><span class="pre">graph_samples</span></code></a></p></td>
+<td><p>Estimate one graph per window (time series) or per chunk (independent rows).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.test_dependence_change.html#tangara.test_dependence_change" title="tangara.test_dependence_change"><code class="xref py py-obj docutils literal notranslate"><span class="pre">test_dependence_change</span></code></a></p></td>
+<td><p>Test, edge by edge, whether the interaction changed between periods, with marginals held fixed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.test_interaction.html#tangara.test_interaction" title="tangara.test_interaction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">test_interaction</span></code></a></p></td>
+<td><p>Test and estimate the interaction of one pair <code class="docutils literal notranslate"><span class="pre">u</span> <span class="pre">-</span> <span class="pre">v</span></code> given a conditioning set.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.find_communities.html#tangara.find_communities" title="tangara.find_communities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">find_communities</span></code></a></p></td>
+<td><p>Find communities of a graph.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.analyze_graph.html#tangara.analyze_graph" title="tangara.analyze_graph"><code class="xref py py-obj docutils literal notranslate"><span class="pre">analyze_graph</span></code></a></p></td>
+<td><p>Structure of an estimated graph: summary, centralities, key nodes, bridges, motifs, stability.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.check_data.html#tangara.check_data" title="tangara.check_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_data</span></code></a></p></td>
+<td><p>Diagnose a data table before estimating a graph.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.check_mixing.html#tangara.check_mixing" title="tangara.check_mixing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_mixing</span></code></a></p></td>
+<td><p>Is the series dependent, does the dependence fade, which blocks to use? One table, one figure.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.load_example.html#tangara.load_example" title="tangara.load_example"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_example</span></code></a></p></td>
+<td><p>Load one of the built-in examples.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="data-examples-and-reproducibility-dados-exemplos-e-reprodutibilidade">
+<h2>Data, examples and reproducibility / Dados, exemplos e reprodutibilidade<a class="headerlink" href="#data-examples-and-reproducibility-dados-exemplos-e-reprodutibilidade" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.input_format.html#tangara.input_format" title="tangara.input_format"><code class="xref py py-obj docutils literal notranslate"><span class="pre">input_format</span></code></a></p></td>
+<td><p>Print (and return) the expected layout of the input data, with an example.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.format_data.html#tangara.format_data" title="tangara.format_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">format_data</span></code></a></p></td>
+<td><p>Clean a table and put it in the format of tangara, saying what was changed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.from_long.html#tangara.from_long" title="tangara.from_long"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_long</span></code></a></p></td>
+<td><p>Pivot a long table (one row per time x variable) into the wide table of tangara.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.events_to_table.html#tangara.events_to_table" title="tangara.events_to_table"><code class="xref py py-obj docutils literal notranslate"><span class="pre">events_to_table</span></code></a></p></td>
+<td><p>A list of interactions (<code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">source</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code>) -&gt; 0/1 involvement of every node per time slot.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.impute_missing.html#tangara.impute_missing" title="tangara.impute_missing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">impute_missing</span></code></a></p></td>
+<td><p>Fill missing discrete values from the estimated graph (simple example).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.FormattedData.html#tangara.FormattedData" title="tangara.FormattedData"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FormattedData</span></code></a></p></td>
+<td><p>Output of <a class="reference internal" href="generated/tangara.format_data.html#tangara.format_data" title="tangara.format_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">format_data()</span></code></a>: the cleaned table and the log of every change.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.prepare.html#tangara.prepare" title="tangara.prepare"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepare</span></code></a></p></td>
+<td><p>From raw data to the integer-coded table expected by <a class="reference internal" href="generated/tangara.fit_graph.html#tangara.fit_graph" title="tangara.fit_graph"><code class="xref py py-func docutils literal notranslate"><span class="pre">tangara.fit_graph()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.block_lengths.html#tangara.block_lengths" title="tangara.block_lengths"><code class="xref py py-obj docutils literal notranslate"><span class="pre">block_lengths</span></code></a></p></td>
+<td><p>The default block lengths of every resampling tool of the package for the data <code class="docutils literal notranslate"><span class="pre">X</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.set_seed.html#tangara.set_seed" title="tangara.set_seed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_seed</span></code></a></p></td>
+<td><p>Make every random step of the package reproducible from one number.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.export_graph.html#tangara.export_graph" title="tangara.export_graph"><code class="xref py py-obj docutils literal notranslate"><span class="pre">export_graph</span></code></a></p></td>
+<td><p>Write a graph to a file (or return a NetworkX graph).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.passes_to_table.html#tangara.passes_to_table" title="tangara.passes_to_table"><code class="xref py py-obj docutils literal notranslate"><span class="pre">passes_to_table</span></code></a></p></td>
+<td><p>Turn an event list of interactions (passes, messages, trades) into the 0/1 table of tangara.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.simulate_football.html#tangara.simulate_football" title="tangara.simulate_football"><code class="xref py py-obj docutils literal notranslate"><span class="pre">simulate_football</span></code></a></p></td>
+<td><p>Example 4 - passes of a football team over one match (binary, small).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.dated_markets.html#tangara.dated_markets" title="tangara.dated_markets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dated_markets</span></code></a></p></td>
+<td><p>Example 5 - daily moves of six assets with a dated change of dependence (ternary).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.motif_counts.html#tangara.motif_counts" title="tangara.motif_counts"><code class="xref py py-obj docutils literal notranslate"><span class="pre">motif_counts</span></code></a></p></td>
+<td><p>Counts of the undirected motifs on 3 and 4 nodes in a 0/1 adjacency matrix.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.DataCheck.html#tangara.DataCheck" title="tangara.DataCheck"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataCheck</span></code></a></p></td>
+<td><p>Output of <a class="reference internal" href="generated/tangara.check_data.html#tangara.check_data" title="tangara.check_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_data()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.MixingCheck.html#tangara.MixingCheck" title="tangara.MixingCheck"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MixingCheck</span></code></a></p></td>
+<td><p>Output of <a class="reference internal" href="generated/tangara.check_mixing.html#tangara.check_mixing" title="tangara.check_mixing"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_mixing()</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.GraphStructure.html#tangara.GraphStructure" title="tangara.GraphStructure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GraphStructure</span></code></a></p></td>
+<td><p>Output of <a class="reference internal" href="generated/tangara.analyze_graph.html#tangara.analyze_graph" title="tangara.analyze_graph"><code class="xref py py-func docutils literal notranslate"><span class="pre">analyze_graph()</span></code></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="results-resultados">
+<h2>Results / Resultados<a class="headerlink" href="#results-resultados" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.GraphResult.html#tangara.GraphResult" title="tangara.GraphResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GraphResult</span></code></a></p></td>
+<td><p>Everything about an estimated graph, with one-call follow-up analyses.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.TemporalAnalysis.html#tangara.TemporalAnalysis" title="tangara.TemporalAnalysis"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TemporalAnalysis</span></code></a></p></td>
+<td><p>Output of <a class="reference internal" href="generated/tangara.analyze_temporal.html#tangara.analyze_temporal" title="tangara.analyze_temporal"><code class="xref py py-func docutils literal notranslate"><span class="pre">analyze_temporal()</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.UnitGraph.html#tangara.UnitGraph" title="tangara.UnitGraph"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UnitGraph</span></code></a></p></td>
+<td><p>Graph between units.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.GraphSample.html#tangara.GraphSample" title="tangara.GraphSample"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GraphSample</span></code></a></p></td>
+<td><p>A sample of graphs on the same nodes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.GraphChangeTest.html#tangara.GraphChangeTest" title="tangara.GraphChangeTest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GraphChangeTest</span></code></a></p></td>
+<td><p>Output of <a class="reference internal" href="generated/tangara.test_graph_change.html#tangara.test_graph_change" title="tangara.test_graph_change"><code class="xref py py-func docutils literal notranslate"><span class="pre">test_graph_change()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.GraphChangeScan.html#tangara.GraphChangeScan" title="tangara.GraphChangeScan"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GraphChangeScan</span></code></a></p></td>
+<td><p>Output of <a class="reference internal" href="generated/tangara.scan_graph_change.html#tangara.scan_graph_change" title="tangara.scan_graph_change"><code class="xref py py-func docutils literal notranslate"><span class="pre">scan_graph_change()</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.Communities.html#tangara.Communities" title="tangara.Communities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Communities</span></code></a></p></td>
+<td><p>Partition of the nodes of a graph into communities (see <a class="reference internal" href="generated/tangara.find_communities.html#tangara.find_communities" title="tangara.find_communities"><code class="xref py py-func docutils literal notranslate"><span class="pre">find_communities()</span></code></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.InteractionTest.html#tangara.InteractionTest" title="tangara.InteractionTest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InteractionTest</span></code></a></p></td>
+<td><p>Output of <a class="reference internal" href="generated/tangara.test_interaction.html#tangara.test_interaction" title="tangara.test_interaction"><code class="xref py py-func docutils literal notranslate"><span class="pre">test_interaction()</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.DependenceChangeTest.html#tangara.DependenceChangeTest" title="tangara.DependenceChangeTest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DependenceChangeTest</span></code></a></p></td>
+<td><p>Output of <a class="reference internal" href="generated/tangara.test_dependence_change.html#tangara.test_dependence_change" title="tangara.test_dependence_change"><code class="xref py py-func docutils literal notranslate"><span class="pre">test_dependence_change()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.inference.GraphBootstrapResult.html#tangara.inference.GraphBootstrapResult" title="tangara.inference.GraphBootstrapResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">inference.GraphBootstrapResult</span></code></a></p></td>
+<td><p>Output of <code class="xref py py-func docutils literal notranslate"><span class="pre">graph_bootstrap()</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.inference.EdgeTestResult.html#tangara.inference.EdgeTestResult" title="tangara.inference.EdgeTestResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">inference.EdgeTestResult</span></code></a></p></td>
+<td><p>Output of <a class="reference internal" href="generated/tangara.test_edges.html#tangara.test_edges" title="tangara.test_edges"><code class="xref py py-func docutils literal notranslate"><span class="pre">test_edges()</span></code></a>: the table of <code class="xref py py-func docutils literal notranslate"><span class="pre">edge_permutation_test()</span></code> with a formatted report.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.inference.ConvergenceResult.html#tangara.inference.ConvergenceResult" title="tangara.inference.ConvergenceResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">inference.ConvergenceResult</span></code></a></p></td>
+<td><p>Output of <a class="reference internal" href="generated/tangara.convergence_curve.html#tangara.convergence_curve" title="tangara.convergence_curve"><code class="xref py py-func docutils literal notranslate"><span class="pre">convergence_curve()</span></code></a>: Jaccard with the full-data graph against the sub-sample size.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="validation-validacao">
+<h2>Validation / Validação<a class="headerlink" href="#validation-validacao" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.bootstrap_graph.html#tangara.bootstrap_graph" title="tangara.bootstrap_graph"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bootstrap_graph</span></code></a></p></td>
+<td><p>v0.4 name of <code class="xref py py-func docutils literal notranslate"><span class="pre">graph_bootstrap()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.test_edges.html#tangara.test_edges" title="tangara.test_edges"><code class="xref py py-obj docutils literal notranslate"><span class="pre">test_edges</span></code></a></p></td>
+<td><p>Permutation tests for the edges (formatted version of <code class="xref py py-func docutils literal notranslate"><span class="pre">edge_permutation_test()</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.convergence_curve.html#tangara.convergence_curve" title="tangara.convergence_curve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">convergence_curve</span></code></a></p></td>
+<td><p>Formatted version of <code class="xref py py-func docutils literal notranslate"><span class="pre">graph_convergence()</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.compare_bootstrap_schemes.html#tangara.compare_bootstrap_schemes" title="tangara.compare_bootstrap_schemes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compare_bootstrap_schemes</span></code></a></p></td>
+<td><p><code class="xref py py-func docutils literal notranslate"><span class="pre">graph_bootstrap()</span></code> under several schemes, one summary row each.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.jaccard.html#tangara.jaccard" title="tangara.jaccard"><code class="xref py py-obj docutils literal notranslate"><span class="pre">jaccard</span></code></a></p></td>
+<td><p>Jaccard index between the edge sets of two adjacency matrices.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.homophily_test.html#tangara.homophily_test" title="tangara.homophily_test"><code class="xref py py-obj docutils literal notranslate"><span class="pre">homophily_test</span></code></a></p></td>
+<td><p>Share of edges joining units with the same label vs. random relabelling.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.graph_overlap_test.html#tangara.graph_overlap_test" title="tangara.graph_overlap_test"><code class="xref py py-obj docutils literal notranslate"><span class="pre">graph_overlap_test</span></code></a></p></td>
+<td><p>Jaccard between two graphs on the same units, QAP p-value (random relabelling of B's nodes).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.mantel_test.html#tangara.mantel_test" title="tangara.mantel_test"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mantel_test</span></code></a></p></td>
+<td><p>Mantel test between two distance matrices (correlation of the off-diagonal entries).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.morans_i.html#tangara.morans_i" title="tangara.morans_i"><code class="xref py py-obj docutils literal notranslate"><span class="pre">morans_i</span></code></a></p></td>
+<td><p>Moran's I of a variable on a graph (binary weights) with a permutation p-value.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.spatial_knn_graph.html#tangara.spatial_knn_graph" title="tangara.spatial_knn_graph"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spatial_knn_graph</span></code></a></p></td>
+<td><p>kNN graph from coordinates (<code class="docutils literal notranslate"><span class="pre">haversine=True</span></code> expects columns latitude, longitude in degrees).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.haversine_matrix.html#tangara.haversine_matrix" title="tangara.haversine_matrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">haversine_matrix</span></code></a></p></td>
+<td><p>Great-circle distances in km between all pairs of (lat, lon) points.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.taxonomic_distance.html#tangara.taxonomic_distance" title="tangara.taxonomic_distance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">taxonomic_distance</span></code></a></p></td>
+<td><p>Distance from a hierarchy of labels, finest last (e.g. Order, Family, Genus).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="estimators-estimadores">
+<h2>Estimators / Estimadores<a class="headerlink" href="#estimators-estimadores" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.GlobalGraphEstimator.html#tangara.GlobalGraphEstimator" title="tangara.GlobalGraphEstimator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GlobalGraphEstimator</span></code></a></p></td>
+<td><p>Global penalised pseudo-likelihood graph estimator (Leonardi &amp; Severino, 2023).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.NodewiseGraphEstimator.html#tangara.NodewiseGraphEstimator" title="tangara.NodewiseGraphEstimator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NodewiseGraphEstimator</span></code></a></p></td>
+<td><p>Estimate the Markov graph node by node.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.NeighborhoodSelector.html#tangara.NeighborhoodSelector" title="tangara.NeighborhoodSelector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NeighborhoodSelector</span></code></a></p></td>
+<td><p>Select the Markov neighbourhood of a discrete target and fit <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">|</span> <span class="pre">x_W)</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.GreedyInfluenceSelector.html#tangara.GreedyInfluenceSelector" title="tangara.GreedyInfluenceSelector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GreedyInfluenceSelector</span></code></a></p></td>
+<td><p>Greedy (Bresler-type) neighbourhood selection with KL conditional influence.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.ConditionalProbabilityModel.html#tangara.ConditionalProbabilityModel" title="tangara.ConditionalProbabilityModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ConditionalProbabilityModel</span></code></a></p></td>
+<td><p>Laplace-smoothed empirical estimate of <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">|</span> <span class="pre">x_W)</span></code> for a fixed <code class="docutils literal notranslate"><span class="pre">W</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.GradientConditionalModel.html#tangara.GradientConditionalModel" title="tangara.GradientConditionalModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GradientConditionalModel</span></code></a></p></td>
+<td><p>Softmax model for <code class="docutils literal notranslate"><span class="pre">P(y</span> <span class="pre">|</span> <span class="pre">x_W)</span></code> fitted by mini-batch SGD.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.NeighborhoodSearchCV.html#tangara.NeighborhoodSearchCV" title="tangara.NeighborhoodSearchCV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NeighborhoodSearchCV</span></code></a></p></td>
+<td><p>Hyper-parameter search for <code class="xref py py-class docutils literal notranslate"><span class="pre">MRFNeighborhoodSelector</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.tune_hyperparameters.html#tangara.tune_hyperparameters" title="tangara.tune_hyperparameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tune_hyperparameters</span></code></a></p></td>
+<td><p>Run <code class="xref py py-class docutils literal notranslate"><span class="pre">MRFSearchCV</span></code> and return the result together with the tuning figure.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.tune_graph.html#tangara.tune_graph" title="tangara.tune_graph"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tune_graph</span></code></a></p></td>
+<td><p>Choose the graph-level penalty by cross-validation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.make_graph_estimator.html#tangara.make_graph_estimator" title="tangara.make_graph_estimator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_graph_estimator</span></code></a></p></td>
+<td><p>Graph estimator for <code class="docutils literal notranslate"><span class="pre">method</span></code> with its main parameter set to <code class="docutils literal notranslate"><span class="pre">value</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="cross-validation-and-search-validacao-cruzada-e-busca">
+<h2>Cross-validation and search / Validação cruzada e busca<a class="headerlink" href="#cross-validation-and-search-validacao-cruzada-e-busca" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.TemporalSplit.html#tangara.TemporalSplit" title="tangara.TemporalSplit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TemporalSplit</span></code></a></p></td>
+<td><p>Forward-chaining CV: train on the past, validate on the next block.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.HoldoutSplit.html#tangara.HoldoutSplit" title="tangara.HoldoutSplit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HoldoutSplit</span></code></a></p></td>
+<td><p>One train/validation split (default 80/20).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.KFoldSplit.html#tangara.KFoldSplit" title="tangara.KFoldSplit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KFoldSplit</span></code></a></p></td>
+<td><p>K-fold cross-validation, optionally shuffled.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.BlockedKFold.html#tangara.BlockedKFold" title="tangara.BlockedKFold"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BlockedKFold</span></code></a></p></td>
+<td><p>Contiguous-block K-fold with optional buffers (hv-block CV).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.MonteCarloSplit.html#tangara.MonteCarloSplit" title="tangara.MonteCarloSplit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MonteCarloSplit</span></code></a></p></td>
+<td><p>Repeated random hold-out (a.k.a.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.RepeatedKFold.html#tangara.RepeatedKFold" title="tangara.RepeatedKFold"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RepeatedKFold</span></code></a></p></td>
+<td><p>Shuffled K-fold repeated <code class="docutils literal notranslate"><span class="pre">n_repeats</span></code> times (K x R splits).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.StratifiedKFoldSplit.html#tangara.StratifiedKFoldSplit" title="tangara.StratifiedKFoldSplit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StratifiedKFoldSplit</span></code></a></p></td>
+<td><p>Stratified K-fold (class proportions preserved in each fold); needs <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.make_cv.html#tangara.make_cv" title="tangara.make_cv"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_cv</span></code></a></p></td>
+<td><p>Build a splitter from a name (see module docstring) or pass one through.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.SearchSpace.html#tangara.SearchSpace" title="tangara.SearchSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SearchSpace</span></code></a></p></td>
+<td><p>Hyper-parameter search space for <code class="xref py py-class docutils literal notranslate"><span class="pre">MRFSearchCV</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.Grid.html#tangara.Grid" title="tangara.Grid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Grid</span></code></a></p></td>
+<td><p>Finite set of values.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.Uniform.html#tangara.Uniform" title="tangara.Uniform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Uniform</span></code></a></p></td>
+<td><p>Continuous U(low, high).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.LogUniform.html#tangara.LogUniform" title="tangara.LogUniform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LogUniform</span></code></a></p></td>
+<td><p>Continuous log-uniform on [low, high] (low &gt; 0).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.IntUniform.html#tangara.IntUniform" title="tangara.IntUniform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IntUniform</span></code></a></p></td>
+<td><p>Integers low..high (inclusive).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="data-dados">
+<h2>Data / Dados<a class="headerlink" href="#data-dados" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.simulate_glauber.html#tangara.simulate_glauber" title="tangara.simulate_glauber"><code class="xref py py-obj docutils literal notranslate"><span class="pre">simulate_glauber</span></code></a></p></td>
+<td><p>Multivariate series from the Glauber dynamics of a Potts model on a graph.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.simulate_binary_mrf.html#tangara.simulate_binary_mrf" title="tangara.simulate_binary_mrf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">simulate_binary_mrf</span></code></a></p></td>
+<td><p>Binary features and a binary target whose Markov neighbourhood is known.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.simulate_dag_mrf.html#tangara.simulate_dag_mrf" title="tangara.simulate_dag_mrf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">simulate_dag_mrf</span></code></a></p></td>
+<td><p>Sample a Markov random field through a Bayesian network (Carvalho, 2023, sec.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.social_network_opinions.html#tangara.social_network_opinions" title="tangara.social_network_opinions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">social_network_opinions</span></code></a></p></td>
+<td><p>Example 1 — opinion dynamics in a friendship network (binary).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.stock_market_moves.html#tangara.stock_market_moves" title="tangara.stock_market_moves"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stock_market_moves</span></code></a></p></td>
+<td><p>Example 2 — daily moves of nine stocks in three sectors (ternary).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.eeg_like_activity.html#tangara.eeg_like_activity" title="tangara.eeg_like_activity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">eeg_like_activity</span></code></a></p></td>
+<td><p>Example 3 — EEG-like binary activity on a 10-20 montage subset.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.binarize.html#tangara.binarize" title="tangara.binarize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">binarize</span></code></a></p></td>
+<td><p>Map each column to <code class="docutils literal notranslate"><span class="pre">{0,</span> <span class="pre">1}</span></code> (1 above the threshold).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.discretize.html#tangara.discretize" title="tangara.discretize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">discretize</span></code></a></p></td>
+<td><p>Quantile discretisation of each column into <code class="docutils literal notranslate"><span class="pre">n_states</span></code> levels.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.add_lags.html#tangara.add_lags" title="tangara.add_lags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_lags</span></code></a></p></td>
+<td><p>Append lagged copies of the columns (and optionally of the target).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="diagnostics-diagnosticos-tangara-diagnostics">
+<h2>Diagnostics / Diagnósticos (<code class="docutils literal notranslate"><span class="pre">tangara.diagnostics</span></code>)<a class="headerlink" href="#diagnostics-diagnosticos-tangara-diagnostics" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.diagnostics.temporal_report.html#tangara.diagnostics.temporal_report" title="tangara.diagnostics.temporal_report"><code class="xref py py-obj docutils literal notranslate"><span class="pre">temporal_report</span></code></a></p></td>
+<td><p>One row per column of <code class="docutils literal notranslate"><span class="pre">X</span></code> with the main dependence diagnostics.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.diagnostics.acf_test.html#tangara.diagnostics.acf_test" title="tangara.diagnostics.acf_test"><code class="xref py py-obj docutils literal notranslate"><span class="pre">acf_test</span></code></a></p></td>
+<td><p>ACF and PACF with Bartlett bands and Ljung–Box Q statistics per lag.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.diagnostics.ljung_box.html#tangara.diagnostics.ljung_box" title="tangara.diagnostics.ljung_box"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ljung_box</span></code></a></p></td>
+<td><p>Ljung–Box test of no autocorrelation up to <code class="docutils literal notranslate"><span class="pre">lags</span></code> (H0: white noise).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.diagnostics.runs_test.html#tangara.diagnostics.runs_test" title="tangara.diagnostics.runs_test"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runs_test</span></code></a></p></td>
+<td><p>Wald–Wolfowitz runs test (H0: the binary sequence is i.i.d.).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.diagnostics.markov_order_test.html#tangara.diagnostics.markov_order_test" title="tangara.diagnostics.markov_order_test"><code class="xref py py-obj docutils literal notranslate"><span class="pre">markov_order_test</span></code></a></p></td>
+<td><p>Order of a finite-state Markov chain.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.diagnostics.optimal_block_length.html#tangara.diagnostics.optimal_block_length" title="tangara.diagnostics.optimal_block_length"><code class="xref py py-obj docutils literal notranslate"><span class="pre">optimal_block_length</span></code></a></p></td>
+<td><p>Politis &amp; White (2004) automatic block length, with the Patton, Politis &amp; White (2009) correction, for the stationary (SB) and circular (CB) bootstrap.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.diagnostics.psi_coefficients.html#tangara.diagnostics.psi_coefficients" title="tangara.diagnostics.psi_coefficients"><code class="xref py py-obj docutils literal notranslate"><span class="pre">psi_coefficients</span></code></a></p></td>
+<td><p>Plug-in psi-mixing coefficients of a (sub)vector process, with a noise floor.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.diagnostics.fit_mixing_rate.html#tangara.diagnostics.fit_mixing_rate" title="tangara.diagnostics.fit_mixing_rate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit_mixing_rate</span></code></a></p></td>
+<td><p>Fit <code class="docutils literal notranslate"><span class="pre">psi(l)</span> <span class="pre">=</span> <span class="pre">C</span> <span class="pre">rho^l</span></code> and <code class="docutils literal notranslate"><span class="pre">psi(l)</span> <span class="pre">=</span> <span class="pre">C</span> <span class="pre">l^-beta</span></code> on the significant lags.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.diagnostics.markov_mixing.html#tangara.diagnostics.markov_mixing" title="tangara.diagnostics.markov_mixing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">markov_mixing</span></code></a></p></td>
+<td><p>Mixing of the joint process seen as a first-order finite Markov chain.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="options-palettes">
+<h2>Options, palettes<a class="headerlink" href="#options-palettes" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.set_config.html#tangara.set_config" title="tangara.set_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_config</span></code></a></p></td>
+<td><p>Set package-wide defaults.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.get_config.html#tangara.get_config" title="tangara.get_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_config</span></code></a></p></td>
+<td><p>Current package-wide defaults (see <a class="reference internal" href="generated/tangara.set_config.html#tangara.set_config" title="tangara.set_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_config()</span></code></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.config_context.html#tangara.config_context" title="tangara.config_context"><code class="xref py py-obj docutils literal notranslate"><span class="pre">config_context</span></code></a></p></td>
+<td><p>Temporarily change the defaults: <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">tg.config_context(n_jobs=-1):</span> <span class="pre">...</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.bird_palette.html#tangara.bird_palette" title="tangara.bird_palette"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bird_palette</span></code></a></p></td>
+<td><p>Colours of a palette as hex strings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.bird_palettes.html#tangara.bird_palettes" title="tangara.bird_palettes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bird_palettes</span></code></a></p></td>
+<td><p>All palettes by name (<code class="docutils literal notranslate"><span class="pre">kind</span></code>: <code class="docutils literal notranslate"><span class="pre">&quot;categorical&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;species&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;sequential&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;diverging&quot;</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.bird_cmap.html#tangara.bird_cmap" title="tangara.bird_cmap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bird_cmap</span></code></a></p></td>
+<td><p>A matplotlib colormap from a species, sequential or diverging palette.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/tangara.use_birds.html#tangara.use_birds" title="tangara.use_birds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">use_birds</span></code></a></p></td>
+<td><p>Make a palette the default of the package plots (and of matplotlib's colour cycle).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/tangara.show_birds.html#tangara.show_birds" title="tangara.show_birds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">show_birds</span></code></a></p></td>
+<td><p>Figure with the palettes (one row each), like <code class="docutils literal notranslate"><span class="pre">fishualize()</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="pt/mudancas.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Novidades da 0.6.1</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="generated/tangara.fit_graph.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">tangara.fit_graph</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-here-comece-aqui">Start here / Comece aqui</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-examples-and-reproducibility-dados-exemplos-e-reprodutibilidade">Data, examples and reproducibility / Dados, exemplos e reprodutibilidade</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results-resultados">Results / Resultados</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-validacao">Validation / Validação</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estimators-estimadores">Estimators / Estimadores</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-validation-and-search-validacao-cruzada-e-busca">Cross-validation and search / Validação cruzada e busca</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-dados">Data / Dados</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diagnostics-diagnosticos-tangara-diagnostics">Diagnostics / Diagnósticos (<code class="docutils literal notranslate"><span class="pre">tangara.diagnostics</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#options-palettes">Options, palettes</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Marcos Salvador.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

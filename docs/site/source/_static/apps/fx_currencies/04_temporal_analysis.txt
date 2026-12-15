@@ -1,0 +1,45 @@
+[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+==============================================================================
+ tangara | Temporal analysis
+ serial dependence (ACF, Ljung-Box), block length and psi-mixing, per
+ variable
+==============================================================================
+ observations (n) ........ 6940
+ variables (p) ........... 16
+ dependent (LB p<.05) .... 16 of 16 (codes or |x|)
+ median lag-1 ACF ........ -0.020
+ median PW block ......... 3.5
+ psi decays (marginal) ... 16 of 16 variables
+------------------------------------------------------------------------------
+ Per-variable tests (Ljung-Box at lag 20)
+------------------------------------------------------------------------------
+   variable  ACF(1)  LB p     LB |x| p  block  verdict
+   --------  ------  -------  --------  -----  ---------
+   EUR       -0.012  0.868    < 0.001     1.6  dependent
+   GBP       -0.024  0.480    < 0.001    40.2  dependent
+   CHF       -0.021  0.026    < 0.001     3.5  dependent
+   SEK       -0.051  0.078    < 0.001     6.8  dependent
+   NOK       -0.024  0.432    < 0.001     2.9  dependent
+   DKK       -0.018  0.683    < 0.001     2.1  dependent
+   JPY        0.003  0.039    < 0.001     3.4  dependent
+   KRW       -0.131  < 0.001  < 0.001     5.8  dependent
+   SGD       -0.062  < 0.001  < 0.001    45.5  dependent
+   INR       -0.060  < 0.001  < 0.001     4.8  dependent
+   AUD       -0.029  0.143    < 0.001     3.0  dependent
+   NZD       -0.013  0.736    < 0.001     2.8  dependent
+   CAD       -0.019  0.264    < 0.001     2.2  dependent
+   MXN        0.026  0.311    < 0.001     7.9  dependent
+   BRL       -0.013  0.249    < 0.001     8.4  dependent
+   ZAR       -0.014  0.920    < 0.001     3.3  dependent
+ > Reading: ACF(1) is the lag-1 autocorrelation. LB p is the Ljung-Box
+   p-value of the codes (small = serial dependence); 'LB |x| p' is the same
+   test on the distance of the code from its median, which detects
+   volatility clustering (calm and turbulent periods). 'block' is the
+   Politis-White block length used by the block bootstrap (the edge
+   permutation tests use twice this length, to be conservative). 'psi
+   decays' counts variables whose marginal psi-mixing coefficient psi(l)
+   decays with the lag: no evidence against the mixing condition of
+   Leonardi & Severino (2023), though not a proof of it (the condition is
+   about the joint process). report(details=True) adds the runs test,
+   Markov order, psi-mixing fit and the joint chain.
+==============================================================================

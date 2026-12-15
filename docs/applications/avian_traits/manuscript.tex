@@ -1,0 +1,31 @@
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage{../tangara-article}
+\renewcommand{\mrfshorttitle}{AVONET · TANGARA}
+\title{Associações condicionais entre morfologia e ecologia de aves: uma aplicação do TANGARA ao AVONET}
+\author{Marcos Junior\\[3pt]{\small Instituto de Matemática e Estatística, Universidade de São Paulo}}
+\date{}
+\setcounter{secnumdepth}{3}
+\begin{document}
+\maketitle
+\begin{abstract}
+Traços morfológicos e ecológicos de aves covariam em múltiplas escalas, mas correlações pareadas podem refletir dependências mediadas por outros traços. Aplicamos o TANGARA, pacote Python para estimação de grafos de dependência em dados discretos, a oito medidas morfológicas e três atributos ecológicos do AVONET. Após transformação logarítmica e discretização em tercis, estimamos um campo aleatório de Markov global com seleção de penalização por validação cruzada. Avaliamos sensibilidade à correção alométrica, estabilidade por reamostragem de famílias e diferenças entre Passeriformes e as demais ordens. A análise incluiu 10.906 espécies de 243 famílias. O grafo selecionado contém 26 associações condicionais; as ligações mais fortes conectam largura e profundidade do bico, habitat e estilo de vida, e asa e massa corporal. A similaridade de Jaccard entre os grafos original e corrigido por tamanho foi 0,50; a similaridade média no bootstrap por família foi 0,74. A comparação global dos grafos diferiu entre Passeriformes e as demais ordens ($W=16{,}9$; $p\leq0{,}0002$), embora apenas uma interação tenha permanecido significativa após correção por taxa de falsas descobertas. Os resultados ilustram como redes condicionais resumem associações multivariadas entre forma e ecologia. A análise é exploratória: as espécies compartilham história evolutiva, os traços foram discretizados e o desenho transversal não identifica mecanismos causais.
+\end{abstract}
+\noindent\textbf{Palavras-chave:} redes de dependência; campos aleatórios de Markov; traços funcionais; macroecologia; AVONET; TANGARA.
+\begin{otherlanguage}{english}
+\section*{Abstract}
+Morphological and ecological traits in birds covary across multiple scales, but pairwise correlations may reflect dependencies mediated by other traits. We applied TANGARA, a Python package for estimating dependency graphs in discrete data, to eight morphological measurements and three ecological attributes from AVONET. After log transformation and tertile discretisation, we estimated a global Markov random field with cross-validated penalty selection. We assessed sensitivity to allometric size correction, family-level resampling, and differences between Passeriformes and other orders. The analytical dataset included 10,906 species from 243 families. The selected graph contained 26 conditional associations. The strongest links involved beak width and depth, habitat and lifestyle, and wing length and body mass. Jaccard similarity between the original and size-corrected graphs was 0.50; mean similarity under family bootstrap was 0.74. The global graph comparison differed between Passeriformes and other orders ($W=16.9$; $p\leq0.0002$), while one interaction remained significant after false-discovery-rate adjustment. The results illustrate how conditional networks can summarise multivariate associations between form and ecology. They remain exploratory because species share evolutionary history, traits were discretised, and the cross-sectional design cannot identify causal mechanisms.
+\noindent\textbf{Keywords:} dependency networks; Markov random fields; functional traits; macroecology; AVONET; TANGARA.
+\end{otherlanguage}
+\vspace{0.5em}
+\input{manuscript_body.tex}
+\section*{Disponibilidade dos dados e do código}
+O AVONET foi publicado por Tobias et al. (2022); os dados associados estão disponíveis sob licença CC BY 4.0. A cópia usada está em \path{applications/data/avonet_birdlife.csv}; a atribuição deve acompanhar qualquer redistribuição. O script está em \path{applications/birds_traits.py}. Os relatórios e as figuras desta análise acompanham este manuscrito. O TANGARA 0.6.0, o código-fonte e a documentação estão no repositório do projeto.
+
+\section*{Declarações}
+\noindent\textbf{Financiamento:} projeto de iniciação científica FAPESP 2025/06138-1 (IME-USP).\par
+\noindent\textbf{Conflito de interesses:} o autor desenvolve o software analisado e declarará essa relação à revista.\par
+\noindent\textbf{Contribuições:} conceitualização, análise, software e redação: Marcos Junior.\par
+\noindent\textbf{Ética:} foram analisados dados agregados de traços por espécie; este estudo não realizou experimentação animal.
+
+\bibliography{references}
+\end{document}

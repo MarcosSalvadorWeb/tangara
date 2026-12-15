@@ -1,0 +1,87 @@
+\subsection{Formato e notas}
+
+O segundo conselho seguiu as mesmas três etapas do primeiro (Seção~\ref{sec:conclave}): quatro revisões
+independentes, com papéis diferentes; uma revisão cruzada anônima, que ordenou as quatro sem saber quem era quem
+e verificou de novo, no código já corrigido, as dez afirmações mais importantes; e uma síntese. Os textos
+completos estão em \path{docs/conclave/v05/}.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Notas do segundo conselho (versão 0.5).}\label{tab:notas5}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Revisor & Papel & Nota (etapa 1) & Etapa 2 \\
+\midrule
+R1 & estatístico matemático & 6,5/10 & 1.º (9,0) \\
+R4 & auditor ``red team'' & 6/10 & 2.º (8,5) \\
+R3 & pesquisador aplicado, primeiro uso & 7/10 & 3.º (7,0) \\
+R2 & engenheiro de software & 7,5/10 & 4.º (6,5) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Achados principais e correções}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Achados consolidados do segundo conselho e sua situação na versão 0.5.0.}\label{tab:achados5}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+Achado & Por & Situação \\
+\midrule
+O teste de mudança de dependência só separa marginais de interação se $S$ tiver todos os vizinhos do par e cada
+período for homogêneo (vazamento de 17--22\% com um vizinho omitido) & R1, R4 & \textbf{Documentado e mitigado}:
+condições no relatório, nas docstrings e no artigo; opção \code{conditioning="all"}; cenário no estudo S8. \\
+A pseudocontagem de 0,5 enviesava $\lambda$ conforme o tamanho do período (tamanho de 22--55\% com períodos
+desiguais) & R1, R4 & \textbf{Corrigido}: Mantel--Haenszel, sem pseudocontagens. \\
+Arestas fortes em períodos curtos caíam no recurso de soma zero do MH (tamanho 0,17--0,53) & etapa 2 &
+\textbf{Corrigido}: marcadas como não estimáveis e não testadas. \\
+A permutação do teste de interação usava outra estatística e recorria ao qui-quadrado & R1, R3, R4 &
+\textbf{Corrigido}: permuta o $G^2$ exibido; em séries temporais decide pelo Wald com bootstrap (tamanho
+$\leq0{,}04$ no S9). \\
+Arestas escolhidas período a período (pós-seleção) e teste global que somava Walds dependentes & R1 &
+\textbf{Corrigido}: grafo com todos os dados; teste global de Simes. \\
+Bloco estimado na série com a mudança & R1, R4 & \textbf{Corrigido}: bloco calculado dentro de cada período. \\
+Nulo da modularidade com pesos não preservava forças; papéis diferentes dos de Guimerà--Amaral & R1, R4 &
+\textbf{Corrigido}: teste no grafo 0/1; sete papéis. \\
+Divisão por data falhava; divisões de 5 linhas davam $p<0{,}001$; \code{u == v} rodava & R3, R4 &
+\textbf{Corrigido}: datas, frações e linhas; mínimo de 30 linhas por lado; validação. \\
+$\lambda$ multiestado mostrava só a primeira entrada & R3 & \textbf{Corrigido}: rms das log-razões, marcado. \\
+Gráficos quebravam com paletas de 5 cores; caches enchiam no bootstrap; sementes dependiam das outras
+arestas; atalho \pkg{mrfselect} incompleto & R2 & \textbf{Corrigidos}, com testes. \\
+Saídas das aplicações desatualizadas & R4 & \textbf{Corrigido}: aplicações rodadas de novo. No caso das aves, as
+arestas com interação diferente entre os clados caíram de 26/26 para nenhuma entre as 13 testáveis. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{reading}
+\textbf{O que mudou nas conclusões.} Duas conclusões mudaram por causa do segundo conselho. Na comparação entre
+os clados de aves, a primeira versão do teste apontava mudança em todas as 26 arestas, efeito do viés da
+pseudocontagem com grupos de tamanhos diferentes; com o estimador de Mantel--Haenszel e a exclusão das razões de
+chances não estimáveis, nenhuma das 13 arestas testáveis muda. No teste de
+interação, a decisão em séries temporais passou da permutação, ligeiramente liberal, para o Wald com bootstrap.
+O conselho também mostrou que a promessa ``marginais fixas'' tem condições, que agora acompanham cada saída.
+\end{reading}
+
+\subsection{Ideias reunidas}
+
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Estatística:} $\lambda$ ao longo do tempo com faixas bootstrap e localização do ponto de
+  mudança antes do teste; calibração por placebo (deslocamentos circulares da divisão); interação linear por
+  linear para estados ordenados; bootstrap conjunto entre arestas com Romano--Wolf; sensibilidade automática a
+  $S$; modelos de blocos estocásticos para comunidades; ajuda de tamanho amostral para $\Delta\lambda$.
+  \item \textbf{Velocidade:} bootstrap como pesos num único \code{bincount} (5 a 20 vezes mais rápido, estimado);
+  núcleo opcional em \pkg{numba}; tabelas incrementais nas buscas; tabelas esparsas para alfabetos grandes;
+  testes de referência de resultado e de tempo na integração contínua.
+  \item \textbf{Uso:} tutorial ``a dependência mudou?'' com retornos datados; rótulos dos estados em todas as
+  tabelas e gráficos; mapa de calor das interações; exportação para Markdown, \LaTeX{} e HTML; parágrafo de
+  métodos pronto; função de verificação guiada (\code{tg.check}); carimbo de versão do código nas saídas.
+\end{itemize}
+
+\subsection{Pendências}
+
+Continuam abertos: \code{n\_jobs} nas funções de alto nível \code{scan\_graph\_change} e
+\code{test\_graph\_change} (cujos laços são baratos); o cálculo da impressão digital dos dados uma vez por nó num
+ajuste de nível superior; e a proximidade, sob deuteranopia, de posições não vizinhas da paleta (1 e 7, 6 e 8),
+que a documentação trata recomendando no máximo três grupos em gráficos de dispersão.

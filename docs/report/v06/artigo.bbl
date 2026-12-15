@@ -1,0 +1,238 @@
+\begin{thebibliography}{38}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agresti(2013)]{agresti2013}
+Alan Agresti.
+\newblock \emph{Categorical Data Analysis}.
+\newblock Wiley, Hoboken, NJ, 3 edition, 2013.
+
+\bibitem[Benjamini and Hochberg(1995)]{benjamini1995}
+Yoav Benjamini and Yosef Hochberg.
+\newblock Controlling the false discovery rate: a practical and powerful
+  approach to multiple testing.
+\newblock \emph{Journal of the Royal Statistical Society, Series B},
+  57\penalty0 (1):\penalty0 289--300, 1995.
+
+\bibitem[Berrett et~al.(2020)Berrett, Wang, Barber, and Samworth]{berrett2020}
+Thomas~B. Berrett, Yi~Wang, Rina~Foygel Barber, and Richard~J. Samworth.
+\newblock The conditional permutation test for independence while controlling
+  for confounders.
+\newblock \emph{Journal of the Royal Statistical Society, Series B},
+  82\penalty0 (1):\penalty0 175--197, 2020.
+
+\bibitem[Bishop et~al.(1975)Bishop, Fienberg, and Holland]{bishop1975}
+Yvonne M.~M. Bishop, Stephen~E. Fienberg, and Paul~W. Holland.
+\newblock \emph{Discrete Multivariate Analysis: Theory and Practice}.
+\newblock MIT Press, Cambridge, MA, 1975.
+
+\bibitem[Blondel et~al.(2008)Blondel, Guillaume, Lambiotte, and
+  Lefebvre]{blondel2008}
+Vincent~D. Blondel, Jean-Loup Guillaume, Renaud Lambiotte, and Etienne
+  Lefebvre.
+\newblock Fast unfolding of communities in large networks.
+\newblock \emph{Journal of Statistical Mechanics: Theory and Experiment}, page
+  P10008, 2008.
+
+\bibitem[{Board of Governors of the Federal Reserve System}(2026)]{fed_h10}
+{Board of Governors of the Federal Reserve System}.
+\newblock \emph{Foreign Exchange Rates -- {H.10} release (daily noon buying
+  rates in New York)}, 2026.
+\newblock Redistributed by the datasets/exchange-rates repository,
+  \url{https://github.com/datasets/exchange-rates}.
+
+\bibitem[Bresler(2015)]{bresler2015}
+Guy Bresler.
+\newblock Efficiently learning {Ising} models on arbitrary graphs.
+\newblock In \emph{Proceedings of the 47th Annual ACM Symposium on Theory of
+  Computing (STOC)}, pages 771--782, 2015.
+\newblock \doi{10.1145/2746539.2746631}.
+
+\bibitem[Breslow(1981)]{breslow1981}
+Norman~E. Breslow.
+\newblock Odds ratio estimators when the data are sparse.
+\newblock \emph{Biometrika}, 68\penalty0 (1):\penalty0 73--84, 1981.
+
+\bibitem[Carvalho(2024)]{carvalho2024mrfse}
+Rodrigo Carvalho.
+\newblock \emph{mrfse: {Markov} Random Field Structure Estimator}, 2024.
+\newblock URL \url{https://CRAN.R-project.org/package=mrfse}.
+\newblock R package version 0.4.2.
+
+\bibitem[Cerqueira et~al.(2017)Cerqueira, Fraiman, Vargas, and
+  Leonardi]{cerqueira2017test}
+Andressa Cerqueira, Daniel Fraiman, Claudia~D. Vargas, and Florencia Leonardi.
+\newblock A test of hypotheses for random graph distributions built from {EEG}
+  data.
+\newblock \emph{IEEE Transactions on Network Science and Engineering},
+  4\penalty0 (2):\penalty0 75--82, 2017.
+
+\bibitem[Felsenstein(1985)]{felsenstein1985}
+Joseph Felsenstein.
+\newblock Confidence limits on phylogenies: an approach using the bootstrap.
+\newblock \emph{Evolution}, 39\penalty0 (4):\penalty0 783--791, 1985.
+
+\bibitem[Guimer{\`a} and Amaral(2005)]{guimera2005}
+Roger Guimer{\`a} and Lu{\'i}s A.~Nunes Amaral.
+\newblock Functional cartography of complex metabolic networks.
+\newblock \emph{Nature}, 433:\penalty0 895--900, 2005.
+
+\bibitem[Guimer{\`a} et~al.(2004)Guimer{\`a}, Sales-Pardo, and
+  Amaral]{guimera2004}
+Roger Guimer{\`a}, Marta Sales-Pardo, and Lu{\'i}s A.~Nunes Amaral.
+\newblock Modularity from fluctuations in random graphs and complex networks.
+\newblock \emph{Physical Review E}, 70:\penalty0 025101, 2004.
+
+\bibitem[Hemerik and Goeman(2018)]{hemerik2018}
+Jesse Hemerik and Jelle~J. Goeman.
+\newblock Exact testing with random permutations.
+\newblock \emph{TEST}, 27\penalty0 (4):\penalty0 811--825, 2018.
+
+\bibitem[Holm(1979)]{holm1979}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0
+  65--70, 1979.
+
+\bibitem[Hubert and Arabie(1985)]{hubert1985}
+Lawrence Hubert and Phipps Arabie.
+\newblock Comparing partitions.
+\newblock \emph{Journal of Classification}, 2\penalty0 (1):\penalty0 193--218,
+  1985.
+
+\bibitem[Kirch(2007)]{kirch2007}
+Claudia Kirch.
+\newblock Block permutation principles for the change analysis of dependent
+  data.
+\newblock \emph{Journal of Statistical Planning and Inference}, 137\penalty0
+  (7):\penalty0 2453--2474, 2007.
+
+\bibitem[Legendre et~al.(2015)Legendre, Fortin, and Borcard]{legendre2015}
+Pierre Legendre, Marie-Jos{\'e}e Fortin, and Daniel Borcard.
+\newblock Should the {Mantel} test be used in spatial analysis?
+\newblock \emph{Methods in Ecology and Evolution}, 6\penalty0 (11):\penalty0
+  1239--1247, 2015.
+
+\bibitem[Leonardi and Severino(2023)]{leonardi2023psi}
+Florencia Leonardi and Magno T.~F. Severino.
+\newblock Model selection for {Markov} random fields on graphs under a mixing
+  condition.
+\newblock \emph{arXiv preprint arXiv:2311.01999}, 2023.
+
+\bibitem[Leonardi et~al.(2023)Leonardi, Carvalho, and
+  Frondana]{leonardi2023structure}
+Florencia Leonardi, Rodrigo R.~S. Carvalho, and Iara~M. Frondana.
+\newblock Structure recovery for partially observed discrete {Markov} random
+  fields on graphs under not necessarily positive distributions.
+\newblock \emph{Scandinavian Journal of Statistics}, 2023.
+\newblock \doi{10.1111/sjos.12674}.
+
+\bibitem[Ljung and Box(1978)]{ljung1978}
+Greta~M. Ljung and George E.~P. Box.
+\newblock On a measure of lack of fit in time series models.
+\newblock \emph{Biometrika}, 65\penalty0 (2):\penalty0 297--303, 1978.
+
+\bibitem[Mantel(1967)]{mantel1967}
+Nathan Mantel.
+\newblock The detection of disease clustering and a generalized regression
+  approach.
+\newblock \emph{Cancer Research}, 27\penalty0 (2):\penalty0 209--220, 1967.
+
+\bibitem[Mantel and Haenszel(1959)]{mantel1959}
+Nathan Mantel and William Haenszel.
+\newblock Statistical aspects of the analysis of data from retrospective
+  studies of disease.
+\newblock \emph{Journal of the National Cancer Institute}, 22\penalty0
+  (4):\penalty0 719--748, 1959.
+
+\bibitem[Maslov and Sneppen(2002)]{maslov2002}
+Sergei Maslov and Kim Sneppen.
+\newblock Specificity and stability in topology of protein networks.
+\newblock \emph{Science}, 296\penalty0 (5569):\penalty0 910--913, 2002.
+
+\bibitem[Moran(1950)]{moran1950}
+P.~A.~P. Moran.
+\newblock Notes on continuous stochastic phenomena.
+\newblock \emph{Biometrika}, 37\penalty0 (1/2):\penalty0 17--23, 1950.
+
+\bibitem[Newman(2003)]{newman2003}
+M.~E.~J. Newman.
+\newblock Mixing patterns in networks.
+\newblock \emph{Physical Review E}, 67:\penalty0 026126, 2003.
+
+\bibitem[Newman(2004)]{newman2004weighted}
+M.~E.~J. Newman.
+\newblock Analysis of weighted networks.
+\newblock \emph{Physical Review E}, 70:\penalty0 056131, 2004.
+
+\bibitem[Newman(2006)]{newman2006}
+M.~E.~J. Newman.
+\newblock Modularity and community structure in networks.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 103\penalty0
+  (23):\penalty0 8577--8582, 2006.
+
+\bibitem[Pace and Barry(1997)]{pace1997}
+R.~Kelley Pace and Ronald Barry.
+\newblock Sparse spatial autoregressions.
+\newblock \emph{Statistics \& Probability Letters}, 33\penalty0 (3):\penalty0
+  291--297, 1997.
+
+\bibitem[Phipson and Smyth(2010)]{phipson2010}
+Belinda Phipson and Gordon~K. Smyth.
+\newblock Permutation {P}-values should never be zero: calculating exact
+  {P}-values when permutations are randomly drawn.
+\newblock \emph{Statistical Applications in Genetics and Molecular Biology},
+  9\penalty0 (1):\penalty0 Article 39, 2010.
+
+\bibitem[Politis and Romano(1994)]{politis1994stationary}
+Dimitris~N. Politis and Joseph~P. Romano.
+\newblock The stationary bootstrap.
+\newblock \emph{Journal of the American Statistical Association}, 89\penalty0
+  (428):\penalty0 1303--1313, 1994.
+
+\bibitem[Politis and White(2004)]{politis2004block}
+Dimitris~N. Politis and Halbert White.
+\newblock Automatic block-length selection for the dependent bootstrap.
+\newblock \emph{Econometric Reviews}, 23\penalty0 (1):\penalty0 53--70, 2004.
+
+\bibitem[Robins et~al.(1986)Robins, Breslow, and Greenland]{robins1986}
+James Robins, Norman Breslow, and Sander Greenland.
+\newblock Estimators of the {Mantel--Haenszel} variance consistent in both
+  sparse data and large-strata limiting models.
+\newblock \emph{Biometrics}, 42\penalty0 (2):\penalty0 311--323, 1986.
+
+\bibitem[Salvador(2026)]{tangara_eficacia}
+Marcos Salvador.
+\newblock tangara 0.5: relatório de eficácia, convergência e revisão.
+\newblock Technical report, Instituto de Matemática e Estatística,
+  Universidade de São Paulo, 2026.
+
+\bibitem[Sarkar(1998)]{sarkar1998}
+Sanat~K. Sarkar.
+\newblock Some probability inequalities for ordered {MTP2} random variables: a
+  proof of the {Simes} conjecture.
+\newblock \emph{The Annals of Statistics}, 26\penalty0 (2):\penalty0 494--504,
+  1998.
+
+\bibitem[Schiettekatte et~al.(2022)Schiettekatte, Brandl, and
+  Casey]{schiettekatte_fishualize}
+Nina M.~D. Schiettekatte, Simon~J. Brandl, and Jordan~M. Casey.
+\newblock fishualize: Color palettes based on fish species.
+\newblock \emph{R package version 0.2.3, CRAN}, 2022.
+
+\bibitem[Simes(1986)]{simes1986}
+R.~J. Simes.
+\newblock An improved {Bonferroni} procedure for multiple tests of
+  significance.
+\newblock \emph{Biometrika}, 73\penalty0 (3):\penalty0 751--754, 1986.
+
+\bibitem[Tobias et~al.(2022)]{tobias2022avonet}
+Joseph~A. Tobias et~al.
+\newblock {AVONET}: morphological, ecological and geographical data for all
+  birds.
+\newblock \emph{Ecology Letters}, 25\penalty0 (3):\penalty0 581--597, 2022.
+
+\end{thebibliography}

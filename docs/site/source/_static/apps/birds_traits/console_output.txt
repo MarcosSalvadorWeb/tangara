@@ -1,0 +1,599 @@
+[birds_traits | mode FULL | tangara 0.5.0 | 2026-12-13T08:32:14]
+Data: 10906 species, 36 orders, 243 families, 2339 genera
+==============================================================================
+ tangara | Coding of the variables
+==============================================================================
+   variable    states  meaning
+   ----------  ------  ----------------------------------------
+   BeakLength       3  tertiles of log trait (0 small, 2 large)
+   BeakWidth        3  tertiles of log trait (0 small, 2 large)
+   BeakDepth        3  tertiles of log trait (0 small, 2 large)
+   Tarsus           3  tertiles of log trait (0 small, 2 large)
+   Wing             3  tertiles of log trait (0 small, 2 large)
+   HWI              3  tertiles of log trait (0 small, 2 large)
+   Tail             3  tertiles of log trait (0 small, 2 large)
+   Mass             3  tertiles of log trait (0 small, 2 large)
+   Habitat          4  Aquatic / Forest / Open / Woodland/Shrub
+   Diet             3  Carnivore / Herbivore / Omnivore
+   Lifestyle        5  Aerial / Aquatic / Generalist / Inses...
+==============================================================================
+==============================================================================
+ tangara | Graph estimate
+ global penalised pseudo-likelihood (Leonardi & Severino, 2023); parameter c
+==============================================================================
+ method .................. global
+ parameters .............. c = 0.1, max_degree = 4
+ observations (n) ........ 10906
+ variables (p) ........... 11
+ states per variable ..... BeakLength:3, BeakWidth:3, BeakDepth:3, Tarsus:3,
+                           Wing:3, HWI:3, Tail:3, Mass:3, Habitat:4, Diet:3,
+                           Lifestyle:5
+ edges ................... 26
+ density ................. 0.473
+ degree .................. mean 4.73, max 6
+------------------------------------------------------------------------------
+ Tuning of c by cross-validation (pseudo_loglik_mean)
+------------------------------------------------------------------------------
+   value  pseudo_loglik_mean  n_edges_mean  chosen
+   -----  ------------------  ------------  ------
+   0.010              -6.651        28.000
+   0.020              -6.624        27.200
+   0.050              -6.568        26.800
+   0.100              -6.595        25.400  <--
+   0.200              -6.654        24.000
+   0.350              -6.834        20.800
+   0.500              -6.825        20.000
+   1.000              -7.065        16.600
+ chosen c ................ 0.100
+------------------------------------------------------------------------------
+ Edge list (strongest first)
+------------------------------------------------------------------------------
+   u           v          LL drop  CMI (nats)  assoc.  sign
+   ----------  ---------  -------  ----------  ------  ----
+   BeakWidth   BeakDepth   5555.0      0.2547  +0.554  +
+   Habitat     Lifestyle   3407.6      0.1562  +0.101  +
+   Wing        Mass        3274.6      0.1501  +0.401  +
+   Wing        HWI         3225.1      0.1479  +0.331  +
+   Tarsus      Lifestyle   2656.4      0.1218  +0.134  +
+   HWI         Lifestyle   2345.5      0.1075  -0.093  -
+   Wing        Tail        2121.2      0.0972  +0.280  +
+   Diet        Lifestyle   1933.5      0.0886  +0.021  +
+   BeakLength  Diet        1821.2      0.0835  +0.004  0
+   BeakDepth   Diet        1688.4      0.0774  +0.090  +
+   BeakWidth   Lifestyle   1529.6      0.0701  -0.014  0
+   Tarsus      HWI         1474.6      0.0676  -0.262  -
+   BeakLength  BeakDepth   1397.6      0.0641  +0.095  +
+   Tarsus      Mass        1389.4      0.0637  +0.197  +
+   Tail        Lifestyle   1311.7      0.0601  -0.063  -
+   BeakLength  Tarsus      1288.7      0.0591  +0.133  +
+   Mass        Diet        1203.2      0.0552  +0.090  +
+   BeakDepth   Mass        1174.2      0.0538  +0.134  +
+   HWI         Habitat     1092.6      0.0501  -0.045  -
+   BeakLength  Habitat     1001.6      0.0459  -0.032  -
+   Habitat     Diet         982.4      0.0450  +0.039  +
+   Tarsus      Tail         957.0      0.0439  +0.139  +
+   BeakLength  Wing         839.0      0.0385  +0.159  +
+   BeakLength  Mass         765.3      0.0351  +0.141  +
+   BeakWidth   Tail         618.3      0.0283  +0.116  +
+   BeakWidth   Wing         592.8      0.0272  +0.073  +
+ > Reading: an edge u - v means that u and v are dependent given all the
+   other variables (conditional dependence). 'LL drop' = loss in pseudo-
+   log-likelihood when the edge is removed: how much the data support the
+   edge (it grows with n). 'CMI' = conditional mutual information per
+   observation, an effect size comparable across data sets. 'assoc.' =
+   conditional rank correlation of the codes (+ the two tend to be high
+   together, - one high when the other is low; only meaningful for ordered
+   codes). For the full conditional probabilities use
+   result.conditional_table(variable).
+==============================================================================
+==============================================================================
+ tangara | Graph estimate
+ global penalised pseudo-likelihood (Leonardi & Severino, 2023); parameter c
+==============================================================================
+ method .................. global
+ parameters .............. c = 0.1, max_degree = 4
+ observations (n) ........ 10906
+ variables (p) ........... 11
+ states per variable ..... BeakLength:3, BeakWidth:3, BeakDepth:3, Tarsus:3,
+                           Wing:3, HWI:3, Tail:3, Mass:3, Habitat:4, Diet:3,
+                           Lifestyle:5
+ edges ................... 28
+ density ................. 0.509
+ degree .................. mean 5.09, max 6
+------------------------------------------------------------------------------
+ Edge list (strongest first)
+------------------------------------------------------------------------------
+   u           v          LL drop  CMI (nats)     assoc.  sign
+   ----------  ---------  -------  ----------  ---------  ----
+   BeakWidth   BeakDepth   5585.2      0.2561     +0.537  +
+   Habitat     Lifestyle   4012.3      0.1839     +0.123  +
+   Wing        HWI         3733.2      0.1712     +0.477  +
+   BeakLength  Diet        3209.0      0.1471     -0.007  0
+   BeakLength  Mass        3068.4      0.1407     +0.013  0
+   Wing        Tail        2855.1      0.1309     +0.388  +
+   Mass        Diet        2773.3      0.1271     +0.178  +
+   BeakDepth   Mass        2705.7      0.1240     +0.213  +
+   Tarsus      Lifestyle   2676.9      0.1227     +0.171  +
+   Tarsus      HWI         2509.3      0.1150     -0.274  -
+   Mass        Habitat     2268.8      0.1040     -0.074  -
+   Tail        Mass        2095.3      0.0961     +0.163  +
+   Tarsus      Mass        2072.2      0.0950     -0.160  -
+   Diet        Lifestyle   2055.5      0.0942     +0.036  +
+   Tarsus      Diet        2024.9      0.0928     -0.065  -
+   Wing        Lifestyle   2020.2      0.0926     -0.059  -
+   BeakLength  BeakWidth   1842.5      0.0845     +0.168  +
+   BeakDepth   Lifestyle   1552.4      0.0712     -0.002  0
+   BeakWidth   Lifestyle   1543.7      0.0708     -0.016  0
+   HWI         Habitat     1462.2      0.0670  -3.26e-04  0
+   BeakWidth   Diet        1421.3      0.0652     -0.031  -
+   BeakDepth   Diet        1408.0      0.0646     +0.046  +
+   BeakWidth   Tarsus      1401.4      0.0642     -0.132  -
+   BeakLength  Habitat     1391.8      0.0638     -0.034  -
+   Tail        Habitat     1386.0      0.0635     +0.094  +
+   Tarsus      Tail        1344.5      0.0616     +0.120  +
+   BeakLength  Wing        1224.0      0.0561     +0.109  +
+   HWI         Tail         946.7      0.0434     -0.178  -
+ > Reading: an edge u - v means that u and v are dependent given all the
+   other variables (conditional dependence). 'LL drop' = loss in pseudo-
+   log-likelihood when the edge is removed: how much the data support the
+   edge (it grows with n). 'CMI' = conditional mutual information per
+   observation, an effect size comparable across data sets. 'assoc.' =
+   conditional rank correlation of the codes (+ the two tend to be high
+   together, - one high when the other is low; only meaningful for ordered
+   codes). For the full conditional probabilities use
+   result.conditional_table(variable).
+==============================================================================
+Jaccard between the size graph and the shape graph: 0.500
+==============================================================================
+ tangara | Graph bootstrap (Jaccard concordance)
+ re-estimate the graph on resampled data and compare with the full-data
+ graph
+==============================================================================
+ scheme .................. block subsampling (half the blocks, no replacement)
+ block size .............. 243.0
+ replicates .............. 100
+------------------------------------------------------------------------------
+ Concordance
+------------------------------------------------------------------------------
+ mean Jaccard ............ 0.714  (95% interval 0.545 - 0.889, MC se 0.009)
+ reference edges found ... 80.8% on average (missed edges lower Jaccard)
+ extra edges ............. 3.66 per replicate on average (added edges lower
+                           Jaccard)
+ replicates = reference .. 0.0%
+ stable graph (>= 60%) ... Jaccard 0.852 with the reference
+------------------------------------------------------------------------------
+ Edge support (proportion of replicates containing the edge)
+------------------------------------------------------------------------------
+   u           v          support  in reference
+   ----------  ---------  -------  ------------
+   Wing        HWI          1.000  yes
+   Wing        Tail         1.000  yes
+   Wing        Mass         1.000  yes
+   Habitat     Lifestyle    1.000  yes
+   BeakDepth   Mass         1.000  yes
+   BeakWidth   BeakDepth    1.000  yes
+   HWI         Habitat      0.990  yes
+   Tarsus      Mass         0.990  yes
+   BeakDepth   Diet         0.970  yes
+   Tarsus      Lifestyle    0.940  yes
+   Tarsus      HWI          0.900  yes
+   BeakLength  BeakDepth    0.900  yes
+   Habitat     Diet         0.880  yes
+   HWI         Diet         0.850  no
+   HWI         Lifestyle    0.840  yes
+   Tarsus      Tail         0.840  yes
+   BeakLength  Diet         0.830  yes
+   BeakWidth   Tail         0.800  yes
+   BeakLength  Habitat      0.730  yes
+   BeakWidth   Lifestyle    0.720  yes
+   ... 20 more rows (see the DataFrame attribute for the full table)
+ > Reading: Jaccard = shared edges / edges in either graph (1 = identical).
+   Here half of the blocks of consecutive rows were drawn without
+   replacement (no duplicated rows; each replicate has half the data, so
+   weak edges may be missed). Concordance is moderate. A low Jaccard can
+   come from missed reference edges or from extra edges; the two lines
+   above separate them. Edges with support >= 60% form the stable graph
+   (stability selection).
+==============================================================================
+==============================================================================
+ tangara | Graph bootstrap (Jaccard concordance)
+ re-estimate the graph on resampled data and compare with the full-data
+ graph
+==============================================================================
+ scheme .................. cluster bootstrap (whole groups)
+ block size .............. -
+ replicates .............. 100
+------------------------------------------------------------------------------
+ Concordance
+------------------------------------------------------------------------------
+ mean Jaccard ............ 0.733  (95% interval 0.569 - 0.889, MC se 0.009)
+ reference edges found ... 84.5% on average (missed edges lower Jaccard)
+ extra edges ............. 4.16 per replicate on average (added edges lower
+                           Jaccard)
+ replicates = reference .. 0.0%
+ stable graph (>= 60%) ... Jaccard 0.852 with the reference
+------------------------------------------------------------------------------
+ Edge support (proportion of replicates containing the edge)
+------------------------------------------------------------------------------
+   u           v          support  in reference
+   ----------  ---------  -------  ------------
+   BeakWidth   BeakDepth    1.000  yes
+   Wing        Mass         1.000  yes
+   Tarsus      Mass         1.000  yes
+   Habitat     Lifestyle    1.000  yes
+   Wing        Tail         1.000  yes
+   Wing        HWI          1.000  yes
+   HWI         Habitat      1.000  yes
+   BeakDepth   Mass         0.980  yes
+   BeakDepth   Diet         0.970  yes
+   Tarsus      HWI          0.950  yes
+   Tarsus      Lifestyle    0.920  yes
+   Habitat     Diet         0.910  yes
+   BeakLength  BeakDepth    0.900  yes
+   BeakLength  Diet         0.890  yes
+   Tarsus      Tail         0.890  yes
+   BeakLength  Tarsus       0.870  yes
+   HWI         Lifestyle    0.840  yes
+   Tail        Lifestyle    0.810  yes
+   BeakWidth   Lifestyle    0.780  yes
+   BeakLength  Habitat      0.740  yes
+   ... 23 more rows (see the DataFrame attribute for the full table)
+ > Reading: Jaccard = shared edges / edges in either graph (1 = identical).
+   Here whole groups were resampled: right when rows within a group are
+   dependent (e.g. species of the same family); usually lower than the iid
+   concordance, and the gap measures how much the within-group dependence
+   matters. Concordance is moderate. A low Jaccard can come from missed
+   reference edges or from extra edges; the two lines above separate them.
+   Edges with support >= 60% form the stable graph (stability selection).
+==============================================================================
+==============================================================================
+ tangara | Edge permutation tests
+ H0: u and v are independent given the neighbours of v (each edge tested in
+ both directions)
+==============================================================================
+ method .................. conditional
+ edges selected on ....... a random half
+ block size .............. -
+ permutations ............ 999
+ smallest p possible ..... 0.002
+ significant (BH 5%) ..... 25 of 25 pairs
+------------------------------------------------------------------------------
+ Tests (sorted by p-value)
+------------------------------------------------------------------------------
+   u           v             CMI  p-value    BH q
+   ----------  ---------  ------  ---------  -----  --
+   BeakLength  BeakDepth  0.0940  <= 0.0020  0.002  **
+   BeakLength  Wing       0.0355  <= 0.0020  0.002  **
+   BeakLength  Mass       0.0565  <= 0.0020  0.002  **
+   BeakLength  Habitat    0.0555  <= 0.0020  0.002  **
+   BeakLength  Diet       0.0953  <= 0.0020  0.002  **
+   BeakWidth   BeakDepth  0.2860  <= 0.0020  0.002  **
+   BeakWidth   Wing       0.0329  <= 0.0020  0.002  **
+   BeakWidth   Tail       0.0383  <= 0.0020  0.002  **
+   BeakWidth   Lifestyle  0.1022  <= 0.0020  0.002  **
+   BeakDepth   Mass       0.0689  <= 0.0020  0.002  **
+   BeakDepth   Diet       0.1296  <= 0.0020  0.002  **
+   Tarsus      HWI        0.0802  <= 0.0020  0.002  **
+   Tarsus      Tail       0.0549  <= 0.0020  0.002  **
+   Tarsus      Mass       0.1730  <= 0.0020  0.002  **
+   Tarsus      Diet       0.0751  <= 0.0020  0.002  **
+   Tarsus      Lifestyle  0.1515  <= 0.0020  0.002  **
+   Wing        HWI        0.1855  <= 0.0020  0.002  **
+   Wing        Tail       0.1415  <= 0.0020  0.002  **
+   Wing        Mass       0.1861  <= 0.0020  0.002  **
+   HWI         Habitat    0.0663  <= 0.0020  0.002  **
+   HWI         Diet       0.1003  <= 0.0020  0.002  **
+   HWI         Lifestyle  0.1419  <= 0.0020  0.002  **
+   Tail        Lifestyle  0.0692  <= 0.0020  0.002  **
+   Habitat     Diet       0.0765  <= 0.0020  0.002  **
+   Habitat     Lifestyle  0.1762  <= 0.0020  0.002  **
+ Signif. codes (BH q): *** 0.001  ** 0.01  * 0.05  . 0.1
+ > Reading: CMI is the conditional mutual information (nats) between u and
+   v given the other neighbours (the larger of the two directions); the
+   test permutes u within strata of the neighbours (rows assumed
+   independent), and takes twice the smaller of the two directional
+   p-values (Bonferroni). BH q controls the false discovery rate
+   (report(details=True) adds both directions and Holm). The graph was
+   estimated on a random half of the rows and its edges tested on the other
+   half (honest tests; a missing edge may just mean that half the data had
+   too little power).
+==============================================================================
+==============================================================================
+ tangara | Graph change test
+ Cerqueira et al. (2017) W statistic and Jaccard contrast, permutation
+ p-values
+==============================================================================
+ groups (graphs) ......... Passeriformes: 10, other: 10
+ nodes ................... 11
+ null distribution ....... random re-splits of the windows (4999)
+------------------------------------------------------------------------------
+ Tests
+------------------------------------------------------------------------------
+   statistic                          value  null mean  p-value
+   --------------------------------  ------  ---------  ---------  ---
+   W   (L1 distance of mean graphs)  13.200      6.413  <= 0.0002  ***
+   D_J (Jaccard within - between)     0.128  -1.46e-05  <= 0.0002  ***
+ Signif. codes: *** 0.001  ** 0.01  * 0.05  . 0.1
+------------------------------------------------------------------------------
+ Jaccard similarity
+------------------------------------------------------------------------------
+ within Passeriformes .... 0.576
+ within other ............ 0.462
+ between groups .......... 0.391
+------------------------------------------------------------------------------
+ Edges that changed most
+------------------------------------------------------------------------------
+   u           v          freq_Passeriformes  freq_other  difference
+   ----------  ---------  ------------------  ----------  ----------
+   HWI         Lifestyle               0.000       1.000       1.000
+   Diet        Lifestyle               0.800       0.000       0.800
+   BeakDepth   Mass                    1.000       0.300       0.700
+   Tarsus      HWI                     0.900       0.200       0.700
+   BeakWidth   Wing                    0.600       0.000       0.600
+   BeakLength  Habitat                 0.100       0.700       0.600
+   Tarsus      Habitat                 0.000       0.500       0.500
+   Wing        Diet                    0.000       0.500       0.500
+ > Reading: W measures how many edges changed frequency between the groups
+   (in edge units: W = 1 means one edge went from always present to always
+   absent). W test: the graphs of the groups differ at the 5% level (p <=
+   0.0002). D_J compares the Jaccard similarity of graphs within and
+   between groups. freq_* is the proportion of graphs of each group that
+   contain the edge. report(details=True) adds the max-type statistic M and
+   per-edge p-values; test_dependence_change() tests each edge's
+   interaction with the marginals held fixed.
+==============================================================================
+=========================================================================================================
+ tangara | Dependence change test (marginals held fixed)
+ H0: the interaction lambda of each edge is the same in every period/group;
+ marginals free
+=========================================================================================================
+ periods / groups ........ other orders: 4353 rows, Passeriformes: 6553 rows
+ edges tested ............ 26
+ conditioning set S ...... other neighbours of u and v
+ calibration ............. Wald test with block-bootstrap covariances (300
+                           replicates, blocks of 168 rows, within each period)
+ marginal shift (TV) ..... 0.599 (Wing) - absorbed by the nuisance terms
+ global test (Simes) ..... p 0.336    (any edge changed?)
+ changed edges (BH 5%) ... 0 of 26
+ ! Warning: 13 edge(s) not estimable (in some period every log odds ratio
+   has a Mantel-Haenszel sum below 2 effective counts: interaction too
+   strong or period too short) and not tested: BeakLength-Wing, BeakLength-
+   Habitat, BeakWidth-Wing, BeakWidth-Lifestyle, BeakDepth-Mass, Tarsus-
+   Mass, Tarsus-Lifestyle, Wing-HWI, Wing-Mass, HWI-Lifestyle, Mass-Diet,
+   Habitat-Lifestyle, Diet-Lifestyle
+---------------------------------------------------------------------------------------------------------
+ Edges (sorted by p-value)
+---------------------------------------------------------------------------------------------------------
+   u           v                lambda_other orders  lambda_Passeriformes  wald  df  p_value  q_bh
+   ----------  ---------------  -------------------  --------------------  ----  --  -------  -----  ----
+   Tarsus      Tail (rms)                    +0.323                +1.094  6.69   2  0.035    0.336
+   BeakDepth   Diet (rms)                    +0.964                +1.673  7.74   3  0.052    0.336
+   Tail        Lifestyle (rms)               +1.255                +0.504  1.97   1  0.160    0.694
+   BeakLength  Mass (rms)                    +0.687                +1.473  2.96   2  0.228    0.739
+   BeakWidth   BeakDepth (rms)               +1.859                +2.470  0.80   1  0.371    0.739
+   Habitat     Diet (rms)                    +1.610                +0.568  5.83   6  0.442    0.739
+   BeakLength  Tarsus (rms)                  +0.770                +0.820  1.55   2  0.461    0.739
+   HWI         Habitat (rms)                 +0.792                +0.787  3.51   4  0.477    0.739
+   BeakWidth   Tail (rms)                    +0.386                +0.239  1.34   2  0.511    0.739
+   Wing        Tail (rms)                    +1.674                +2.048  0.28   1  0.598    0.777
+   Tarsus      HWI (rms)                     +0.809                +0.963  0.09   1  0.764    0.837
+   BeakLength  Diet (rms)                    +0.669                +0.559  1.80   4  0.772    0.837
+   BeakLength  BeakDepth (rms)               +0.813                +0.891  0.03   2  0.987    0.987
+   BeakLength  Wing (rms)                       nan                   nan   nan   0  -        -      n.e.
+   BeakLength  Habitat (rms)                    nan                   nan   nan   0  -        -      n.e.
+   BeakWidth   Wing (rms)                       nan                   nan   nan   0  -        -      n.e.
+   BeakWidth   Lifestyle (rms)                  nan                   nan   nan   0  -        -      n.e.
+   BeakDepth   Mass (rms)                       nan                   nan   nan   0  -        -      n.e.
+   Tarsus      Mass (rms)                       nan                   nan   nan   0  -        -      n.e.
+   Tarsus      Lifestyle (rms)                  nan                   nan   nan   0  -        -      n.e.
+   Wing        HWI (rms)                        nan                   nan   nan   0  -        -      n.e.
+   Wing        Mass (rms)                       nan                   nan   nan   0  -        -      n.e.
+   HWI         Lifestyle (rms)                  nan                   nan   nan   0  -        -      n.e.
+   Mass        Diet (rms)                       nan                   nan   nan   0  -        -      n.e.
+   Habitat     Lifestyle (rms)                  nan                   nan   nan   0  -        -      n.e.
+   ... 1 more rows (see the DataFrame attribute for the full table)
+ Signif. codes (BH q): *** 0.001  ** 0.01  * 0.05  . 0.1
+ > Reading: lambda_<group> is the conditional log odds ratio of the edge in
+   that period or group. For pairs with more than two states (marked rms)
+   there are (K_u-1)(K_v-1) log odds ratios; the table shows their root
+   mean square (a size, without sign) and the test uses all of them, so a
+   pair can change while its rms stays put (the full vectors are in
+   table['all_lambda_<group>']). The marginal distribution of every
+   variable and its dependence on the other neighbours may change between
+   periods; only the interaction is compared. A significant edge changed
+   its dependence, not only its frequency of states, PROVIDED that (i) the
+   conditioning set S contains every neighbour of u and v (an edge missed
+   by the graph can carry a marginal change into lambda), (ii) each period
+   is homogeneous (a split that does not fall where the change happens
+   mixes regimes) and (iii) the periods are long enough for the strata of
+   S. The global test is Simes' test on the edge p-values (valid when the
+   edge statistics are positively dependent). report(details=True) adds the
+   likelihood-ratio p-value that assumes independent rows.
+=========================================================================================================
+==============================================================================
+ tangara | Interaction test: Tarsus - Lifestyle
+ H0: u and v are conditionally independent given S (lambda = 0), log-linear
+ model [uS][vS][uv]
+==============================================================================
+ conditioning set S ...... BeakLength, BeakWidth, HWI, Tail, Mass, Habitat,
+                           Diet
+ observations ............ 10906
+ states .................. Tarsus: 3, Lifestyle: 5
+ rows treated as ......... independent
+------------------------------------------------------------------------------
+ Tests
+------------------------------------------------------------------------------
+   test                             statistic  df  p-value
+   -------------------------------  ---------  --  ---------  ---
+   LR G2 (chi-square, indep. rows)     897.80  8   < 0.001    ***
+   permutation within S                897.80  -   <= 0.0010  **
+   Wald, bootstrap covariance            8.27  8   0.041      *
+ ! Warning: 5 of 8 log odds ratios are not estimable (configurations almost
+   never observed) and are left out of the Wald test.
+ conclusion based on ..... permutation (p 0.001)
+ CMI (nats) .............. 0.0839
+------------------------------------------------------------------------------
+ Interaction lambda (conditional log odds ratio, reference = state 0)
+------------------------------------------------------------------------------
+   u state  v state  lambda  odds ratio  95% CI low  95% CI high
+   -------  -------  ------  ----------  ----------  -----------
+         1        1     nan         nan         nan          nan
+         1        2   0.191        1.21      -0.901        1.284
+         1        3   0.735        2.09       0.078        1.392
+         1        4     nan         nan         nan          nan
+         2        1     nan         nan         nan          nan
+         2        2     nan         nan         nan          nan
+         2        3  -0.826        0.44      -2.540        0.888
+         2        4     nan         nan         nan          nan
+ > Reading: lambda is the log odds ratio between Tarsus and Lifestyle
+   inside each stratum of S (the model takes it equal in every stratum, as
+   in a pairwise MRF): lambda > 0 means the two tend to take the given
+   states together, < 0 that they avoid each other, 0 no direct
+   interaction. The interval is lambda +- 1.96 standard errors from a row
+   bootstrap (200 replicates). Using the permutation p-value, the
+   interaction is significant: this edge carries dependence that the other
+   neighbours do not explain.
+==============================================================================
+===============================================================================================
+ tangara | Graph between units
+ nodes = units, edge = covariate profiles among each other's k nearest
+ (mutual rule)
+===============================================================================================
+ units ................... 10906
+ covariates .............. 8: BeakLength, BeakWidth, BeakDepth, Tarsus, Wing,
+                           HWI, Tail, Mass
+ distance ................ euclidean on zscore-standardised covariates
+ k (neighbours) .......... 3  (chosen by min)
+ edges ................... 9626
+ degree .................. mean 1.77, max 3, isolated 1486
+-----------------------------------------------------------------------------------------------
+ Choice of k: leave-one-out reconstruction error E(k)
+-----------------------------------------------------------------------------------------------
+   metric       k   error        se
+   -----------  -  ------  --------
+   euclidean    3  0.0131  3.01e-04
+   manhattan    3  0.0145  4.67e-04
+   mahalanobis  4  0.0292  6.77e-04
+ > Reading: best k and minimum error for each distance (see the note below
+   on comparing distances).
+  E(k) for the chosen distance (euclidean):
+    k   error        se  chosen
+   --  ------  --------  ------
+    1  0.0171  2.75e-04
+    2  0.0137  2.71e-04
+    3  0.0131  3.01e-04  <--
+    4  0.0131  3.22e-04
+    5  0.0138  4.25e-04
+    7  0.0166    0.0012
+    9  0.0193    0.0021
+   12  0.0228    0.0031
+   15  0.0258    0.0037
+   20  0.0298    0.0045
+   26  0.0336    0.0052
+   35  0.0380    0.0058
+   46  0.0423    0.0062
+   60  0.0468    0.0066
+ > Reading: E(k) measures how well the k nearest units reconstruct each
+   unit's standardised covariates. It is computed in standardised Euclidean
+   space, so it favours the Euclidean distance when distances are compared;
+   choose the distance on substantive grounds when they differ little. E(k)
+   always has a minimum, even without group structure: use stability() and
+   the comparisons below to judge whether the neighbourhoods are
+   meaningful.
+-----------------------------------------------------------------------------------------------
+ Stability
+-----------------------------------------------------------------------------------------------
+ scheme .................. features (50 replicates)
+ mean Jaccard ............ 0.252
+ share of edges, support>=0.7 .. 17.0%
+ ! Warning: low stability (mean Jaccard 0.25): many individual edges would
+   change with slightly different covariates; interpret groups of edges
+   (communities, homophily), not single links.
+-----------------------------------------------------------------------------------------------
+ Comparison with external structure
+-----------------------------------------------------------------------------------------------
+   structure           test               observed  expected  ratio    extra      p-value
+   ------------------  -----------------  --------  --------  -------  ---------  ---------  --
+   order               homophily             0.973  0.373     2.611    r = 0.957  <= 0.0010  **
+   family              homophily             0.768  0.016     48.388   r = 0.764  <= 0.0010  **
+   genus               homophily             0.526  0.001     367.079  r = 0.525  <= 0.0010  **
+   habitat             homophily             0.678  0.403     1.685    r = 0.466  <= 0.0010  **
+   diet niche          homophily             0.788  0.288     2.740    r = 0.704  <= 0.0010  **
+   lifestyle           homophily             0.822  0.417     1.973    r = 0.696  <= 0.0010  **
+   taxonomic distance  Mantel (spearman)     0.553  -         -        n = 2000   <= 0.0010  **
+ > Reading: homophily: share of edges joining units with the same label;
+   ratio > 1 means neighbours share the label more often than under random
+   relabelling (p-value); r is Newman's assortativity (0 = none, 1 = edges
+   only within labels). Mantel: rank correlation between covariate distance
+   and the external distance over all pairs (a global, large-scale
+   association).
+===============================================================================================
+===================================================================================================
+ tangara | Morphological communities (Louvain on the union-rule graph) against taxonomy and ecology
+===================================================================================================
+ communities ............. 78
+ largest community ....... 583
+   partition       ARI    NMI
+   ------------  -----  -----
+   Order         0.053  0.467
+   Family        0.265  0.605
+   HabitatGroup  0.010  0.099
+   Lifestyle     0.024  0.198
+ > Reading: ARI = 0 means agreement no better than chance, 1 identical
+   partitions; NMI is the normalised mutual information. The partition
+   closest to the morphological communities is Family (NMI 0.61). With many
+   small communities the ARI stays near 0 even when communities are nested
+   inside the groups, so read the NMI.
+===================================================================================================
+==============================================================================================
+ tangara | Links between different orders (cross-order morphological neighbours)
+ 261 of 9626 edges (2.7%) join species of different orders
+==============================================================================================
+----------------------------------------------------------------------------------------------
+ Most similar cross-order pairs
+----------------------------------------------------------------------------------------------
+   u                        order_u          v                         order_v        distance
+   -----------------------  ---------------  ------------------------  -------------  --------
+   Saltator_coerulescens    Passeriformes    Trachyphonus_vaillantii   Piciformes        0.223
+   Oriolus_xanthornus       Passeriformes    Dendrocopos_himalayensis  Piciformes        0.230
+   Megabyas_flammulatus     Passeriformes    Veniliornis_lignarius     Piciformes        0.231
+   Oriolus_xanthornus       Passeriformes    Leuconotopicus_villosus   Piciformes        0.240
+   Edolisoma_dispar         Passeriformes    Dendrocopos_major         Piciformes        0.244
+   Butastur_rufipennis      Accipitriformes  Phalcoboenus_chimango     Falconiformes     0.249
+   Oriolus_larvatus         Passeriformes    Melanerpes_formicivorus   Piciformes        0.252
+   Oriolus_phaeochromus     Passeriformes    Dinopium_rafflesii        Piciformes        0.257
+   Oriolus_traillii         Passeriformes    Chrysophlegma_mentale     Piciformes        0.258
+   Prionochilus_olivaceus   Passeriformes    Picumnus_squamulatus      Piciformes        0.270
+   Oriolus_auratus          Passeriformes    Dendrocopos_major         Piciformes        0.272
+   Saltator_olivascens      Passeriformes    Trachyphonus_vaillantii   Piciformes        0.272
+   Morococcyx_erythropygus  Cuculiformes     Garrulax_sannio           Passeriformes     0.275
+   Prionochilus_maculatus   Passeriformes    Picumnus_castelnau        Piciformes        0.276
+   Lepidothrix_iris         Passeriformes    Pogoniulus_coryphaea      Piciformes        0.278
+----------------------------------------------------------------------------------------------
+ Order pairs with most cross-order links
+----------------------------------------------------------------------------------------------
+   orders                               edges
+   -----------------------------------  -----
+   Passeriformes & Piciformes              77
+   Cuculiformes & Passeriformes            32
+   Accipitriformes & Falconiformes         19
+   Accipitriformes & Strigiformes          18
+   Charadriiformes & Gruiformes            11
+   Ciconiiformes & Pelecaniformes          10
+   Charadriiformes & Procellariiformes      8
+   Columbiformes & Passeriformes            6
+   Passeriformes & Strigiformes             6
+   Accipitriformes & Cathartiformes         5
+ raptor links ............ hawks-falcons 19, hawks-owls 18, falcons-owls 3
+ swift-swallow links ..... 0 (Apodidae-Hirundinidae)
+ > Reading: pairs of species from different orders whose body measurements
+   are mutual nearest neighbours. The most frequent order pairs are
+   Passeriformes & Piciformes, Cuculiformes & Passeriformes,
+   Accipitriformes & Falconiformes. Known convergences found among them:
+   hawks-falcons, hawks-owls, falcons-owls. Swifts and swallows, a classic
+   convergence in flight style, are not linked in this graph: a graph built
+   from these eight measurements does not capture every convergence.
+   Similar measurements alone do not prove convergent evolution: that needs
+   a phylogenetic analysis showing that the similarity arose independently.
+==============================================================================================
+done in 157 s; outputs in /home/claude/mrfselect/applications/output/birds_traits

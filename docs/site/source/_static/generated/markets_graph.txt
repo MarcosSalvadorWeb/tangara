@@ -1,0 +1,55 @@
+==============================================================================
+ tangara | Graph estimate
+ global penalised pseudo-likelihood (Leonardi & Severino, 2023); parameter c
+==============================================================================
+ method .................. global
+ parameters .............. c = 0.6029, max_degree = 4
+ observations (n) ........ 1500
+ variables (p) ........... 6
+ states per variable ..... EQ_US (down/flat/up), EQ_EU (down/flat/up), EQ_BR
+                           (down/flat/up), BOND_US (down/flat/up), BOND_EU
+                           (down/flat/up), GOLD (down/flat/up)
+ edges ................... 5
+ density ................. 0.333
+ degree .................. mean 1.67, max 2
+------------------------------------------------------------------------------
+ Tuning of c by cross-validation (pseudo_loglik_mean)
+------------------------------------------------------------------------------
+   value  pseudo_loglik_mean  n_edges_mean  chosen
+   -----  ------------------  ------------  ------
+   0.020              -6.084        13.400
+   0.029              -6.084        13.400
+   0.043              -6.062        13.200
+   0.062              -6.032        13.000
+   0.091              -5.985        12.000
+   0.133              -5.927        10.800
+   0.194              -5.855         8.400
+   0.283              -5.751         5.600
+   0.413              -5.718         4.600
+   0.603              -5.708         4.400  <--
+   0.880              -5.778         3.800
+   1.285              -5.754         3.200
+   1.877              -5.851         2.800
+   2.740              -5.927         2.400
+   4.000              -6.123         1.800
+ chosen c ................ 0.603
+------------------------------------------------------------------------------
+ Edge list (strongest first)
+------------------------------------------------------------------------------
+   u        v        LL drop  CMI (nats)  assoc.  sign
+   -------  -------  -------  ----------  ------  ----
+   BOND_US  BOND_EU    416.3      0.1388  +0.379  +
+   EQ_US    EQ_BR      337.7      0.1126  +0.333  +
+   EQ_US    EQ_EU      299.3      0.0998  +0.303  +
+   BOND_US  GOLD       147.9      0.0493  +0.236  +
+   EQ_EU    EQ_BR       86.9      0.0290  +0.094  +
+ > Reading: an edge u - v means that u and v are dependent given all the
+   other variables (conditional dependence). 'LL drop' = loss in pseudo-
+   log-likelihood when the edge is removed: how much the data support the
+   edge (it grows with n). 'CMI' = conditional mutual information per
+   observation, an effect size comparable across data sets. 'assoc.' =
+   conditional rank correlation of the codes (+ the two tend to be high
+   together, - one high when the other is low; only meaningful for ordered
+   codes). For the full conditional probabilities use
+   result.conditional_table(variable).
+==============================================================================

@@ -1,0 +1,42 @@
+## tangara | Graph estimate
+*global penalised pseudo-likelihood (Leonardi & Severino, 2023); parameter c*
+
+- **method**: global
+- **parameters**: c = 0.5, max_degree = 4
+- **observations (n)**: 3000
+- **variables (p)**: 12
+- **states per variable**: Ana:2, Bruno:2, Carla:2, Davi:2, Elisa:2, Fabio:2, Gil:2, Helena:2, Igor:2, Julia:2, Kaio:2, Lara:2
+- **edges**: 15
+- **density**: 0.227
+- **degree**: mean 2.50, max 3
+
+### Tuning of c by cross-validation (pseudo_loglik_mean)
+
+| value | pseudo_loglik_mean | n_edges_mean | chosen |
+|---|---|---|---|
+| 0.100 | -6.205 | 30.400 |  |
+| 0.250 | -6.071 | 21.200 |  |
+| 0.500 | -5.884 | 15.200 | <-- |
+| 1.000 | -5.901 | 14.400 |  |
+| 2.000 | -5.953 | 13.600 |  |
+| 4.000 | -6.235 | 11.000 |  |
+
+- **chosen c**: 0.500
+
+### Edge list (strongest first)
+
+| u | v | LL drop | CMI (nats) | assoc. | sign |
+|---|---|---|---|---|---|
+| Gil | Julia | 464.2 | 0.0774 | +0.357 | + |
+| Helena | Igor | 460.9 | 0.0768 | +0.389 | + |
+| Ana | Carla | 392.6 | 0.0654 | +0.383 | + |
+| Gil | Helena | 390.2 | 0.0650 | +0.303 | + |
+| Fabio | Gil | 382.9 | 0.0638 | +0.266 | + |
+| Kaio | Lara | 377.3 | 0.0629 | +0.355 | + |
+| Carla | Davi | 355.3 | 0.0592 | +0.265 | + |
+| Bruno | Carla | 347.7 | 0.0579 | +0.347 | + |
+| Julia | Kaio | 338.4 | 0.0564 | +0.319 | + |
+| Elisa | Fabio | 336.1 | 0.0560 | +0.322 | + |
+| Igor | Lara | 319.8 | 0.0533 | +0.314 | + |
+| Davi | Elisa
+...

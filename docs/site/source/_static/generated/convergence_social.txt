@@ -1,0 +1,22 @@
+==============================================================================
+ tangara | Convergence of the graph with the sample size
+ graphs estimated on sub-samples of m observations vs the full-data graph
+==============================================================================
+ sampling ................ contiguous windows (keeps time order)
+ replicates per size ..... 10
+------------------------------------------------------------------------------
+ Curve
+------------------------------------------------------------------------------
+      m  mean_jaccard     sd  mean_edges
+   ----  ------------  -----  ----------
+    300         0.589  0.115      14.400
+    600         0.902  0.060      15.000
+    900         0.944  0.045      15.700
+   1500         0.969  0.033      15.500
+   2100         1.000  0.000      15.000
+   2700         1.000  0.000      15.000
+ > Reading: if the mean Jaccard increases towards 1 and its spread shrinks
+   as m grows, the estimate is stabilising: the full sample is large enough
+   for this graph. A curve that is still rising at the largest m suggests
+   that more data would still change the graph.
+==============================================================================

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Teoria &#8212; tangara 0.6.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../static/custom.css?v=59b2c633" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../static/documentation_options.js?v=3437f9b5"></script>
+    <script src="../static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"R": "\\mathbb{R}", "P": "\\mathbb{P}", "E": "\\mathbb{E}", "ind": "\\mathbf{1}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pt/teoria';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Glossário" href="glossario.html" />
+    <link rel="prev" title="Aplicações com dados públicos" href="aplicacoes.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.6.1" />
+  
+    
+    <script src="../static/searchtools.js"></script>
+    <script src="../static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">tangara 0.6.1</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../en/index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../en/index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="instalacao.html">Instalação</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inicio_rapido.html">Tour de cinco minutos</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="guia/index.html">Guia do usuário</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="guia/formatacao.html">Formato dos dados</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/dados.html">Codificação e discretização</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/temporal.html">Dependência serial e mistura</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/grafos.html">Estimação do grafo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/ajuste.html">Ajuste por covariáveis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/validacao.html">Validação do grafo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/mudanca.html">Mudança do grafo ao longo do tempo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/interacao.html">Interação de uma aresta e mudança de dependência</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/comunidades.html">Comunidades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/estrutura.html">Estrutura do grafo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/unidades.html">Grafos entre unidades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/saidas.html">Relatórios, figuras e exportação</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/exemplos.html">Exemplos e tutorial: a dependência mudou?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/faltantes.html">Extra: posso usar isso para dados faltantes?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/desempenho.html">Desempenho e cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/componentes.html">Componentes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guia/cuidados.html">Cuidados e limitações</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="metodos.html">Métodos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="aplicacoes.html">Aplicações com dados públicos</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Teoria</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossario.html">Glossário</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mudancas.html">Novidades da 0.6.1</a></li>
+
+
+
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">tangara — documentação em português</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Teoria</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="teoria">
+<h1>Teoria<a class="headerlink" href="#teoria" title="Link to this heading">#</a></h1>
+<p>A notação segue os artigos de onde vêm os métodos, simplificada sempre que possível.</p>
+<section id="cenario-e-notacao">
+<h2>Cenário e notação<a class="headerlink" href="#cenario-e-notacao" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>símbolo</p></th>
+<th class="head"><p>significado</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(V=\{1,\dots,p\}\)</span></p></td>
+<td><p>as variáveis (nós)</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(A_v\)</span>, <span class="math notranslate nohighlight">\(\lvert A_v\rvert\)</span></p></td>
+<td><p>conjunto finito de estados da variável <span class="math notranslate nohighlight">\(v\)</span> e seu tamanho</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(X_t=(X^1_t,\dots,X^p_t)\)</span>, <span class="math notranslate nohighlight">\(t=1,\dots,n\)</span></p></td>
+<td><p>a observação no instante <span class="math notranslate nohighlight">\(t\)</span> (ou da unidade <span class="math notranslate nohighlight">\(t\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(X^W_t\)</span></p></td>
+<td><p>o subvetor das variáveis em <span class="math notranslate nohighlight">\(W\subset V\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(N(v)\)</span></p></td>
+<td><p>vizinhança de <span class="math notranslate nohighlight">\(v\)</span> no grafo <span class="math notranslate nohighlight">\(G\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\lvert A_W\rvert=\prod_{u\in W}\lvert A_u\rvert\)</span></p></td>
+<td><p>número de configurações de <span class="math notranslate nohighlight">\(X^W\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(N_n(a,w)\)</span></p></td>
+<td><p>número de instantes <span class="math notranslate nohighlight">\(t\)</span> com <span class="math notranslate nohighlight">\(X^v_t=a\)</span> e <span class="math notranslate nohighlight">\(X^W_t=w\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="definition-box admonition">
+<p class="admonition-title">Definição 1 (grafo de Markov)</p>
+<p>O grafo <span class="math notranslate nohighlight">\(G=(V,E)\)</span> é o grafo de Markov do processo se, para todo <span class="math notranslate nohighlight">\(v\)</span> e todo instante <span class="math notranslate nohighlight">\(t\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\P\left(X^v_t=a \mid X^{V\setminus\{v\}}_t\right)=\P\left(X^v_t=a\mid X^{N(v)}_t\right),\]</div>
+<p>sendo <span class="math notranslate nohighlight">\(N(v)\)</span> o menor conjunto com essa propriedade. Uma aresta <span class="math notranslate nohighlight">\(u-v\)</span> significa que <span class="math notranslate nohighlight">\(u\in N(v)\)</span>
+(equivalentemente <span class="math notranslate nohighlight">\(v\in N(u)\)</span>).</p>
+</div>
+<div class="definition-box admonition">
+<p class="admonition-title">Definição 2 (probabilidade condicional empírica e pseudo-verossimilhança)</p>
+<div class="math notranslate nohighlight">
+\[\hat p(a\mid w)=\frac{N_n(a,w)}{N_n(w)},\qquad
+\log\hat L(G)=\sum_{v\in V}\sum_{t=1}^{n}\log \hat p\left(X^v_t\mid X^{N(v)}_t\right).\]</div>
+</div>
+</section>
+<section id="estimadores">
+<h2>Estimadores<a class="headerlink" href="#estimadores" title="Link to this heading">#</a></h2>
+<div class="definition-box admonition">
+<p class="admonition-title">Definição 3 (estimador global — Leonardi &amp; Severino, 2023)</p>
+<div class="math notranslate nohighlight">
+\[\hat G=\arg\max_{G}\Big\{\log\hat L(G)-c\,\log n\sum_{v\in V}\lvert A_{N(v)}\rvert\Big\}.\]</div>
+<p>A penalização conta as probabilidades condicionais livres: mais vizinhos, mais configurações,
+penalização maior. A maximização é uma busca gulosa (ou por recozimento simulado) sobre arestas.</p>
+</div>
+<div class="definition-box admonition">
+<p class="admonition-title">Definição 4 (estimador por nó — Leonardi et al., 2023)</p>
+<p>Para cada <span class="math notranslate nohighlight">\(v\)</span>:
+<span class="math notranslate nohighlight">\(\hat N(v)=\arg\max_{W}\{\log\hat L_v(W)-c\,\lvert A_W\rvert(\lvert A_v\rvert-1)\log n\}\)</span>; em seguida
+a regra E mantém <span class="math notranslate nohighlight">\(u-v\)</span> quando <span class="math notranslate nohighlight">\(u\in\hat N(v)\)</span> <strong>e</strong> <span class="math notranslate nohighlight">\(v\in\hat N(u)\)</span>, a regra OU quando qualquer uma vale.</p>
+</div>
+</section>
+<section id="mistura-mixing">
+<h2>Mistura (mixing)<a class="headerlink" href="#mistura-mixing" title="Link to this heading">#</a></h2>
+<div class="definition-box admonition">
+<p class="admonition-title">Definição 5 (<span class="math notranslate nohighlight">\(\psi\)</span>-mixing)</p>
+<div class="math notranslate nohighlight">
+\[\psi(\ell)=\sup\left\lvert\frac{\P(\text{evento futuro}\mid\text{evento passado})}{\P(\text{evento futuro})}-1\right\rvert,\]</div>
+<p>o supremo sobre eventos do passado até <span class="math notranslate nohighlight">\(t\)</span> e do futuro a partir de <span class="math notranslate nohighlight">\(t+\ell\)</span>. <span class="math notranslate nohighlight">\(\psi(\ell)\to 0\)</span>
+significa que o futuro distante esquece o passado. <code class="docutils literal notranslate"><span class="pre">analyze_temporal</span></code> estima <span class="math notranslate nohighlight">\(\hat\psi(\ell)\)</span> com um
+piso de ruído por permutação e ajusta <span class="math notranslate nohighlight">\(\hat\psi(\ell)\approx C\rho^{\ell}\)</span>.</p>
+</div>
+<div class="theorem-box admonition">
+<p class="admonition-title">Teorema 1 (consistência — Leonardi &amp; Severino, 2023, informal)</p>
+<p>Se o processo satisfaz a propriedade de interseção de Markov (não é preciso que todas as probabilidades sejam
+positivas), tem alfabeto finito comum e <span class="math notranslate nohighlight">\(\psi(\ell)=O(\ell^{-(1+\varepsilon)})\)</span> para algum <span class="math notranslate nohighlight">\(\varepsilon&gt;0\)</span>, então
+para qualquer constante <span class="math notranslate nohighlight">\(c&gt;0\)</span> na penalização <span class="math notranslate nohighlight">\(c\log n\)</span> e número fixo de variáveis, <span class="math notranslate nohighlight">\(\hat G=G\)</span> para todo <span class="math notranslate nohighlight">\(n\)</span>
+suficientemente grande, quase certamente (Teorema 4 do artigo).</p>
+</div>
+<div class="caveat-box admonition">
+<p class="admonition-title">Alcance do teorema</p>
+<p>O teorema trata do maximizador <em>global</em> sobre todos os grafos, com alfabeto comum e <span class="math notranslate nohighlight">\(c\)</span> fixo. O pacote maximiza
+localmente (troca de arestas a partir do grafo OU; busca exaustiva só para <span class="math notranslate nohighlight">\(p\le6\)</span>), limita o grau a
+<code class="docutils literal notranslate"><span class="pre">max_degree</span></code>, aceita alfabetos diferentes e pode escolher <span class="math notranslate nohighlight">\(c\)</span> por validação cruzada. A garantia cobre o
+estimador implementado apenas quando a busca encontra o máximo global, o grau verdadeiro é no máximo
+<code class="docutils literal notranslate"><span class="pre">max_degree</span></code>, os alfabetos são iguais e <span class="math notranslate nohighlight">\(c\)</span> é fixo; nenhum resultado cobre <span class="math notranslate nohighlight">\(\hat c\)</span> escolhido pelos dados.</p>
+</div>
+<p><strong>Em amostras finitas</strong> (uma observação empírica dos nossos estudos, não parte do teorema) o valor de <span class="math notranslate nohighlight">\(c\)</span> que
+recupera o grafo cresce com a dependência serial: cerca de 0,5–1 para a rede social binária e cerca de 2 para
+o exemplo tipo EEG, que mistura devagar. A validação cruzada encontra isso automaticamente. Note que <span class="math notranslate nohighlight">\(c\)</span> não é
+comparável entre métodos: a penalização global conta <span class="math notranslate nohighlight">\(\lvert A_{N(v)}\rvert\)</span>, a por nó
+<span class="math notranslate nohighlight">\(\lvert A_W\rvert(\lvert A_v\rvert-1)\)</span>.</p>
+</section>
+<section id="validacao">
+<h2>Validação<a class="headerlink" href="#validacao" title="Link to this heading">#</a></h2>
+<div class="definition-box admonition">
+<p class="admonition-title">Definição 6 (índice de Jaccard)</p>
+<p><span class="math notranslate nohighlight">\(J(G,H)=\dfrac{\lvert E_G\cap E_H\rvert}{\lvert E_G\cup E_H\rvert}\)</span> (1 quando ambos são vazios).</p>
+</div>
+<div class="definition-box admonition">
+<p class="admonition-title">Definição 7 (informação mútua condicional e o teste da aresta)</p>
+<div class="math notranslate nohighlight">
+\[I(X^u;X^v\mid X^S)=\sum_{a,b,s}\hat p(a,b,s)\log\frac{\hat p(a,b\mid s)}{\hat p(a\mid s)\,\hat p(b\mid s)},\]</div>
+<p>com <span class="math notranslate nohighlight">\(S=N(v)\setminus\{u\}\)</span>. Sob <span class="math notranslate nohighlight">\(H_0\)</span>: <span class="math notranslate nohighlight">\(X^u\perp X^v\mid X^S\)</span>, permutar <span class="math notranslate nohighlight">\(X^u\)</span> dentro dos estratos de
+<span class="math notranslate nohighlight">\(X^S\)</span> (em blocos de tamanho <span class="math notranslate nohighlight">\(b\)</span> para séries temporais) preserva a distribuição nula; o p-valor é
+<span class="math notranslate nohighlight">\((1+\#\{I^*\ge I\})/(1+B)\)</span>.</p>
+</div>
+</section>
+<section id="mudanca-ao-longo-do-tempo">
+<h2>Mudança ao longo do tempo<a class="headerlink" href="#mudanca-ao-longo-do-tempo" title="Link to this heading">#</a></h2>
+<div class="definition-box admonition">
+<p class="admonition-title">Definição 8 (grafo médio e a estatística de Cerqueira et al.)</p>
+<p>Para uma amostra de grafos <span class="math notranslate nohighlight">\(g^1,\dots,g^m\)</span>: <span class="math notranslate nohighlight">\(\bar g_{ij}=\frac1m\sum_k g^k_{ij}\)</span>. Para duas amostras,
+<span class="math notranslate nohighlight">\(W=\sum_{i&lt;j}\lvert\bar g^A_{ij}-\bar g^B_{ij}\rvert\)</span>; para <span class="math notranslate nohighlight">\(k\)</span> amostras
+<span class="math notranslate nohighlight">\(W_k=\sum_{g}\frac{m_g}{m}\sum_{i&lt;j}\lvert\bar g^g_{ij}-\bar g_{ij}\rvert\)</span>.</p>
+</div>
+<div class="theorem-box admonition">
+<p class="admonition-title">Teorema 2 (exatidão do teste de permutação)</p>
+<p>Se, sob <span class="math notranslate nohighlight">\(H_0\)</span>, os <span class="math notranslate nohighlight">\(m_A+m_B\)</span> grafos são intercambiáveis (por exemplo, independentes e identicamente
+distribuídos), o p-valor de permutação satisfaz <span class="math notranslate nohighlight">\(\P(p\le\alpha)\le\alpha\)</span> para todo <span class="math notranslate nohighlight">\(\alpha\)</span>.</p>
+</div>
+</section>
+<section id="grafos-entre-unidades">
+<h2>Grafos entre unidades<a class="headerlink" href="#grafos-entre-unidades" title="Link to this heading">#</a></h2>
+<div class="definition-box admonition">
+<p class="admonition-title">Definição 9 (grafos de <span class="math notranslate nohighlight">\(k\)</span> vizinhos mais próximos, mútuo e união)</p>
+<p>Com vetores de covariáveis <span class="math notranslate nohighlight">\(z_i\)</span> e uma distância <span class="math notranslate nohighlight">\(d\)</span>, seja <span class="math notranslate nohighlight">\(N_k(i)\)</span> o conjunto das <span class="math notranslate nohighlight">\(k\)</span> unidades mais próximas.
+Mútuo: <span class="math notranslate nohighlight">\(i\sim j \iff j\in N_k(i)\)</span> e <span class="math notranslate nohighlight">\(i\in N_k(j)\)</span>. União: <span class="math notranslate nohighlight">\(i\sim j\iff j\in N_k(i)\)</span> ou <span class="math notranslate nohighlight">\(i\in N_k(j)\)</span>.
+<span class="math notranslate nohighlight">\(k\)</span> minimiza <span class="math notranslate nohighlight">\(E(k)=\frac{1}{nd}\sum_i\lVert z_i-\frac1k\sum_{j\in N_k(i)}z_j\rVert^2\)</span>.</p>
+</div>
+<div class="definition-box admonition">
+<p class="admonition-title">Definição 10 (homofilia, Mantel, Moran)</p>
+<p>Homofilia: proporção de arestas cujas duas unidades têm o mesmo rótulo, comparada com reetiquetagens
+aleatórias. Mantel: correlação de Spearman entre as entradas fora da diagonal de duas matrizes de
+distância, comparada com permutações aleatórias das unidades. Moran:
+<span class="math notranslate nohighlight">\(I=\frac{n}{S_0}\frac{\sum_{ij}w_{ij}(x_i-\bar x)(x_j-\bar x)}{\sum_i(x_i-\bar x)^2}\)</span>, <span class="math notranslate nohighlight">\(E[I]=-1/(n-1)\)</span>.</p>
+</div>
+</section>
+<section id="referencias">
+<h2>Referências<a class="headerlink" href="#referencias" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Cerqueira, A., Fraiman, D., Vargas, C. D. &amp; Leonardi, F. (2017). A test of hypotheses for random graph distributions built from EEG data. <em>IEEE Transactions on Network Science and Engineering</em> 4(2): 75–82.</p></li>
+<li><p>Leonardi, F., Carvalho, R. R. S. &amp; Frondana, I. M. (2023). Structure recovery for partially observed discrete Markov random fields on graphs under not necessarily positive distributions. <em>Scandinavian Journal of Statistics</em>, doi:10.1111/sjos.12674.</p></li>
+<li><p>Leonardi, F. &amp; Severino, M. T. F. (2023). Model selection for Markov random fields on graphs under a mixing condition. arXiv:2311.01999.</p></li>
+<li><p>Politis, D. N. &amp; Romano, J. P. (1994). The stationary bootstrap. <em>JASA</em> 89.</p></li>
+<li><p>Politis, D. N. &amp; White, H. (2004). Automatic block-length selection for the dependent bootstrap. <em>Econometric Reviews</em> 23.</p></li>
+<li><p>Ljung, G. M. &amp; Box, G. E. P. (1978). On a measure of lack of fit in time series models. <em>Biometrika</em> 65.</p></li>
+<li><p>Mantel, N. (1967). The detection of disease clustering and a generalized regression approach. <em>Cancer Research</em> 27.</p></li>
+<li><p>Moran, P. A. P. (1950). Notes on continuous stochastic phenomena. <em>Biometrika</em> 37.</p></li>
+<li><p>Newman, M. E. J. (2003). Mixing patterns in networks. <em>Physical Review E</em> 67.</p></li>
+<li><p>Blondel, V. D. et al. (2008). Fast unfolding of communities in large networks. <em>J. Stat. Mech.</em></p></li>
+<li><p>Tobias, J. A. et al. (2022). AVONET: morphological, ecological and geographical data for all birds. <em>Ecology Letters</em> 25.</p></li>
+<li><p>Pace, R. K. &amp; Barry, R. (1997). Sparse spatial autoregressions. <em>Statistics &amp; Probability Letters</em> 33.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="aplicacoes.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Aplicações com dados públicos</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="glossario.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Glossário</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cenario-e-notacao">Cenário e notação</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estimadores">Estimadores</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mistura-mixing">Mistura (mixing)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validacao">Validação</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mudanca-ao-longo-do-tempo">Mudança ao longo do tempo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grafos-entre-unidades">Grafos entre unidades</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#referencias">Referências</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Marcos Salvador.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

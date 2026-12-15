@@ -1,0 +1,30 @@
+tangara expects ONE TABLE (pandas DataFrame):
+
+  * one row per observation, in time order for a time series (the index may be dates);
+  * one column per variable (the nodes of the graph), at least 2 columns;
+  * every value a DISCRETE STATE: integers (0/1, 1..5, -1/0/1), text or categories
+    ("low", "mid", "high"), or booleans. No missing values.
+
+Other layouts:
+  * a date column            -> tg.format_data(data, time="date")      (index, sorted)
+  * numbers as text "1,5"    -> tg.format_data(data)                   (read as numbers)
+  * long table (date, variable, value) -> tg.from_long(data, time=..., variable=..., value=...)
+  * a list of events (who interacted with whom, when) -> tg.events_to_table(events, slot=...)
+
+Example (3 variables, 5 time points):
+
+               mood  sleep  exercise
+  2024-01-01   good   long        no
+  2024-01-02    bad  short        no
+  2024-01-03   good   long       yes
+  2024-01-04   good  short       yes
+  2024-01-05    bad  short        no
+
+Continuous columns (prices, temperatures) must be discretised first:
+
+  X, coding = tg.prepare(raw_data, n_states=3)   # quantile bins + text codes + missing values
+  result = tg.fit_graph(X)
+
+Check a table before fitting with tg.check_data(raw_data). Missing values: drop the rows or make
+'missing' a state (tg.prepare(..., missing='drop' | 'state')).
+

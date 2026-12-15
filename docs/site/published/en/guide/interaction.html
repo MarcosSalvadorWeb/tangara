@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Edge interaction and dependence change &#8212; tangara 0.6.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../static/custom.css?v=59b2c633" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../static/documentation_options.js?v=3437f9b5"></script>
+    <script src="../../static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"R": "\\mathbb{R}", "P": "\\mathbb{P}", "E": "\\mathbb{E}", "ind": "\\mathbf{1}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'en/guide/interaction';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Communities" href="communities.html" />
+    <link rel="prev" title="Graph change over time" href="change.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.6.1" />
+  
+    
+    <script src="../../static/searchtools.js"></script>
+    <script src="../../static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">tangara 0.6.1</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    English
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../pt/index.html">
+    Português
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MarcosSalvadorWeb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Five-minute tour</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">User guide</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="formatting.html">Data format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html">Coding and discretisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="temporal.html">Serial dependence and mixing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graphs.html">Graph estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adjust.html">Covariate adjustment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Graph validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="change.html">Graph change over time</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Edge interaction and dependence change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="communities.html">Communities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structure.html">Graph structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="units.html">Graphs between units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outputs.html">Reports, figures and export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html">Examples and tutorial: has the dependence changed?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="missing.html">Extra: can I use tangara for missing data?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">Performance and colours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building_blocks.html">Building blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pitfalls.html">Pitfalls and limitations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../methods/index.html">Methods</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../methods/fit_graph.html">Graph estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/tuning.html">Penalty selection by cross-validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/adjust_for.html">Covariate adjustment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/check_data.html">Data check, coding and state labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/check_mixing.html">Serial dependence and mixing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/bootstrap.html">Bootstrap concordance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/convergence.html">Convergence curve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/test_edges.html">Edge permutation tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/test_interaction.html">Interaction test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/test_dependence_change.html">Dependence change test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/graph_change.html">Graph change over time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/communities.html">Communities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/structure.html">Graph structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/unit_graph.html">Graphs between units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/outputs.html">Reports, figures, seeds and export</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../applications.html">Applications with public data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changes.html">What’s new in 0.6.1</a></li>
+
+
+
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">tangara — English documentation</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Edge interaction and dependence change</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="edge-interaction-and-dependence-change">
+<h1>Edge interaction and dependence change<a class="headerlink" href="#edge-interaction-and-dependence-change" title="Link to this heading">#</a></h1>
+<p>An edge <span class="math notranslate nohighlight">\(u - v\)</span> is in the graph. This chapter measures the dependence it carries, tests it, and tests
+whether it changed between periods or groups — <em>without</em> being fooled by changes in how often each variable
+takes each state.</p>
+<section id="the-interaction-parameter">
+<h2>The interaction parameter<a class="headerlink" href="#the-interaction-parameter" title="Link to this heading">#</a></h2>
+<p>In a pairwise Markov random field the dependence of <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> given the rest of their neighbours
+<span class="math notranslate nohighlight">\(S\)</span> (the union of the neighbours of <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span>) has the log-linear form</p>
+<div class="math notranslate nohighlight">
+\[\log P(u=a, v=b \mid S=s)=\alpha_s(a)+\beta_s(b)+\lambda(a,b)+\text{const}_s ,\]</div>
+<p>the homogeneous-association model <span class="math notranslate nohighlight">\([uS][vS][uv]\)</span> (Agresti, 2013). The marginal levels of <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span>
+and their dependence on <span class="math notranslate nohighlight">\(S\)</span> are in <span class="math notranslate nohighlight">\(\alpha_s\)</span> and <span class="math notranslate nohighlight">\(\beta_s\)</span>; the <strong>interaction</strong> <span class="math notranslate nohighlight">\(\lambda\)</span> is the same in
+every stratum of <span class="math notranslate nohighlight">\(S\)</span>. With state 0 as reference, <span class="math notranslate nohighlight">\(\lambda(a,b)\)</span> is a conditional <strong>log odds ratio</strong>;
+for two binary variables it is a single number. In a pairwise field <span class="math notranslate nohighlight">\(\lambda\)</span> does not depend on the marginals
+nor on the other interactions, provided <span class="math notranslate nohighlight">\(S\)</span> <em>contains</em> the Markov blanket of the pair (extra neighbours do no
+harm). In the Potts model <span class="math notranslate nohighlight">\(\lambda(a,a)=2J\)</span> and <span class="math notranslate nohighlight">\(\lambda(a,b)=J\)</span> for <span class="math notranslate nohighlight">\(a\neq b\)</span> (binary: <span class="math notranslate nohighlight">\(\lambda=2J\)</span>).</p>
+</section>
+<section id="is-the-interaction-significant">
+<h2>Is the interaction significant?<a class="headerlink" href="#is-the-interaction-significant" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">it</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">test_interaction</span><span class="p">(</span><span class="s2">"Ana"</span><span class="p">,</span> <span class="s2">"Bruno"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>==============================================================================
+ tangara | Interaction test: Ana - Bruno
+ H0: u and v are conditionally independent given S (lambda = 0), log-linear
+ model [uS][vS][uv]
+==============================================================================
+ conditioning set S ...... Carla
+ observations ............ 3000
+ states .................. Ana: 2, Bruno: 2
+ rows treated as ......... serially dependent (bootstrap and permutation
+                           blocks of 98 rows)
+------------------------------------------------------------------------------
+ Tests
+------------------------------------------------------------------------------
+   test                             statistic  df  p-value
+   -------------------------------  ---------  --  ---------  ---
+   LR G2 (chi-square, indep. rows)     260.80  1   &lt; 0.001    ***
+   block permutation within S          260.80  -   &lt;= 0.0010  **
+   Wald, bootstrap covariance           71.37  1   &lt; 0.001    ***
+ conclusion based on ..... bootstrap Wald (p &lt; 0.001)
+ CMI (nats) .............. 0.0436
+------------------------------------------------------------------------------
+ Interaction lambda (conditional log odds ratio; reference Ana = 0, Bruno = 0)
+------------------------------------------------------------------------------
+   Ana  Bruno  lambda  odds ratio  95% CI low  95% CI high
+   ---  -----  ------  ----------  ----------  -----------
+   1    1       1.620        5.05       1.244        1.996
+ &gt; Reading: lambda is the log odds ratio between Ana and Bruno inside each
+   stratum of S (the model takes it equal in every stratum, as in a
+   pairwise MRF): lambda &gt; 0 means the two tend to take the given states
+   together, &lt; 0 that they avoid each other, 0 no direct interaction. The
+   interval is lambda +- 1.96 standard errors from a circular block
+   bootstrap (200 replicates). Using the bootstrap Wald p-value, the
+   interaction is significant: this edge carries dependence that the other
+   neighbours do not explain. The chi-square p-value assumes independent
+   rows and is too small under serial dependence, and the block permutation
+   within strata can also be somewhat liberal; both are shown for reference
+   only.
+==============================================================================
+</pre></div>
+</div>
+<p><span class="math notranslate nohighlight">\(\lambda\)</span> is estimated by Mantel–Haenszel on each <span class="math notranslate nohighlight">\(2\times2\)</span> sub-table of the strata (consistent with many sparse
+strata; an entry is estimable when its effective count <span class="math notranslate nohighlight">\(4/\mathrm{Var}_{\mathrm{RBG}}\)</span> is at least 2). Three tests of <span class="math notranslate nohighlight">\(\lambda=0\)</span> are printed: the likelihood ratio <span class="math notranslate nohighlight">\(G^2\)</span> of
+<span class="math notranslate nohighlight">\([uS][vS]\)</span> against <span class="math notranslate nohighlight">\([uS][vS][uv]\)</span> (chi-square, valid for independent rows), the same <span class="math notranslate nohighlight">\(G^2\)</span> under a block
+permutation of <span class="math notranslate nohighlight">\(u\)</span> inside the strata of <span class="math notranslate nohighlight">\(S\)</span>, and a Wald test with a circular block-bootstrap covariance. For
+time series the conclusion uses the <strong>Wald test</strong> (it held its level in 500 simulated replicates: 4.4–5.8%); the
+block permutation was somewhat liberal and the chi-square, which assumes independent rows, rejected about 14%
+under the null, so both are shown for reference only. For independent rows the permutation decides.</p>
+<figure class="align-default" id="id1">
+<img alt="../../images/interaction_social.png" class="framed" src="../../images/interaction_social.png" />
+<figcaption>
+<p><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">it.plot()</span></code>: (a) <span class="math notranslate nohighlight">\(\lambda\)</span> with 95% intervals, (b) homogeneity across strata, (c) bootstrap distribution, (d) the
+three tests (blue: the one the conclusion uses).</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="dependence-change-marginals-free">
+<h2>Dependence change (marginals free)<a class="headerlink" href="#dependence-change-marginals-free" title="Link to this heading">#</a></h2>
+<p>The change tests of the previous chapter compare <em>estimated graphs</em>. If only the marginals change —
+a currency becomes more volatile, a person more often says yes — the estimator’s power changes and
+the graphs can differ although the dependence did not. <code class="docutils literal notranslate"><span class="pre">test_dependence_change</span></code> compares only the
+interactions:</p>
+<div class="math notranslate nohighlight">
+\[H_0:\ \lambda^{(1)}=\dots=\lambda^{(G)}\qquad\text{with } \alpha_s^{(g)},\ \beta_s^{(g)} \text{ free.}\]</div>
+<p>For each edge, <span class="math notranslate nohighlight">\(\lambda\)</span> is estimated in each period and a Wald statistic
+<span class="math notranslate nohighlight">\(W=\sum_g(\hat\lambda_g-\bar\lambda)^\top V_g^{-1}(\hat\lambda_g-\bar\lambda)\)</span> is compared with a
+<span class="math notranslate nohighlight">\(\chi^2_{(G-1)d_k}\)</span> (<span class="math notranslate nohighlight">\(d_k\)</span>: log odds ratios estimable in every period); the covariances <span class="math notranslate nohighlight">\(V_g\)</span> come from a circular block bootstrap inside each period, so
+serial dependence is accounted for. Edges are corrected by Benjamini–Hochberg and the global test is
+Simes’ test (the smallest BH <span class="math notranslate nohighlight">\(q\)</span>, so it rejects exactly when some edge is flagged; it is exact under independence
+or positive dependence, approximate for edges sharing nodes). By default the edges and the sets <span class="math notranslate nohighlight">\(S\)</span> come from the graph estimated on all rows.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dep</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">test_dependence_change</span><span class="p">(</span><span class="s2">"2008-09-15"</span><span class="p">)</span>   <span class="c1"># a date (date index), a fraction or a row</span>
+<span class="n">dep</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">test_dependence_change</span><span class="p">(</span><span class="n">groups</span><span class="o">=</span><span class="n">era</span><span class="p">)</span>     <span class="c1"># or one label per row, two or more groups</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dep</span><span class="p">);</span> <span class="n">dep</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Only the marginals change here (two external fields move); the test finds nothing:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>==============================================================================
+ tangara | Dependence change test (marginals held fixed)
+ H0: the interaction lambda of each edge is the same in every period/group;
+ marginals free
+==============================================================================
+ periods / groups ........ before: 3000 rows, after: 3000 rows
+ edges tested ............ 6
+ conditioning set S ...... other neighbours of u and v
+ calibration ............. Wald test with block-bootstrap covariances (300
+                           replicates, blocks of 43 rows, within each period)
+ marginal shift (TV) ..... 0.251 (a) - absorbed by the nuisance terms
+ global test (Simes) ..... p 0.904    (any edge changed?)
+ changed edges (BH 5%) ... 0 of 6
+------------------------------------------------------------------------------
+ Edges (sorted by p-value)
+------------------------------------------------------------------------------
+   u  v  lambda_before  lambda_after  wald  df  p_value  q_bh
+   -  -  -------------  ------------  ----  --  -------  -----  
+   b  c         +1.782        +1.644  0.53   1  0.468    0.904
+   a  d         -0.159        -0.021  0.46   1  0.496    0.904
+   c  d         +1.678        +1.770  0.30   1  0.587    0.904
+   e  f         +1.907        +1.959  0.13   1  0.723    0.904
+   d  e         +1.926        +1.961  0.04   1  0.843    0.904
+   a  b         +1.821        +1.801  0.01   1  0.904    0.904
+ Signif. codes (BH q): *** 0.001  ** 0.01  * 0.05  . 0.1
+ &gt; Reading: lambda_&lt;group&gt; is the conditional log odds ratio of the edge in
+   that period or group. For pairs with more than two states (marked rms)
+   there are (K_u-1)(K_v-1) log odds ratios; the table shows their root
+   mean square (a size, without sign) and the test uses all of them, so a
+   pair can change while its rms stays put (the full vectors are in
+   table['all_lambda_&lt;group&gt;']). The marginal distribution of every
+   variable and its dependence on the other neighbours may change between
+   periods; only the interaction is compared. A significant edge changed
+   its dependence, not only its frequency of states, PROVIDED that (i) the
+   conditioning set S contains every neighbour of u and v (an edge missed
+   by the graph can carry a marginal change into lambda), (ii) each period
+   is homogeneous (a split that does not fall where the change happens
+   mixes regimes) and (iii) the periods are long enough for the strata of
+   S. The global test is Simes' test on the edge p-values (valid when the
+   edge statistics are positively dependent). report(details=True) adds the
+   likelihood-ratio p-value that assumes independent rows.
+==============================================================================
+</pre></div>
+</div>
+<p>Here the graph itself changes and the test finds the edges:</p>
+<p><img alt="dependence" src="../../images/dependence_graph_change.png" /></p>
+<p><strong>Caveats.</strong> The argument needs <span class="math notranslate nohighlight">\(S\)</span> to be the Markov blanket of the pair; edges missed by the estimated
+graph can make a marginal change look like a change of <span class="math notranslate nohighlight">\(\lambda\)</span>. Each period must also be homogeneous:
+a split away from the real change point mixes regimes, and mixtures change <span class="math notranslate nohighlight">\(\lambda\)</span>. For variables with more than two
+states the tables show the root mean square of the log odds ratios (marked <em>rms</em>); the test uses all
+of them.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="change.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Graph change over time</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="communities.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Communities</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-interaction-parameter">The interaction parameter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#is-the-interaction-significant">Is the interaction significant?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dependence-change-marginals-free">Dependence change (marginals free)</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Marcos Salvador.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

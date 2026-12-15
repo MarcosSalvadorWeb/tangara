@@ -1,0 +1,33 @@
+=====================================================================================================================
+ tangara | Data check
+ is this table ready for tg.fit_graph?
+=====================================================================================================================
+ rows x columns .......... 200 x 5
+ index ................... RangeIndex
+ verdict ................. NEEDS PREPARATION
+---------------------------------------------------------------------------------------------------------------------
+ Columns
+---------------------------------------------------------------------------------------------------------------------
+   column       kind                  dtype    states  missing  rare states  action
+   -----------  --------------------  -------  ------  -------  -----------  ----------------------------------------
+   date         identifier/free text  str         200        0            0  drop or group values
+   mood         text                  str           2        6            0  codes (alphabetical; use an ordered C...
+   sleep_hours  continuous            float64      43        0            0  quantile bins (3 states)
+   exercise     boolean               bool          2        0            0  use as is (False=0, True=1)
+   user         constant              str           1        0            0  drop (no information)
+---------------------------------------------------------------------------------------------------------------------
+ What to do
+---------------------------------------------------------------------------------------------------------------------
+  * continuous columns sleep_hours: discretise them with tg.prepare(data,
+    n_states=3) (or tg.preprocessing.binarize).
+  * missing values in mood: tangara needs complete rows. Drop them
+    (tg.prepare(data, missing='drop')) or, if being missing is informative,
+    make it a state (missing='state'). Filling them in is an extra: see
+    tg.impute_missing.
+  * 'date' has 200 distinct text values in 200 rows: it looks like an
+    identifier or free text. Drop it or group its values before fitting.
+  * 'user' is constant: remove it (X = X.drop(columns=['user'])).
+ > Reading: run X, coding = tg.prepare(data, n_states=3) (it discretises
+   continuous columns, codes text and handles missing values), then
+   tg.fit_graph(X). tg.input_format() shows the expected layout.
+=====================================================================================================================

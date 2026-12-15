@@ -1,0 +1,16 @@
+% ---------------------------------------------------------------------------------------------
+\section{Outras aplicações}\label{sec:outras}
+
+Duas outras aplicações do pacote, com dados públicos, estão publicadas em artigos separados, no mesmo formato.
+
+\paragraph{Medidas corporais, ecologia e evolução das aves \citep{tangara_aves}.} Com \BDspecies{} espécies da base
+AVONET, o grafo de dependência condicional entre oito medidas corporais e três variáveis ecológicas tem \BDedges{}
+arestas, estáveis sob bootstrap por famílias (\BDrecfam{} recuperadas). No grafo entre espécies, que liga cada
+espécie às de morfologia mais parecida, \BDhomorder{} das arestas ficam dentro da mesma ordem (\BDhomorderexp{} ao
+acaso): os vizinhos morfológicos seguem a evolução muito mais que a ecologia. Passeriformes e demais ordens têm
+grafos diferentes, mas, com as marginais livres, só \BDdepchanged{} das \BDdeptested{} interações testáveis difere.
+
+\paragraph{Comunidades de perfil na Califórnia \citep{tangara_ca}.} Ligando \CAunits{} áreas censitárias às de
+perfil socioeconômico mais parecido, sem usar a localização, a distância geográfica mediana entre vizinhos de perfil
+é \CAdmed{} km, contra \CAdrand{} km ao acaso, e as \CAcomm{} comunidades de perfil ocupam regiões contíguas
+(\CAcompact{} dos pares de vizinhos geográficos na mesma comunidade, contra \CAcompactexp{} ao acaso).

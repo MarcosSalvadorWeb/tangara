@@ -1,0 +1,102 @@
+\subsection{Formato}
+
+A revisão seguiu as três etapas do \emph{llm-council} de A.~Karpathy:
+\begin{enumerate}
+  \item \textbf{Revisões independentes.} Quatro revisores, cada um com um papel, revisaram o pacote sem ver os
+        outros:
+        \begin{itemize}
+          \item R1, estatístico matemático;
+          \item R2, engenheiro de software;
+          \item R3, pesquisador aplicado e usuário iniciante;
+          \item R4, auditor adversarial (\emph{red team}).
+        \end{itemize}
+        Cada um podia ler o código e rodar experimentos, mas não alterar o pacote.
+  \item \textbf{Ranqueamento cego.} As quatro revisões foram renomeadas A--D em ordem aleatória. Um quinto
+        revisor as ranqueou sem saber quem era quem e verificou as oito alegações mais importantes contra o
+        código.
+  \item \textbf{Síntese.} Achados consolidados, correções e pendências
+        (\code{docs/conclave/SYNTHESIS.md}).
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Notas dos revisores (etapa 1) e posição no ranqueamento cego (etapa 2).}\label{tab:notas}
+\begin{tabular}{@{}lllcc@{}}
+\toprule
+Revisor & Papel & Foco & Nota & Posição \\
+\midrule
+R1 & estatístico & validade dos testes, teoria & 5/10 & 1.\textordmasculine{} \\
+R4 & auditor adversarial & calibração por simulação & 6,5/10 & 2.\textordmasculine{} \\
+R2 & engenharia de software & bugs, API, desempenho & 6/10 & 3.\textordmasculine{} \\
+R3 & usuário aplicado & usabilidade, figuras, aplicações & 6/10 & 4.\textordmasculine{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As oito alegações verificadas na etapa 2 foram confirmadas. O revisor da etapa 2 encontrou ainda três problemas
+que nenhum revisor tinha apontado, todos corrigidos:
+\begin{itemize}
+  \item o nulo cíclico da varredura não consegue rejeitar com menos de cerca de 40 janelas;
+  \item a ``cesta sem a própria moeda'' do câmbio era só uma reescala da cesta completa e produzia códigos
+        idênticos;
+  \item o script do câmbio ainda usava o bootstrap pessimista.
+\end{itemize}
+
+\subsection{Achados principais e correções}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Achados consolidados (seleção dos 28; lista completa em \code{docs/conclave/SYNTHESIS.md}).}\label{tab:achados}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.6cm}lX@{}}
+\toprule
+Achado & Por & Situação na versão 0.4.0 \\
+\midrule
+Testes de mudança supõem grafos de janelas permutáveis; com janelas dependentes o tamanho infla & R1, R4 &
+Mitigado: diagnóstico \code{window\_dependence} (dentro de segmentos), nulo por blocos de janelas, estudo S6 \\
+Teste anexado à varredura é pós-seleção (25--32\% de rejeições sob $H_0$) & R1, R4 & Corrigido: comparação
+apenas descritiva, sem p-valores \\
+Mudanças nas marginais geram rejeições sem mudança de dependência & R1, R3, R4 & Mitigado: distância de
+variação total entre marginais relatada, com aviso; desvolatilização no câmbio; tercis por clado nas aves \\
+Câmbio: a cesta estimada cria arestas & R1, R3 & Mitigado: calibração com dados substitutos, numerário externo,
+tabela de sensibilidade \\
+Testes por aresta reutilizam os dados da seleção & R1, R3, R4 & Mitigado: \code{split=True} (5,3\% no teste de
+R4), usado nas aplicações; aviso no relatório \\
+Agrupamento de volatilidade não detectado & R1 & Corrigido: Ljung--Box sobre $|x-\mathrm{med}|$ \\
+Bootstrap com reposição pessimista (arestas extras) & R4 & Corrigido: subamostragem em blocos como padrão;
+estudo S7 \\
+Entradas com NaN dão o menor p-valor possível & R2, R4 & Corrigido \\
+Grafo depende da numeração dos estados & R2, R4 & Corrigido em todas as funções \\
+\code{import} falha em Python 3.9--3.11 & R2 & Corrigido \\
+Enunciado do teorema de consistência impreciso & R1 & Corrigido \\
+\code{discretize} codifica NaN como o maior estado & R3 & Corrigido; novas \code{prepare} e
+\code{print\_coding} \\
+Aves: arestas mais fortes eram uma identidade aritmética (HWI) & R3 & Corrigido; grafo de forma \\
+Saídas antigas e interpretações em texto fixo contradizendo os números & R1, R3 & Corrigido: reexecução
+completa; leituras calculadas \\
+Arestas sem sinal nem tamanho de efeito comparável & R3 & Corrigido: colunas CMI e associação \\
+Escolha da distância por erro de reconstrução é circular & R1 & Documentado no relatório e na documentação \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{reading}
+\textbf{O que mudou nas conclusões.} A correção mais importante não foi de código, mas de inferência: a
+aplicação ao câmbio deixou de afirmar uma mudança estrutural em 2007. Com retornos desvolatilizados, janelas
+separadas pelo tamanho de bloco e o nulo por blocos, a evidência ficou moderada e sem localização clara. Nas
+aves, a remoção da distância de Kipp e o grafo de forma mudaram a leitura das arestas mais fortes. A revisão
+mostrou o valor de submeter o pacote a revisores com papéis diferentes: R1 encontrou os problemas de validade
+estatística, R4 os mediu por simulação, R2 encontrou erros silenciosos de software e R3 mostrou onde um usuário
+real erraria.
+\end{reading}
+
+\subsection{Pendências}
+
+As pendências são as listadas na Seção ``Próximos passos'' do artigo principal:
+\begin{itemize}
+  \item análise filogenética nas aves;
+  \item ajuste padronizado de fatores de confusão;
+  \item comparação com modelos gráficos gaussianos;
+  \item paralelização;
+  \item documentação executada automaticamente;
+  \item \code{split=True} como padrão nos testes por aresta.
+\end{itemize}

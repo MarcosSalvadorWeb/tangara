@@ -1,0 +1,63 @@
+% ---------------------------------------------------------------------------------------------
+\section{Ajuste por covariáveis}\label{sec:adjust}
+
+Uma covariável que move várias variáveis ao mesmo tempo (uma tendência, o dia da semana, um fator de mercado, a
+fase de uma partida) cria dependência que não é interação direta. A versão 0.6 permite condicionar todas as
+distribuições condicionais nela sem torná-la um nó do grafo.
+
+\begin{definition}{Grafo condicional às covariáveis}{adjustdef}
+Com covariáveis discretizadas $Z_t$ e $\zeta_t$ o código da combinação observada ($K_\zeta$ estratos),
+\[
+\Ghat_Z=\argmax_G\Bigl\{\sum_v\sum_t\log\hat p\bigl(X^v_t\mid X^{N(v)}_t,\zeta_t\bigr)-c\log n\,K_\zeta\sum_v|A_{N(v)}|\Bigr\}.
+\]
+Uma aresta significa dependência além das covariáveis. Testes de arestas, de interação e de mudança de dependência
+e o bootstrap acrescentam $\zeta$ ao conjunto de condicionamento.
+\end{definition}
+
+A codificação é padronizada (\code{adjust\_states}$=3$ faixas de quantis para covariáveis numéricas; categorias para as
+demais; atalhos de calendário \code{"trend"}, \code{"weekday"}, \code{"month"} etc.). A penalização multiplicada por
+$K_\zeta$ continua contando as condicionais livres. No estudo S12 do relatório complementar, um regime oculto
+persistente desloca o campo de todos os nós de um ciclo de seis variáveis: sem ajuste o grafo tem em média
+\SXIIfpNone{} arestas falsas e o teste de interação de um par não ligado rejeita \SXIIrejNone{}; com
+\code{adjust\_for} não há arestas falsas e a rejeição cai para \SXIIrejZ{}.
+
+% ---------------------------------------------------------------------------------------------
+\section{Estrutura do grafo}\label{sec:estrutura}
+
+\code{result.structure()} resume o grafo estimado: grau (tamanho do cobertor de Markov), força, intermediação,
+proximidade, autovetor, agrupamento e núcleo $k$ de cada nó; os nós-chave (melhor posto médio em grau, força e
+intermediação); os pontos de articulação (as partes do grafo são condicionalmente independentes dado o nó) e as
+pontes (o único caminho de dependência entre dois grupos); e os motivos de 3 e 4 nós (triângulos, tríades abertas,
+estrelas, ciclos de 4, 4-cliques) comparados com grafos religados com os mesmos graus \citep{maslov2002}, além das
+razões de mundo pequeno. Com \code{n\_boot>0}, tudo é recalculado em grafos bootstrap: intervalos para grau e
+intermediação, a probabilidade de cada nó ser nó-chave e de cada aresta ser ponte. No estudo S13, num grafo de dois
+blocos ligados por uma única aresta, a ponte foi encontrada em \SXIIIbridge{} dos grafos estimados.
+
+% ---------------------------------------------------------------------------------------------
+\section{Exemplos reprodutíveis e o tutorial ``a dependência mudou?''}\label{sec:exemplos}
+
+Dois exemplos simulados foram acrescentados. O do \emph{futebol} tem 11 jogadores ao longo de 90 minutos em janelas
+de 15 segundos (\FBrows{} linhas e \FBpasses{} passes numa partida): cada jogador vale 1 na janela em que participou de
+um passe. A equipe alterna fases (posse do adversário, saída de bola, ataque), cada uma com sua rede de passes, e a
+partir do minuto 60 joga pelas pontas. Numa partida, o grafo estimado tem \FBedges{} arestas, todas ligações de passe
+verdadeiras (de \FBtrue{}); em dez partidas, \code{test\_dependence\_change} com \code{groups = minuto >= 60} aponta
+\FBchanged{} das \FBtested{} interações testáveis como alteradas pela mudança tática. A lista de passes vem junto, e
+\code{tg.passes\_to\_table} mostra como transformar dados de eventos na tabela do pacote. O exemplo dos
+\emph{mercados} tem seis ativos diários com datas, estados rotulados \code{down/flat/up} e uma mudança conhecida em
+01/03/2022, e é a base do tutorial descrito no manual de métodos: as duas arestas que mudaram são as únicas com
+$q<0{,}05$, apesar de a volatilidade de todos os ativos ter mudado na mesma data.
+
+% ---------------------------------------------------------------------------------------------
+\section{Revisão teórica}\label{sec:revisao-teorica}
+
+Para a versão 0.6, dois revisores independentes conferiram cada definição, fórmula, aproximação e enunciado dos
+relatórios contra o código. Encontraram 40 problemas (16 graves, 6 moderados, 18 menores, nenhum crítico); todos
+foram corrigidos no texto ou no código. Os mais importantes: o teorema de consistência era citado com alcance maior
+que o demonstrado (Observação~\ref{rem:alcance}); a fórmula de $G^2$ no teste de interação descrevia outra
+estatística; o corolário de Potts valia só para variáveis binárias; a proposição das marginais exige que $S$
+\emph{contenha} o cobertor, não que seja igual a ele; a leitura ``marginais fixas'' falha com interações de ordem
+maior; o bootstrap circular usava o comprimento de bloco do estacionário (13\% curto), deixando o teste de Wald
+ligeiramente liberal; a regra de estimabilidade de Mantel--Haenszel descartava entradas bem estimadas; e o nulo
+``automático'' das comparações de janelas dependia de um pré-teste de pouco poder. Após as correções, o teste de
+Wald de uma interação rejeitou \SIXbsizeA{} e \SIXbsizeB{} sob $H_0$ em \SIXbR{} repetições. A tabela completa dos
+achados está no relatório complementar.

@@ -1,0 +1,536 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[main,import]{portuguese}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\definecolor{codebg}{HTML}{F5F7FA}
+\definecolor{kw}{HTML}{1757AC}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{codebg},
+  keywordstyle=\color{kw}\bfseries,commentstyle=\color{gray},stringstyle=\color{teal!70!black},
+  frame=single,rulecolor=\color{black!15},breaklines=true,columns=fullflexible,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ã}{{\~a}}1 {õ}{{\~o}}1 {ç}{{\c c}}1 {ê}{{\^e}}1 {â}{{\^a}}1 {—}{{---}}1 {–}{{--}}1}
+\newcommand{\code}[1]{\texttt{#1}}
+\newtheorem{proposition}{Proposição}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+
+\title{\textbf{tangara v@@VERSION@@}\\[4pt]\large Relatório de implementação e documentação matemática}
+\author{Marcos Junior --- IC FAPESP 2025/06138-1 (IME-USP)}
+\date{@@DATE@@}
+
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+\code{tangara} estima o grafo de dependências condicionais de uma série temporal multivariada de estados discretos.
+A versão 0.3.0 traz:
+\begin{itemize}[nosep,leftmargin=1.3em]
+\item o estimador \emph{global} de Leonardi \& Severino (2023), consistente sob $\psi$-mixing, e uma revisão das provas
+desse artigo, com quatro correções;
+\item análise temporal com testes clássicos (Ljung--Box, sequências, ordem de Markov, comprimento de bloco de
+Politis--White) e diagnósticos empíricos da condição de mixing;
+\item validação por bootstrap com concordância de Jaccard, respeitando ou não a temporalidade, e curvas de
+convergência;
+\item testes de permutação das arestas com controle de FWER e FDR;
+\item matriz de adjacência e grafo como saída final, numa API de alto nível (\code{fit\_graph},
+\code{analyze\_temporal});
+\item três conjuntos de dados (rede social, mercado de ações, EEG);
+\item um estudo da eficácia assintótica de cada método;
+\item a revisão das otimizações e a documentação de uso em inglês e português.
+\end{itemize}
+Todas as tabelas e figuras foram recalculadas pelo código ao gerar este PDF. Testes: \textbf{@@TESTLINE@@}.
+\end{abstract}
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Mudanças desta versão}
+\begin{center}\small
+\begin{tabular}{p{0.27\linewidth}p{0.66\linewidth}}
+\toprule
+Pedido & Implementação (seção) \\ \midrule
+Matriz de adjacência e grafo na saída & \code{fit\_graph} devolve \code{GraphResult} com \code{adjacency}, \code{edges}
+(com força), \code{plot()} e \code{plot\_tuning()}; todos os estimadores têm \code{adjacency\_}, \code{edge\_table()} e
+\code{plot()} (\S\ref{sec:api}, \S\ref{sec:exemplos}). \\
+Bootstrap com Jaccard, com e sem temporalidade & \code{graph\_bootstrap} (\code{iid}, \code{mbb}, \code{cbb},
+\code{stationary}), \code{compare\_bootstrap\_schemes}, \code{graph\_convergence} (\S\ref{sec:boot}). \\
+Permutação dos rótulos e p-valores & \code{edge\_permutation\_test}: permutação condicional, em blocos, por deslocamento
+circular, CRT; Bonferroni nas direções, Holm e BH (\S\ref{sec:perm}). \\
+Verificar a matemática & revisão das provas de Leonardi \& Severino (2023), com quatro correções (\S\ref{sec:revisao}),
+e derivações das propriedades usadas pela biblioteca. \\
+Documentação com fórmulas e artigos & este relatório e os guias \code{docs/guide\_en.md} e \code{docs/guia\_pt.md}
+(também em PDF). \\
+Três exemplos (um de rede social) & \code{load\_example("social" | "stocks" | "eeg")}, gerados por dinâmica de Glauber
+com grafo conhecido (\S\ref{sec:exemplos}). \\
+Eficácia assintótica por método & \code{simulation.asymptotic\_study}: $\Pp(\hat G=G^\ast)$, Jaccard e tempo em função
+de $n$ (\S\ref{sec:assint}). \\
+API mais amigável & \code{fit\_graph}, \code{analyze\_temporal}, \code{load\_example}; tudo como métodos de
+\code{GraphResult} (\S\ref{sec:api}). \\
+Análise temporal com testes conhecidos & \code{diagnostics.temporal} sobre o \code{statsmodels}; Politis--White
+validado contra o \code{arch} (\S\ref{sec:temporal}). \\
+Condições de mixing do artigo & \code{diagnostics.mixing}: $\hat\psi(\ell)$ empírico com piso de ruído, ajuste da
+taxa, cadeia de Markov conjunta com gap espectral (\S\ref{sec:mixing}). \\
+Revisar otimizações & removidos o otimizador \code{momentum} e o decaimento \code{step} do SGD e o grafo por lasso
+(que falhou sob dependência); a taxa cosseno vira padrão; o guloso KL passa a usar o limiar $\chi^2$ com $n$ efetivo
+(\S\ref{sec:otim}). \\
+Novas possibilidades & lista priorizada em \S\ref{sec:futuro}. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%=====================================================================
+\section{Fundamentos}\label{sec:fund}
+\paragraph{Campo aleatório de Markov.} Seja $V=\{1,\dots,d\}$ e $X=(X_1,\dots,X_d)$ com $X_v\in A_v$ finito. Para
+$v\in V$, um conjunto $W\subseteq V\setminus\{v\}$ é \emph{vizinhança de Markov} de $v$ se
+$\pi(a_v\mid a_U)=\pi(a_v\mid a_W)$ para todo $U\supseteq W$ com $v\notin U$; equivalentemente,
+$X_v\perp\!\!\!\perp X_{U'}\mid X_W$ para todo $U'$ disjunto de $W$. Sob a propriedade de interseção (garantida, por
+exemplo, pela positividade), a \emph{vizinhança básica} $\mathrm{ne}(v)=\bigcap_{W\in\mathcal W(v)}W$ é a menor
+vizinhança de Markov, e o grafo $G^\ast=(V,E^\ast)$ com $(v,w)\in E^\ast\iff w\in\mathrm{ne}(v)$ é não direcionado
+(Leonardi, Carvalho \& Frondana, 2023).
+
+\paragraph{Processo vetorial e mixing.} Observa-se $X^{(1)},\dots,X^{(n)}$, estacionário com lei invariante $\pi$.
+A condição de Leonardi \& Severino (2023, eq. 3) é: para todos $k,m$, $\ell\ge 1$, $n\ge m+\ell$ e cilindros
+$x^{(1:k)}, y^{(1:m)}$,
+\begin{equation}\label{eq:mix}
+\big|\Pp(X^{(n:n+k-1)}=x\mid X^{(1:m)}=y)-\Pp(X^{(n:n+k-1)}=x)\big|\le\psi(\ell)\,\Pp(X^{(n:n+k-1)}=x),
+\end{equation}
+um $\psi$-mixing relativo, com taxa $\psi(\ell)=O(\ell^{-(1+\varepsilon)})$.
+
+\paragraph{Estimadores.} Com $N(\cdot)$ as contagens e $\hat\pi(a_v\mid a_W)=N(a_v,a_W)/N(a_W)$:
+\begin{align*}
+\text{por nó:}\quad&\hat W(v)=\arg\max_{W}\Big\{\textstyle\sum_{a_v,a_W}N(a_v,a_W)\log\hat\pi(a_v\mid a_W)
+-c_0\,(|A_v|-1)\prod_{u\in W}|A_u|\,\log n\Big\},\\
+\text{global:}\quad&\hat G=\arg\max_{G}\Big\{\log\hat L(G)-c\log n\textstyle\sum_{v}\prod_{u\in G(v)}|A_u|\Big\},
+\qquad \log\hat L(G)=\sum_{v}\sum_{a_v,a_{G(v)}}N(a_v,a_{G(v)})\log\hat\pi(a_v\mid a_{G(v)}).
+\end{align*}
+Com alfabeto comum, $\prod_{u\in G(v)}|A_u|=|A|^{|G(v)|}$ é exatamente a penalidade de (6) no artigo, com
+$\lambda_n=c\log n$. O critério por nó com $c_0$ equivale ao global com $c=c_0(|A|-1)$ (no caso binário, $c=c_0$),
+exceto que o global impõe a simetria das vizinhanças durante a otimização, sem precisar de regra AND/OR.
+
+\begin{proposition}[Teorema 4 de Leonardi \& Severino, 2023]
+Se o processo satisfaz \eqref{eq:mix} com $\psi(\ell)=O(\ell^{-(1+\varepsilon)})$ e $\lambda_n=c\log n$ com $c>0$, então
+$\hat G=G^\ast$ eventualmente quase certamente quando $n\to\infty$.
+\end{proposition}
+
+%=====================================================================
+\section{Revisão matemática de Leonardi \& Severino (2023)}\label{sec:revisao}
+O argumento central (decompor $\{\hat G\neq G^\ast\}$ em sobreajuste e subajuste, controlar a divergência
+de Kullback--Leibler pelo $\chi^2$ e as frequências empíricas por uma lei do logaritmo iterado sob mixing) está
+correto. Encontrei quatro pontos que precisam de ajuste. Nenhum invalida o Teorema 4, mas dois mudam constantes que
+importam na prática. \emph{Sugiro discutir estes pontos com a orientadora antes de qualquer uso público.}
+
+\paragraph{R1 --- Equação (5).} O texto traz $\hat\pi(a_v\mid a_{G(v)})^{N(a_v,a_{G(v)})}$ dentro de uma soma. O
+correto, como usado depois em (11), é
+$\log\hat L(G)=\sum_v\sum_{a_v,a_{G(v)}}N(a_v,a_{G(v)})\log\hat\pi(a_v\mid a_{G(v)})$. É só tipografia.
+
+\paragraph{R2 --- Observação 8 e a variância da LIL.} A Observação 8 afirma que, se $\E Y^{(1)}=0$, então
+$\sigma^2=\E(Y^{(1)})^2=\mathrm{Var}(Y^{(1)})$, com $\sigma^2=\E(Y^{(1)})^2+2\sum_{j\ge2}\E(Y^{(1)}Y^{(j)})$
+(a soma em (23) deve ir até $\infty$). Isso só vale se as covariâncias se anulam. Num processo dependente,
+$\E(Y^{(1)}Y^{(j)})=\mathrm{Cov}(Y^{(1)},Y^{(j)})\neq0$ em geral. \emph{Correção:} sob $\psi$-mixing vale a
+desigualdade de covariância $|\mathrm{Cov}(f(X^{(1)}),g(X^{(j)}))|\le\psi(j-1)\,\E|f|\,\E|g|$
+(Bradley, 2005), e, com $Y^{(i)}=\ind\{X_W^{(i)}=a_W\}-\pi(a_W)$, temos $\E|Y|\le\sqrt{\E Y^2}\le\tfrac12$. Logo
+\[
+\sigma^2\le\tfrac14\Big(1+2\sum_{\ell\ge1}\psi(\ell)\Big)<\infty,
+\]
+pois $\sum_\ell\psi(\ell)<\infty$ quando $\psi(\ell)=O(\ell^{-(1+\varepsilon)})$. A Proposição 3 continua verdadeira,
+já que para qualquer constante $C$ vale $C\log\log n<\delta\log n$ eventualmente. Mas a constante mostra que
+\textbf{a velocidade de convergência piora com a memória do processo}: a variância de longo prazo é
+$\mathrm{Var}(Y)\,\tau_{\mathrm{int}}$, com $\tau_{\mathrm{int}}=1+2\sum_\ell\rho(\ell)$. A
+seção~\ref{sec:assint} confirma: no exemplo EEG ($\tau_{\mathrm{int}}$ alto), $c=0{,}5$ mantém falsos positivos
+mesmo com $n=16000$.
+
+\paragraph{R3 --- Desigualdade (14).} O caso (a) usa
+$\sum_v|A|^{|G^\ast(v)|}/\sum_v|A|^{|G(v)|}\le 1/|A|$ para todo $G\supsetneq G^\ast$. Isso é falso em geral. Se $G$ é
+$G^\ast$ mais uma aresta $\{u,w\}$, a diferença dos denominadores é $(|A|-1)(|A|^{|G^\ast(u)|}+|A|^{|G^\ast(w)|})$,
+enquanto a soma inclui todos os $d$ nós; para $d$ grande, a razão fica perto de 1. \emph{Correção:} seja
+$V'=\{v:G(v)\neq G^\ast(v)\}$. Para $v\notin V'$, os termos de $v$ em $\log\hat L(G)-\log\hat L(G^\ast)$ e na
+penalidade se cancelam, de modo que (11)--(14) podem ser escritas somando só sobre $V'$. Para $v\in V'$ vale
+$G(v)\supsetneq G^\ast(v)$, logo $|A|^{|G^\ast(v)|}\le|A|^{|G(v)|}/|A|$, e
+$\lambda_n\sum_{v\in V'}(|A|^{|G(v)|}-|A|^{|G^\ast(v)|})\ge\tfrac{\lambda_n}{2}\sum_{v\in V'}|A|^{|G(v)|}$. O restante
+do argumento segue igual, com a mesma escolha $\delta<c\,\pi_{\min}/|A|$.
+
+\paragraph{R4 --- A constante $\alpha(v)$ em (8).} Pela definição,
+$\alpha(v)=\min_{G:\,G^\ast\not\subset G}\sum_{a}\pi(a_{G_{\max}(v)})D(\pi(\cdot_v\mid a_{G^\ast(v)});\pi(\cdot_v\mid
+a_{G(v)}))$. O mínimo é sobre grafos em que \emph{algum} nó perde vizinhos. Se escolhemos $G$ em que só outro nó
+$w\neq v$ perde um vizinho e $G(v)\supseteq G^\ast(v)$, a divergência do nó $v$ é zero, e então $\alpha(v)=0$. A
+afirmação ``$\alpha(v)>0$'' falha. \emph{Correção:} defina, por nó,
+$\alpha'(v)=\min_{W\not\supseteq G^\ast(v)}\sum_{a}\pi(a_{G_{\max}(v)})\,D(\pi(\cdot_v\mid a_{G^\ast(v)});\pi(\cdot_v\mid
+a_W))>0$ (Leonardi et al., 2023). Para todo $G\not\supseteq G^\ast$ existe $v$ com $G(v)\not\supseteq G^\ast(v)$; logo o
+termo em (19) é pelo menos $\min_v\alpha'(v)>0$, e a cota final deve ser $\tfrac12\min_v\alpha'(v)$ em vez de
+$\tfrac12\sum_v\alpha(v)$. A conclusão do caso (b) permanece.
+
+\paragraph{Pontos menores.} Em (25), o segundo indicador deve ser $\ind\{X_{W'}^{(i)}=a_{W'}\}$. As referências
+``Proposition~??'' apontam para a Proposição~3. O Teorema~7 exige $\varepsilon>1/(1+\delta)$; como
+$\E|Y|^{2+\delta}<\infty$ para todo $\delta$ (alfabeto finito), basta qualquer $\varepsilon>0$, como o texto conclui.
+
+\paragraph{Sobre a otimização.} O Teorema~4 vale para o $\arg\max$ exato sobre todos os $2^{d(d-1)/2}$ grafos. A
+implementação faz subida gulosa (com \emph{annealing} opcional) a partir do grafo OR das vizinhanças, o que é uma
+aproximação. Para $d\le6$, a busca exaustiva está disponível, e um teste verifica que o guloso nunca supera o máximo
+exaustivo e que o critério calculado coincide com a fórmula.
+
+%=====================================================================
+\section{O estimador global: implementação}\label{sec:global}
+\code{GlobalMRFGraphEstimator(c, alpha=0, max\_degree=4, init="or", search="greedy")}. O critério se decompõe por nó,
+$S(G)=\sum_v s_v(G(v))$ com $s_v(W)=\ell_v(W)-c\log n\prod_{u\in W}|A_u|$. Alternar a aresta $\{i,j\}$ muda só $s_i$
+e $s_j$:
+\[
+\Delta_{ij}=s_i(G(i)\triangle\{j\})+s_j(G(j)\triangle\{i\})-s_i(G(i))-s_j(G(j)).
+\]
+\begin{enumerate}[nosep]
+\item Início: grafo OR das vizinhanças estimadas por nó com $c_0=c$ (ou vazio, AND, ou uma matriz dada).
+\item Melhor melhoria: aplica a alternância com maior $\Delta_{ij}>0$, respeitando \code{max\_degree}, até não haver
+melhoria (máximo local). Os valores $s_v(W)$ ficam em cache por $(v,W)$.
+\item \code{"annealing"}: depois do guloso, alternâncias aleatórias aceitas com probabilidade
+$\min(1,e^{\Delta/T})$, com $T\leftarrow \gamma T$; guarda o melhor grafo visitado.
+\end{enumerate}
+A \emph{força} de uma aresta é a queda de pseudo-verossimilhança ao removê-la (sem penalidade):
+$\ell_i(G(i))-\ell_i(G(i)\setminus j)+\ell_j(G(j))-\ell_j(G(j)\setminus i)$. Ela define a espessura das arestas nos
+gráficos e a ordem em \code{edge\_table()}.
+
+%=====================================================================
+\section{Análise temporal}\label{sec:temporal}
+Funções em \code{tangara.diagnostics} e \code{analyze\_temporal(X)}:
+\begin{itemize}[nosep]
+\item \textbf{ACF/PACF} com bandas de Bartlett, $\pm z_{1-\alpha/2}\sqrt{(1+2\sum_{j<k}\hat\rho(j)^2)/n}$
+(\code{statsmodels}).
+\item \textbf{Ljung--Box}: $Q=n(n+2)\sum_{k=1}^{h}\hat\rho(k)^2/(n-k)\sim\chi^2_h$ sob ruído branco (Ljung \& Box, 1978).
+\item \textbf{Sequências} (Wald--Wolfowitz): com $R$ sequências, $n_1,n_0$ uns e zeros,
+$z=(R-\E R)/\sqrt{\mathrm{Var}R}$, $\E R=1+2n_1n_0/n$; $z<0$ indica persistência.
+\item \textbf{Ordem de Markov} (Anderson \& Goodman, 1957): $LR_k=2(\ell_k-\ell_{k-1})\sim\chi^2_{df_k-df_{k-1}}$, com
+verossimilhanças calculadas nas mesmas observações; ordem escolhida pelo BIC (Katz, 1981).
+\item \textbf{Comprimento de bloco} (Politis \& White, 2004; Patton et al., 2009): com janela flat-top $\lambda$,
+$G=\sum_{|k|\le M}\lambda(k/M)|k|\hat R(k)$, $g_0=\sum_{|k|\le M}\lambda(k/M)\hat R(k)$,
+$b_{SB}=(2G^2/(2g_0^2))^{1/3}n^{1/3}$ e $b_{CB}=(2G^2/(\tfrac43g_0^2))^{1/3}n^{1/3}$. A implementação coincide com o
+pacote \code{arch} até $10^{-8}$ (teste automatizado); só impomos o mínimo de 1.
+\item \textbf{Tempo de autocorrelação integrado} $\tau_{\mathrm{int}}=1+2\sum_{k\le W}\hat\rho(k)$ (janela adaptativa de
+Sokal), usado para o $n$ efetivo $n/\tau_{\mathrm{int}}$.
+\end{itemize}
+\begin{center}\scriptsize @@TEMPTABLE@@\end{center}
+\noindent Todas as séries dos três exemplos são dependentes (Ljung--Box $p<0{,}05$), de ordem de Markov 1 pelo BIC, e
+a persistência ordena os exemplos: ações $<$ rede social $<$ EEG.
+
+%=====================================================================
+\section{Diagnóstico da condição de mixing}\label{sec:mixing}
+\paragraph{Estimador plug-in de $\psi$.} Para um subprocesso $Y_t=f(X^{(t)})$ (uma variável, um par, o vetor todo),
+\[
+\hat\psi(\ell)=\max_{a,b}\Big|\frac{\hat\Pp(Y_{t+\ell}=b\mid Y_t=a)}{\hat\Pp(Y_{t+\ell}=b)}-1\Big|,
+\]
+sobre células com pelo menos 30 observações. O piso de ruído é o quantil 95\% de $\hat\psi$ em séries permutadas
+(para as quais $\psi\equiv0$). Pelos Lemas 5--6 do artigo, um subprocesso herda a taxa de mixing; assim $\hat\psi$ de
+uma projeção estima uma \emph{cota inferior} do $\psi$ do processo. Um decaimento lento é evidência contra a condição,
+e um decaimento rápido é compatível com ela. A taxa é ajustada nos lags iniciais em que $\hat\psi>2\times$piso, por
+$\log\hat\psi=a+\ell\log\rho$ (exponencial) e $\log\hat\psi=a-\beta\log\ell$ (potência); ``compatível'' exige
+$R^2\ge0{,}8$ e $\rho<1$ ou $\beta>1$. Numa cadeia binária simétrica, cujo $\psi(\ell)=\rho^\ell$ é conhecido,
+o ajuste recupera $\rho=0{,}70$ com erro menor que $0{,}01$ (teste automatizado).
+
+\begin{proposition}[Cadeias de Markov finitas]
+Seja $\{X^{(t)}\}$ uma cadeia de Markov estacionária em espaço finito, com matriz $P$, irredutível e aperiódica, e
+lei invariante $\pi$. Então \eqref{eq:mix} vale com
+$\psi(\ell)=\sup_{\ell'\ge\ell}\max_{a,b}|P^{\ell'}(a,b)/\pi(b)-1|\le C\rho^\ell/\pi_{\min}$, em que $\rho<1$ é o
+segundo maior módulo de autovalor de $P$.
+\end{proposition}
+\begin{proof}[Esboço]
+Pela propriedade de Markov,
+$\Pp(X^{(n:n+k-1)}=x\mid X^{(1:m)}=y)=P^{n-m}(y_m,x_1)\,\Pp(X^{(n+1:n+k-1)}=x_{2:k}\mid X^{(n)}=x_1)$ e
+$\Pp(X^{(n:n+k-1)}=x)=\pi(x_1)\,\Pp(\cdots\mid X^{(n)}=x_1)$. A razão é $P^{n-m}(y_m,x_1)/\pi(x_1)$, com $n-m\ge\ell$.
+Para $P$ irredutível e aperiódica, $|P^{j}(a,b)-\pi(b)|\le C\rho^{j}$ (Perron--Frobenius; com blocos de Jordan,
+troca-se $\rho$ por qualquer valor maior que ele), de onde vem a cota.
+\end{proof}
+\paragraph{A dinâmica de Glauber dos exemplos satisfaz a condição.} Cada passo atualiza $m$ nós sorteados,
+sequencialmente, pela lei condicional $\pi(x_v\mid x_{-v})$. Cada atualização é reversível em relação a $\pi$
+(balanço detalhado do amostrador de Gibbs), logo $\pi$ é invariante para o núcleo do passo. A cadeia é irredutível
+(cada configuração é alcançável trocando um nó por vez, com probabilidades positivas) e aperiódica (há probabilidade
+positiva de permanecer no estado). Pela proposição, ela é $\psi$-mixing com taxa exponencial. Um teste automatizado
+calcula o núcleo exato num grafo de 4 nós e verifica $\pi P=\pi$ e a aderência das frequências simuladas.
+
+\paragraph{Verificação na prática.} \code{markov\_mixing} estima $P$ nos estados conjuntos observados (estados raros
+agrupados), verifica a irredutibilidade (grafo de transição fortemente conexo) e o período, e reporta $\hat\rho$ e o
+tempo de relaxação $1/(1-\hat\rho)$. Para os exemplos binários comparamos com o $\rho$ \emph{exato}, calculado
+diagonalizando o núcleo de Glauber simetrizado $D^{1/2}KD^{-1/2}$ nos $2^d$ estados:
+\begin{center}\small @@RHOTABLE@@\end{center}
+\noindent @@RHOTEXT@@
+\begin{figure}[h]\centering
+\includegraphics[width=0.95\linewidth]{figs/mixing.pdf}
+\caption{$\hat\psi(\ell)$ de uma variável de cada exemplo (escala log), com o piso de ruído (tracejado), e o $\psi$
+da cadeia conjunta estimada. O decaimento é aproximadamente geométrico nos três casos, cada vez mais lento do exemplo
+de ações para o de EEG.}
+\end{figure}
+\begin{center}\scriptsize @@MIXTABLE@@\end{center}
+
+%=====================================================================
+\section{Validação por bootstrap: concordância de Jaccard}\label{sec:boot}
+Para dois grafos sobre os mesmos nós, $J(E_1,E_2)=|E_1\cap E_2|/|E_1\cup E_2|$ (com $J=1$ se ambos são vazios;
+Jaccard, 1912), e a distância de Hamming é $|E_1\triangle E_2|$. \code{graph\_bootstrap(est, X, B, scheme)} faz:
+\begin{enumerate}[nosep]
+\item estima $\hat G$ nos dados completos;
+\item para $b=1,\dots,B$, reamostra as linhas e reestima $\hat G^{\ast b}$;
+\item reporta $J_b=J(\hat E^{\ast b},\hat E)$, a média $\bar J$ com intervalo percentil e erro de Monte Carlo
+$s_J/\sqrt B$, a concordância média entre pares de réplicas, a frequência de cada aresta
+$\hat\pi_{uv}=B^{-1}\sum_b\ind\{uv\in\hat E^{\ast b}\}$ e o grafo estável $\{uv:\hat\pi_{uv}\ge\pi_{\text{thr}}\}$
+(\emph{stability selection}, Meinshausen \& Bühlmann, 2010);
+\item a média corrida de $J_b$ mostra se $B$ basta.
+\end{enumerate}
+Esquemas de reamostragem: \code{iid} (Efron, 1979), que \emph{ignora} o tempo; \code{mbb} e \code{cbb}, blocos
+móveis e circulares de comprimento $b$ (Künsch, 1989); \code{stationary}, blocos de comprimento geométrico de média $b$
+(Politis \& Romano, 1994). O $b$ padrão é a mediana do Politis--White das colunas.
+\begin{center}\scriptsize @@BOOTTABLE@@\end{center}
+\noindent \textbf{Leitura.} Com o $c$ adequado a cada exemplo, o bootstrap i.i.d. reproduz o grafo em 97--100\% das
+réplicas nos três exemplos. Os esquemas em bloco dão 100\% no mercado (dependência fraca), cerca de 87\% na rede
+social e só 30--38\% no EEG, onde a concordância média com o grafo verdadeiro cai para 0,93--0,94. O i.i.d. é
+otimista porque cada réplica se comporta como uma amostra independente de tamanho $n$, quando a série tem um tamanho
+efetivo menor; os esquemas em bloco preservam a dependência e dão a incerteza realista. Com $c=0{,}5$ na rede social
+(menos penalização), a diferença é ainda maior: Jaccard médio de 0,95 no i.i.d. contra 0,78 em blocos.
+\begin{figure}[h]\centering
+\includegraphics[width=0.86\linewidth]{figs/bootstrap_social.pdf}
+\caption{\code{GraphBootstrapResult.plot()} na rede social, com bootstrap estacionário: histograma de $J$,
+convergência de Monte Carlo, frequência das arestas e grafo estável.}
+\end{figure}
+
+\paragraph{Convergência em subamostras.} \code{graph\_convergence} reestima o grafo em janelas contíguas de tamanho
+$m$ (respeitando o tempo) ou em linhas aleatórias, e mede $J$ com o grafo completo e com o verdadeiro. Se os dados
+sustentam o grafo estimado, a curva sobe para 1 quando $m\to n$.
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{figs/convergence.pdf}
+\caption{Jaccard médio com o grafo verdadeiro ($\pm$1 dp, 10 réplicas) contra o tamanho da subamostra. Linhas
+contínuas: janelas contíguas; tracejadas: linhas aleatórias. Com dependência, linhas aleatórias convergem mais rápido,
+porque têm menos redundância temporal do que uma janela do mesmo tamanho.}
+\end{figure}
+
+%=====================================================================
+\section{Testes de permutação das arestas}\label{sec:perm}
+Para a aresta $\{u,v\}$ e a direção $v\leftarrow u$, seja $S=\hat N(v)\setminus\{u\}$ e
+$H_0:\ X_v\perp\!\!\!\perp X_u\mid X_S$. A estatística é a informação mútua condicional empírica (nats)
+\[
+T=\hat I(X_v;X_u\mid X_S)=\frac1n\big[\ell_v(S\cup\{u\})-\ell_v(S)\big]
+=\sum_{a_S,a_u,a_v}\frac{N(a_S,a_u,a_v)}{n}\log\frac{N(a_S,a_u,a_v)N(a_S)}{N(a_S,a_u)N(a_S,a_v)},
+\]
+e $2nT$ é a razão de verossimilhanças, assintoticamente $\chi^2_{(|A_v|-1)(|A_u|-1)|A_S|}$ sob $H_0$ com dados
+i.i.d. A nula é simulada com $B$ réplicas, e $p=(1+\#\{T^\ast_b\ge T\})/(B+1)$:
+\begin{itemize}[nosep]
+\item \code{conditional}: permuta $X_u$ dentro de cada estrato $X_S=a$ (exato sob $H_0$ com observações
+permutáveis; cf. Berrett et al., 2020);
+\item \code{block\_conditional} (padrão): permuta \emph{blocos} contíguos (na ordem temporal) de comprimento $b$ dentro de
+cada estrato; $b$ = 2$\times$Politis--White;
+\item \code{shift\_conditional}: desloca circularmente, por um valor aleatório $\ge b$, a subsequência de $X_u$ em cada
+estrato;
+\item \code{crt}: reamostra $X_v^\ast\sim\hat P(X_v\mid X_S)$ independentemente em cada $t$ (Candès et al., 2018).
+\end{itemize}
+Por aresta, $p_{\text{edge}}=\min(1,2\min(p_{v\leftarrow u},p_{u\leftarrow v}))$ (Bonferroni nas duas direções).
+Sobre as $m$ arestas, aplicam-se Holm (FWER; Holm, 1979) e Benjamini--Hochberg (FDR; 1995), conferidos contra o
+\code{statsmodels}. Como o menor p atingível é $2/(B+1)$, é preciso $B\gtrsim 2m/\alpha$; a função emite um aviso.
+
+\paragraph{Calibração sob $H_0$ com dependência temporal.} Três cadeias binárias independentes, de persistência
+$\Pp(X_t=X_{t-1})\in\{0{,}5;0{,}9;0{,}97\}$ ($0{,}5$ = i.i.d.), $n=1000$, 200 réplicas, $B=199$, nível 5\%:
+\begin{center}\small @@CALTABLE@@\end{center}
+\noindent Sob independência, todos estão calibrados (5,5--6,5\% para 5\% nominal, dentro do erro de Monte Carlo
+de $\pm3\%$). Com persistência, a permutação ingênua e a CRT rejeitam $H_0$ verdadeira em 45\% (persistência 0,9)
+e 82\% (0,97) dos casos, pois tratam como independentes observações que não são. A permutação em blocos e o
+deslocamento circular ficam no nível nominal com persistência 0,9 (5,5--6\%). Com persistência extrema (0,97) chegam a
+12--15\%: reduzem o erro em mais de cinco vezes, mas não têm garantia exata. Nesse regime, leia os p-valores como
+aproximados e prefira o FDR, ou aumente o bloco.
+
+\paragraph{Poder e falsos positivos nos exemplos} (todos os pares testados, $B=999$, FDR 5\%):
+\begin{center}\small @@POWTABLE@@\end{center}
+
+%=====================================================================
+\section{Os três conjuntos de dados}\label{sec:exemplos}
+Os três são gerados por \code{simulate\_glauber}, a dinâmica de Glauber de um modelo de Potts
+$\pi(x)\propto\exp\{\sum_{(u,v)\in E}J_{uv}\ind\{x_u=x_v\}\}$. A lei condicional de um nó depende exatamente dos seus
+vizinhos, logo o grafo de Markov de $\pi$ é o grafo dado.
+\begin{center}\small
+\begin{tabular}{p{0.14\linewidth}p{0.4\linewidth}p{0.38\linewidth}}
+\toprule
+Exemplo & Estrutura & Dinâmica \\ \midrule
+Rede social & 12 amigos (Ana, \dots, Lara) em dois grupos ligados pela ponte Fabio--Gil; 15 arestas; opinião binária;
+$J=0{,}9$ & 25\% das pessoas reconsideram por dia; persistência moderada \\
+Mercado & 9 ações (BANK, OIL, TECH) com setores coesos e duas ligações entre setores; 10 arestas; cai / estável /
+sobe; $J=1{,}1$ & todas sorteadas a cada dia; persistência fraca \\
+EEG & 10 eletrodos do sistema 10--20 com vizinhos no escalpo; 13 arestas; potência baixa / alta; $J=0{,}8$ & 10\% dos
+eletrodos por passo; persistência forte, mixing lento \\
+\bottomrule
+\end{tabular}
+\end{center}
+A saída final de \code{fit\_graph(X, tune=True)} para cada exemplo (grafo com espessura proporcional à força; em
+laranja tracejado, falsos positivos; em cinza pontilhado, arestas perdidas) e a matriz de adjacência:
+\begin{figure}[p]\centering
+\includegraphics[width=0.92\linewidth]{figs/graph_social.pdf}\\[2pt]
+\includegraphics[width=0.92\linewidth]{figs/graph_stocks.pdf}\\[2pt]
+\includegraphics[width=0.92\linewidth]{figs/graph_eeg.pdf}
+\caption{Grafos estimados e matrizes de adjacência (de cima para baixo: rede social, mercado, EEG).
+@@EXCAPTION@@}
+\end{figure}
+\begin{figure}[h]\centering
+\includegraphics[width=0.85\linewidth]{figs/tuning_eeg.pdf}
+\caption{Escolha de $c$ por validação cruzada temporal no EEG (\code{plot\_tuning}): pseudo-verossimilhança fora da
+amostra e número de arestas em função de $c$.}
+\end{figure}
+\begin{figure}[h]\centering
+\includegraphics[width=0.92\linewidth]{figs/temporal_eeg.pdf}
+\caption{\code{TemporalAnalysis.plot()} no EEG: ACF de cada eletrodo com banda de ruído branco e $\psi$ da cadeia
+conjunta.}
+\end{figure}
+\noindent Saída textual de \code{result.summary()} para a rede social:
+\begin{lstlisting}[language={}]
+@@SUMMARY@@
+\end{lstlisting}
+
+%=====================================================================
+\section{Eficácia assintótica}\label{sec:assint}
+\code{asymptotic\_study} simula, para cada $n\in\{500,1000,2000,4000,8000,16000\}$, 10 séries independentes de
+cada exemplo e estima $\Pp(\hat G=G^\ast)$ (o evento do Teorema~4), o Jaccard com o grafo verdadeiro e o tempo, com o
+parâmetro \emph{fixo} (como na teoria). Métodos: global com $c\in\{0{,}5;1;2\}$; por nó (OR e AND) com $c_0=1$; guloso
+KL ($\chi^2$, $n$ efetivo, AND); lasso por SGD ($\lambda_1=0{,}01$, AND).
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{figs/asymptotic_exact.pdf}\\[4pt]
+\includegraphics[width=\linewidth]{figs/asymptotic_jaccard.pdf}\\[4pt]
+\includegraphics[width=\linewidth]{figs/asymptotic_time.pdf}
+\caption{Probabilidade de recuperação exata, Jaccard médio com o grafo verdadeiro e tempo médio por ajuste, contra $n$
+(escala log), para cada exemplo e método.}
+\end{figure}
+\noindent Menor $n$ simulado com $\Pp(\hat G=G^\ast)\ge0{,}9$ (``---'' = não atingido até 16000):
+\begin{center}\scriptsize @@NEEDTABLE@@\end{center}
+\noindent\textbf{Leitura.} @@ASYMTEXT@@
+
+\paragraph{O $c$ escolhido por validação cruzada acompanha a dependência.} \code{fit\_graph(X, tune=True)}, com grade
+de 9 valores de $c$, 5 folds temporais e 4 réplicas por $n$:
+\begin{center}\small @@TUNETABLE@@\end{center}
+\noindent @@TUNETEXT@@
+
+%=====================================================================
+\section{Revisão das otimizações}\label{sec:otim}
+\begin{itemize}[nosep]
+\item \textbf{Removidos do SGD:} o otimizador \code{momentum} (o menos preciso na v0.2: erro máximo de 0,165 com taxa
+constante) e o decaimento \code{step}. Ficam \code{adam} e \code{sgd}, com taxas \code{cosine} (novo padrão,
+converge ao ótimo), \code{inverse} (Robbins--Monro) e \code{constant}.
+\item \textbf{Removido de \code{fit\_graph}: o grafo por \emph{lasso} via SGD.} No estudo assintótico ele não
+recuperou o grafo da rede social nem o do EEG (P(exato) $=0$ até $n=16000$, com 2 a 5 arestas falsas) e foi cerca de
+15 vezes mais lento que os métodos penalizados. O \code{SGDConditionalModel} continua disponível para estimar
+$P(y\mid x_W)$, onde foi validado, e o grafo por lasso segue como classe privada para comparações.
+\item \textbf{Guloso KL:} o padrão passa a ser \code{tau="chi2"} com \code{n\_effective="auto"}. Sem a correção, o
+limiar $\chi^2$ (que supõe independência) produziu até 22 arestas falsas na rede social; com $n/\tau_{\mathrm{int}}$,
+nenhuma, ao custo de algumas arestas perdidas.
+\item \textbf{Mantidos}: busca exaustiva vetorizada, \emph{forward}, \emph{annealing} por tamanho (todos verificados), e
+\code{MRFSearchCV} com estratégia \code{legacy} (equivalência com o \code{Core.py}).
+\item \textbf{Novo}: subida gulosa sobre grafos (estimador global), com cache de termos por nó e \emph{annealing}
+opcional.
+\end{itemize}
+
+%=====================================================================
+\section{Componentes herdados (v0.1--v0.2)}\label{sec:heranca}
+\begin{itemize}[nosep]
+\item \textbf{Seleção por nó} (\code{MRFNeighborhoodSelector}): $\hat P_\alpha(y=c\mid x_W=a)=(N(c,a)+\alpha)/(N(a)+K\alpha)$;
+critério $\ell(W)-c_0\,\mathrm{pen}(d(W),n,K)$ com $d(W)=(K-1)\prod_{j\in W}A_j$; penalidades \code{log}
+($d\log n$), \code{bic}, \code{aic}, \code{mrfse} ($\frac{d}{K-1}\log_Kn$). O caminho $W_k^\ast$ não depende de $c_0$,
+então qualquer $c_0$ é aplicado sem reavaliar vizinhanças. Busca exaustiva (lotes com \code{bincount}), \emph{forward}
+ou \emph{annealing} por tamanho.
+\item \textbf{Validação e busca} (\code{MRFSearchCV}, \code{SearchSpace}): grade ou busca aleatória sobre $c_0$,
+$k_{\max}$, $\alpha$; critério por log-verossimilhança ou RMSE
+$\sqrt{|V|^{-1}\sum_t\frac12\sum_c(\hat p_{tc}-\ind\{y_t=c\})^2}$; regras \code{best}, \code{one\_se}, \code{elbow}
+(distância máxima à corda); estratégias \code{nested} e \code{legacy}. Nove esquemas de divisão
+(\code{make\_cv}): temporal, hold-out 80/20, $K$-fold (com $K$ fixo ou sorteado), blocked, hv-block, Monte Carlo,
+repetido, estratificado.
+\item \textbf{Algoritmos do \code{mrfse}} (Carvalho, 2023): penalidade $c\,A^{|W|}\log_An$, MLE com $\alpha=0$,
+\emph{annealing}, guloso de Bresler com KL, que é igual a $\hat I(y;x_i\mid x_S)$, amostrador por DAG com Dirichlet.
+\item \textbf{SGD} (\code{SGDConditionalModel}): logit multinomial com parametrizações saturada, de efeitos principais
+ou com interações; objetivo
+$-\frac1n\sum\log P+\frac{\lambda_2}{2}\|B_{-0}\|^2+\lambda_1\sum_g\sqrt{|g|}\|B_g\|$; passo proximal e polimento ISTA;
+\emph{early stopping}. O saturado converge às frequências empíricas e o de efeitos principais à regressão logística do
+scikit-learn (testes).
+\item \textbf{Diagnósticos} da v0.1: ACF, ADF/KPSS/CUSUM, informação mútua (condicional), ganho temporal, estabilidade
+e suficiência da vizinhança. \textbf{Equivalência} com o \code{Core.py} da IC até $10^{-10}$.
+\end{itemize}
+
+%=====================================================================
+\section{API amigável e documentação}\label{sec:api}
+\begin{lstlisting}
+import tangara as tg
+data = tg.load_example("social")              # ou um DataFrame seu (estados inteiros)
+temporal = tg.analyze_temporal(data.X)        # testes de dependência + mixing
+print(temporal.summary()); temporal.plot()
+result = tg.fit_graph(data.X, tune=True)      # c por validação cruzada temporal
+print(result.summary())                        # parâmetros, arestas e força
+result.adjacency                               # matriz de adjacência
+result.plot(true_adjacency=data.adjacency)     # grafo + matriz
+boot = result.bootstrap(n_boot=200, scheme="stationary")   # Jaccard em blocos
+tests = result.permutation_test(n_perm=999)                # p-valores das arestas (FDR)
+conv = result.convergence()                                # Jaccard em subamostras
+\end{lstlisting}
+\noindent Os guias \code{docs/guide\_en.md} / \code{docs/guia\_pt.md} (e os PDFs) explicam conceitos, escolha de
+método e de esquema de validação, leitura das saídas e armadilhas. O exemplo \code{examples/05\_full\_workflow.py}
+roda o fluxo completo nos três conjuntos.
+
+%=====================================================================
+\section{Novas possibilidades}\label{sec:futuro}
+Em ordem de prioridade para a IC:
+\begin{enumerate}[nosep]
+\item \textbf{Grafos com evolução temporal} (o título da IC): estimar o grafo em janelas deslizantes, com detecção de
+pontos de mudança comparando grafos por Jaccard ou pelo teste de Cerqueira et al. (2017), que o próprio artigo cita
+para EEG.
+\item \textbf{Penalidade ajustada pela dependência}: $\lambda_n=c\,\hat\tau_{\mathrm{int}}\log n$, motivada pela
+correção R2; avaliar contra o $c$ por validação cruzada.
+\item \textbf{Grafos defasados}: incluir $X^{(t-1)}$ como candidatos (\code{add\_lags}) e estimar o grafo da cadeia
+de Markov (dependência instantânea $+$ dinâmica).
+\item \textbf{Vários voluntários}: grafo de grupo por consenso (frequência entre sujeitos) e testes de diferença
+entre condições do Jogo do Goleiro.
+\item \textbf{Busca sobre grafos por MCMC} com temperatura adaptativa, para $d$ maior; paralelismo por nó; um núcleo em
+\code{numba}.
+\item \textbf{Testes de independência condicional para séries} com garantias formais (por exemplo, bootstrap de
+blocos da estatística de razão de verossimilhanças).
+\end{enumerate}
+
+%=====================================================================
+\section{Testes}
+@@NTESTS@@ testes; resultado: \textbf{@@TESTLINE@@}.
+\begin{center}\small @@TESTTABLE@@\end{center}
+
+%=====================================================================
+\section*{Referências}\small
+\begin{itemize}[nosep,leftmargin=0pt,label={}]
+\item Anderson, T. W. \& Goodman, L. A. (1957). Statistical inference about Markov chains. \emph{Ann. Math. Statist.} 28.
+\item Benjamini, Y. \& Hochberg, Y. (1995). Controlling the false discovery rate. \emph{JRSS-B} 57.
+\item Berrett, T. B., Wang, Y., Barber, R. F. \& Samworth, R. J. (2020). The conditional permutation test. \emph{JRSS-B} 82.
+\item Bradley, R. C. (2005). Basic properties of strong mixing conditions: a survey. \emph{Probability Surveys} 2.
+\item Bresler, G. (2015). Efficiently learning Ising models on arbitrary graphs. \emph{STOC}.
+\item Candès, E., Fan, Y., Janson, L. \& Lv, J. (2018). Panning for gold: model-X knockoffs. \emph{JRSS-B} 80.
+\item Carvalho, R. R. S. (2023). \emph{Seleção de Modelos para Campos Aleatórios de Markov}. Dissertação, IME-USP.
+\item Cerqueira, A., Fraiman, D., Vargas, C. D. \& Leonardi, F. (2017). A test of hypotheses for random graph
+distributions built from EEG data. \emph{IEEE Trans. Netw. Sci. Eng.} 4.
+\item Csiszár, I. \& Talata, Z. (2006). Consistent estimation of the basic neighborhood of Markov random fields.
+\emph{Ann. Statist.} 34.
+\item Efron, B. (1979). Bootstrap methods: another look at the jackknife. \emph{Ann. Statist.} 7.
+\item Holm, S. (1979). A simple sequentially rejective multiple test procedure. \emph{Scand. J. Statist.} 6.
+\item Jaccard, P. (1912). The distribution of the flora in the alpine zone. \emph{New Phytologist} 11.
+\item Katz, R. W. (1981). On some criteria for estimating the order of a Markov chain. \emph{Technometrics} 23.
+\item Künsch, H. R. (1989). The jackknife and the bootstrap for general stationary observations. \emph{Ann. Statist.} 17.
+\item Lauritzen, S. L. (1996). \emph{Graphical Models}. Oxford.
+\item Leonardi, F., Carvalho, R. \& Frondana, I. (2023). Structure recovery for partially observed discrete Markov random
+fields on graphs under not necessarily positive distributions. \emph{Scand. J. Statist.}
+\item Leonardi, F. \& Severino, M. T. F. (2023). Model selection for Markov random fields on graphs under a mixing
+condition. arXiv:2311.01999.
+\item Ljung, G. M. \& Box, G. E. P. (1978). On a measure of lack of fit in time series models. \emph{Biometrika} 65.
+\item Meinshausen, N. \& Bühlmann, P. (2010). Stability selection. \emph{JRSS-B} 72.
+\item Oodaira, H. \& Yoshihara, K. (1971). The law of the iterated logarithm for stationary processes satisfying mixing
+conditions. \emph{Kodai Math. Sem. Rep.} 23.
+\item Patton, A., Politis, D. N. \& White, H. (2009). Correction to ``Automatic block-length selection for the dependent
+bootstrap''. \emph{Econometric Rev.} 28.
+\item Politis, D. N. \& Romano, J. P. (1994). The stationary bootstrap. \emph{JASA} 89.
+\item Politis, D. N. \& White, H. (2004). Automatic block-length selection for the dependent bootstrap.
+\emph{Econometric Rev.} 23.
+\item Racine, J. (2000). Consistent cross-validatory model-selection for dependent data: hv-block cross-validation.
+\emph{J. Econometrics} 99.
+\item Ravikumar, P., Wainwright, M. \& Lafferty, J. (2010). High-dimensional Ising model selection using
+$\ell_1$-regularized logistic regression. \emph{Ann. Statist.} 38.
+\item Sokal, A. (1997). Monte Carlo methods in statistical mechanics. In \emph{Functional Integration}, Springer.
+\item Wald, A. \& Wolfowitz, J. (1940). On a test whether two samples are from the same population. \emph{Ann. Math. Statist.} 11.
+\end{itemize}
+\end{document}

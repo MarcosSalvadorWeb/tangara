@@ -1,0 +1,582 @@
+[fx_currencies | mode FULL | tangara 0.5.0 | 2026-12-13T08:30:51]
+Data: 7000 trading days x 16 currencies, 1999-01-05 to 2026-12-04; 6940 days after the 60-day volatility burn-in
+Share of variance of the raw returns in the first principal component (the dollar): 47.6%
+==============================================================================
+ tangara | Discretisation
+ tertiles of the devolatilised daily return relative to the other currencies
+ (units: recent standard deviations)
+==============================================================================
+   currency   lower  upper
+   --------  ------  -----
+   EUR       -0.215  0.220
+   GBP       -0.260  0.276
+   CHF       -0.260  0.252
+   SEK       -0.244  0.232
+   NOK       -0.231  0.249
+   DKK       -0.223  0.215
+   JPY       -0.369  0.294
+   KRW       -0.312  0.347
+   SGD       -0.195  0.242
+   INR       -0.352  0.324
+   AUD       -0.212  0.246
+   NZD       -0.226  0.264
+   CAD       -0.303  0.303
+   MXN       -0.298  0.345
+   BRL       -0.337  0.332
+   ZAR       -0.278  0.306
+ > Reading: state 0 = the currency fell against the other 15 by more than
+   its lower tertile (in units of its recent volatility), state 2 = it rose
+   by more than its upper tertile, state 1 = in between.
+==============================================================================
+==============================================================================
+ tangara | Temporal analysis
+ serial dependence (ACF, Ljung-Box), block length and psi-mixing, per
+ variable
+==============================================================================
+ observations (n) ........ 6940
+ variables (p) ........... 16
+ dependent (LB p<.05) .... 16 of 16 (codes or |x|)
+ median lag-1 ACF ........ -0.020
+ median PW block ......... 3.5
+ psi decays (marginal) ... 16 of 16 variables
+------------------------------------------------------------------------------
+ Per-variable tests (Ljung-Box at lag 20)
+------------------------------------------------------------------------------
+   variable  ACF(1)  LB p     LB |x| p  block  verdict
+   --------  ------  -------  --------  -----  ---------
+   EUR       -0.012  0.868    < 0.001     1.6  dependent
+   GBP       -0.024  0.480    < 0.001    40.2  dependent
+   CHF       -0.021  0.026    < 0.001     3.5  dependent
+   SEK       -0.051  0.078    < 0.001     6.8  dependent
+   NOK       -0.024  0.432    < 0.001     2.9  dependent
+   DKK       -0.018  0.683    < 0.001     2.1  dependent
+   JPY        0.003  0.039    < 0.001     3.4  dependent
+   KRW       -0.131  < 0.001  < 0.001     5.8  dependent
+   SGD       -0.062  < 0.001  < 0.001    45.5  dependent
+   INR       -0.060  < 0.001  < 0.001     4.8  dependent
+   AUD       -0.029  0.143    < 0.001     3.0  dependent
+   NZD       -0.013  0.736    < 0.001     2.8  dependent
+   CAD       -0.019  0.264    < 0.001     2.2  dependent
+   MXN        0.026  0.311    < 0.001     7.9  dependent
+   BRL       -0.013  0.249    < 0.001     8.4  dependent
+   ZAR       -0.014  0.920    < 0.001     3.3  dependent
+ > Reading: ACF(1) is the lag-1 autocorrelation. LB p is the Ljung-Box
+   p-value of the codes (small = serial dependence); 'LB |x| p' is the same
+   test on the distance of the code from its median, which detects
+   volatility clustering (calm and turbulent periods). 'block' is the
+   Politis-White block length used by the block bootstrap (the edge
+   permutation tests use twice this length, to be conservative). 'psi
+   decays' counts variables whose marginal psi-mixing coefficient psi(l)
+   decays with the lag: no evidence against the mixing condition of
+   Leonardi & Severino (2023), though not a proof of it (the condition is
+   about the joint process). report(details=True) adds the runs test,
+   Markov order, psi-mixing fit and the joint chain.
+==============================================================================
+==============================================================================
+ tangara | Graph estimate
+ global penalised pseudo-likelihood (Leonardi & Severino, 2023); parameter c
+==============================================================================
+ method .................. global
+ parameters .............. c = 1.0, max_degree = 4
+ observations (n) ........ 6940
+ variables (p) ........... 16
+ states per variable ..... EUR:3, GBP:3, CHF:3, SEK:3, NOK:3, DKK:3, JPY:3,
+                           KRW:3, SGD:3, INR:3, AUD:3, NZD:3 ...
+ edges ................... 14
+ density ................. 0.117
+ degree .................. mean 1.75, max 3
+------------------------------------------------------------------------------
+ Tuning of c by cross-validation (pseudo_loglik_mean)
+------------------------------------------------------------------------------
+   value  pseudo_loglik_mean  n_edges_mean  chosen
+   -----  ------------------  ------------  ------
+   0.100             -15.738        37.000
+   0.200             -15.380        26.200
+   0.350             -15.295        18.600
+   0.500             -15.329        16.200
+   0.750             -15.331        14.000
+   1.000             -15.340        11.800  <--
+   1.500             -15.386        10.000
+   2.000             -15.425         8.400
+ chosen c ................ 1.000
+------------------------------------------------------------------------------
+ Edge list (strongest first)
+------------------------------------------------------------------------------
+   u    v    LL drop  CMI (nats)  assoc.  sign
+   ---  ---  -------  ----------  ------  ----
+   EUR  DKK   9721.0      0.7004  +0.903  +
+   AUD  NZD   1451.1      0.1045  +0.433  +
+   EUR  CHF   1313.9      0.0947  +0.128  +
+   SEK  NOK    748.3      0.0539  +0.270  +
+   MXN  BRL    517.7      0.0373  +0.249  +
+   SEK  DKK    449.3      0.0324  +0.065  +
+   CHF  JPY    350.3      0.0252  +0.223  +
+   EUR  INR    343.3      0.0247  -0.062  -
+   MXN  ZAR    250.5      0.0181  +0.167  +
+   NOK  JPY    210.1      0.0151  -0.140  -
+   GBP  BRL    174.9      0.0126  -0.132  -
+   INR  AUD    151.8      0.0109  -0.131  -
+   GBP  KRW    132.9      0.0096  -0.120  -
+   KRW  SGD    112.7      0.0081  +0.108  +
+ isolated variables ...... CAD
+ > Reading: an edge u - v means that u and v are dependent given all the
+   other variables (conditional dependence). 'LL drop' = loss in pseudo-
+   log-likelihood when the edge is removed: how much the data support the
+   edge (it grows with n). 'CMI' = conditional mutual information per
+   observation, an effect size comparable across data sets. 'assoc.' =
+   conditional rank correlation of the codes (+ the two tend to be high
+   together, - one high when the other is low; only meaningful for ordered
+   codes). For the full conditional probabilities use
+   result.conditional_table(variable).
+==============================================================================
+==============================================================================
+ tangara | Regional structure of the currency graph
+==============================================================================
+ edges ................... 14
+ share within a region ... 0.500
+ expected at random ...... 0.206
+ ratio ................... 2.427
+ assortativity r ......... 0.274
+ p-value ................. 0.009
+ > Reading: a ratio above 1 with a small p-value says that currencies are
+   linked mostly to currencies of the same region.
+==============================================================================
+===============================================================================================
+ tangara | Communities of the graph
+ groups of nodes with more edges inside than to the rest
+===============================================================================================
+ graph ................... Markov graph of the variables
+ method .................. louvain (best of 25 starts)
+ weights ................. strength
+ communities ............. 5 (sizes 6, 4, 3, 2, 1)
+ modularity Q ............ 0.373
+ Q of the 0/1 graph ...... 0.554
+ Q in random graphs ...... 0.556 ± 0.039 (same degrees, 0/1)
+ p-value (Q) ............. 0.460
+ stability (mean ARI) .... 0.343 over 100 replicates
+ co-assignment ........... within 0.36, between 0.07
+-----------------------------------------------------------------------------------------------
+ Communities
+-----------------------------------------------------------------------------------------------
+   community  size  edges_inside  edges_out  density  conductance  members
+   ---------  ----  ------------  ---------  -------  -----------  ----------------------------
+   C1            6             5          0     0.33         0.00  GBP, KRW, SGD, MXN, BRL, ZAR
+   C2            4             3          2     0.50         0.25  CHF, SEK, NOK, JPY
+   C3            3             2          1     0.67         0.20  INR, AUD, NZD
+   C4            2             1          3     1.00         0.60  EUR, DKK
+   C5            1             0          0      nan         0.00  CAD
+ vs regions .............. ARI 0.091, NMI 0.481 (n = 16)
+ > Reading: Q = 0.37 is moderate in absolute terms (Q above about 0.3 is
+   often read as clear structure). On the 0/1 graph Q = 0.55, but random
+   graphs with the same degrees reach 0.56 ± 0.04: with this few edges the
+   partition is not clearly better than chance, so read it as a
+   description, not as evidence of modules. In a Markov graph, variables of
+   one community are conditionally dependent mostly on each other; the
+   conductance column is the share of each community's edges that leave it
+   (low = well separated). Connectors link communities and are the
+   variables through which dependence spreads from one block to another.
+   Under re-estimation the partition is unstable (mean ARI 0.34); the co-
+   assignment matrix shows which nodes move.
+===============================================================================================
+==============================================================================
+ tangara | Graph bootstrap (Jaccard concordance)
+ re-estimate the graph on resampled data and compare with the full-data
+ graph
+==============================================================================
+ scheme .................. block subsampling (half the blocks, no replacement)
+ block size .............. 2.0
+ replicates .............. 100
+------------------------------------------------------------------------------
+ Concordance
+------------------------------------------------------------------------------
+ mean Jaccard ............ 0.460  (95% interval 0.300 - 0.688, MC se 0.011)
+ reference edges found ... 57.2% on average (missed edges lower Jaccard)
+ extra edges ............. 3.70 per replicate on average (added edges lower
+                           Jaccard)
+ replicates = reference .. 0.0%
+ stable graph (>= 60%) ... Jaccard 0.467 with the reference
+------------------------------------------------------------------------------
+ Edge support (proportion of replicates containing the edge)
+------------------------------------------------------------------------------
+   u    v    support  in reference
+   ---  ---  -------  ------------
+   EUR  DKK    1.000  yes
+   SEK  NOK    1.000  yes
+   AUD  NZD    1.000  yes
+   EUR  CHF    0.920  yes
+   MXN  BRL    0.920  yes
+   SEK  DKK    0.890  yes
+   JPY  CAD    0.750  no
+   GBP  BRL    0.630  yes
+   EUR  KRW    0.480  no
+   CHF  MXN    0.430  no
+   MXN  ZAR    0.420  yes
+   CHF  JPY    0.410  yes
+   NOK  INR    0.410  no
+   NOK  JPY    0.410  yes
+   KRW  SGD    0.340  yes
+   KRW  INR    0.250  no
+   CHF  ZAR    0.190  no
+   AUD  CAD    0.170  no
+   GBP  MXN    0.150  no
+   GBP  INR    0.140  no
+   ... 8 more rows (see the DataFrame attribute for the full table)
+ > Reading: Jaccard = shared edges / edges in either graph (1 = identical).
+   Here half of the blocks of consecutive rows were drawn without
+   replacement (no duplicated rows; each replicate has half the data, so
+   weak edges may be missed). Concordance is low: individual edges should
+   be treated with caution. A low Jaccard can come from missed reference
+   edges or from extra edges; the two lines above separate them. Edges with
+   support >= 60% form the stable graph (stability selection).
+==============================================================================
+==============================================================================
+ tangara | Edge permutation tests
+ H0: u and v are independent given the neighbours of v (each edge tested in
+ both directions)
+==============================================================================
+ method .................. block_conditional
+ edges selected on ....... the first half
+ block size .............. 6
+ permutations ............ 1999
+ smallest p possible ..... 0.001
+ significant (BH 5%) ..... 12 of 12 pairs
+------------------------------------------------------------------------------
+ Tests (sorted by p-value)
+------------------------------------------------------------------------------
+   u    v       CMI  p-value    BH q
+   ---  ---  ------  ---------  -----  --
+   EUR  CHF  0.0820  <= 0.0010  0.001  **
+   EUR  DKK  0.7892  <= 0.0010  0.001  **
+   EUR  INR  0.0262  <= 0.0010  0.001  **
+   GBP  MXN  0.0119  <= 0.0010  0.001  **
+   SEK  NOK  0.0414  <= 0.0010  0.001  **
+   CHF  BRL  0.0148  <= 0.0010  0.001  **
+   SEK  DKK  0.0501  <= 0.0010  0.001  **
+   DKK  KRW  0.0251  <= 0.0010  0.001  **
+   AUD  NZD  0.0976  <= 0.0010  0.001  **
+   JPY  ZAR  0.0051  <= 0.0010  0.001  **
+   MXN  BRL  0.0293  <= 0.0010  0.001  **
+   GBP  SGD  0.0038  0.028      0.028  *
+ Signif. codes (BH q): *** 0.001  ** 0.01  * 0.05  . 0.1
+ > Reading: CMI is the conditional mutual information (nats) between u and
+   v given the other neighbours (the larger of the two directions); the
+   test permutes u within strata of the neighbours in blocks of consecutive
+   rows (keeps the time dependence), and takes twice the smaller of the two
+   directional p-values (Bonferroni). BH q controls the false discovery
+   rate (report(details=True) adds both directions and Holm). The graph was
+   estimated on the first half of the rows and its edges tested on the
+   other half (honest tests; a missing edge may just mean that half the
+   data had too little power).
+==============================================================================
+==============================================================================
+ tangara | Null calibration: the same pipeline on currencies made independent
+ 20 surrogate data sets (each currency shifted in time by a random amount)
+==============================================================================
+ surrogate edges ......... mean 3.1, max 5
+ 95% of max surrogate CMI .. 0.0040 nats
+ real edges above it ..... 14 of 14
+   u    v       cmi  association  above_null
+   ---  ---  ------  -----------  ----------
+   EUR  DKK  0.7004       +0.903  yes
+   AUD  NZD  0.1045       +0.433  yes
+   EUR  CHF  0.0947       +0.128  yes
+   SEK  NOK  0.0539       +0.270  yes
+   MXN  BRL  0.0373       +0.249  yes
+   SEK  DKK  0.0324       +0.065  yes
+   CHF  JPY  0.0252       +0.223  yes
+   EUR  INR  0.0247       -0.062  yes
+   MXN  ZAR  0.0181       +0.167  yes
+   NOK  JPY  0.0151       -0.140  yes
+   GBP  BRL  0.0126       -0.132  yes
+   INR  AUD  0.0109       -0.131  yes
+   GBP  KRW  0.0096       -0.120  yes
+   KRW  SGD  0.0081       +0.108  yes
+ > Reading: edges marked 'no' are as weak as the links that the basket
+   construction creates between independent currencies; only the others are
+   interpreted as economic links.
+==============================================================================
+==============================================================================
+ tangara | Sensitivity of the currency graph to modelling choices
+ same penalty c = 1
+==============================================================================
+   variant                                      n  edges  Jaccard with main
+   ----------------------------------------  ----  -----  -----------------
+   main: devolatilised, basket of the 16     6940     14              1.000
+   not devolatilised                         6940     15              0.318
+   residuals of the first 2 principal co...  6940     16              0.154
+   weekly returns                            1456     10              0.200
+   external numeraire (THB+TWD basket)       6940     18              0.280
+   raw returns against the dollar            6940     19              0.375
+ edges in >= 4 of 5 ...... EUR-DKK, SEK-NOK, AUD-NZD
+ > Reading: the 'relative' variants remove the dollar in different ways;
+   edges found in (almost) all of them do not depend on that choice. The
+   raw-returns graph answers a different question (co-movement against the
+   dollar, dominated by the common dollar factor) and is shown only for
+   contrast.
+==============================================================================
+Windows of 250 trading days separated by gaps of 46 days
+==============================================================================
+ tangara | Graph change-point scan
+ standardised Cerqueira statistic T(k) over all split points k of a sequence
+ of window graphs
+==============================================================================
+ windows ................. 23 x 250 rows (gap 46)
+ first / last window ..... 1999  ->  2025
+ Jaccard consecutive ..... mean 0.454, min 0.200
+------------------------------------------------------------------------------
+ Most likely change point
+------------------------------------------------------------------------------
+ split before window ..... 10 (label 2011)
+ max T(k) ................ 9.107
+ 95% null quantile ....... 9.080
+ p-value (max-type) ...... 0.048  *  [exchangeable null, 999 draws]
+ p-value, block null ..... 0.011
+ window dependence ....... Jaccard lag 1 0.458 vs lag>=2 0.409, p = 0.054
+ other local maxima ...... 2007 (T = 9.04), 2005 (T = 8.40)
+ ! Warning: another split has almost the same T(k): the location of the
+   change is poorly identified (there may be several changes, or a gradual
+   one).
+ W before vs after ....... 3.831 (descriptive)
+------------------------------------------------------------------------------
+ Edges that differ most before / after (descriptive)
+------------------------------------------------------------------------------
+   u    v    freq_before  freq_after  difference
+   ---  ---  -----------  ----------  ----------
+   MXN  BRL        0.600       0.154       0.446
+   JPY  SGD        0.400       0.000       0.400
+   CHF  JPY        0.100       0.385       0.285
+   EUR  CHF        0.500       0.231       0.269
+   CHF  DKK        0.300       0.077       0.223
+   MXN  ZAR        0.100       0.308       0.208
+ marginal shift (TV) ..... 0.103 (SGD)
+ ! Warning: the state distributions differ before and after the split; the
+   change in the estimated graphs may reflect changed marginals rather than
+   a changed dependence structure.
+ These frequencies compare the windows before and after the split that
+ maximises T(k); because the split was chosen from the same data, they
+ describe the change but are not tests (no p-values are shown). Test a pre-
+ specified date with test_change().
+ > Reading: T(k) compares the windows before k with the windows after k,
+   scaled by sqrt(k(m-k)/m) so that early and late splits are comparable.
+   The p-value accounts for scanning all k (the null distribution is that
+   of the maximum). A small p-value says the distribution of the estimated
+   window graphs is not the same along the series: a change in the
+   dependence structure, or in the marginal distributions (which change
+   what the estimator can detect). The location is the argmax.
+==============================================================================
+==============================================================================
+ tangara | Graph change test
+ Cerqueira et al. (2017) W statistic and Jaccard contrast, permutation
+ p-values
+==============================================================================
+ groups (graphs) ......... 1999-2007: 7, 2010-2019: 8
+ nodes ................... 16
+ null distribution ....... shuffled blocks of consecutive windows (4999)
+ window dependence ....... Jaccard lag 1 0.500 vs lag>=2 0.387, p = 0.020
+ marginal shift (TV) ..... 0.125 (SGD)
+------------------------------------------------------------------------------
+ Tests
+------------------------------------------------------------------------------
+   statistic                         value  null mean  p-value
+   --------------------------------  -----  ---------  -------  -
+   W   (L1 distance of mean graphs)  4.196      3.324  0.066    .
+   D_J (Jaccard within - between)    0.024      0.002  0.134
+ Signif. codes: *** 0.001  ** 0.01  * 0.05  . 0.1
+ p-values, exchangeable null .. W 0.050, D_J 0.142
+ (block null: blocks of consecutive windows are shuffled; valid if the
+ dependence between window graphs does not reach beyond a block)
+ ! Warning: the state distribution of SGD differs between groups (total
+   variation 0.13). Estimated graphs depend on the marginals (power to
+   detect an edge changes with them), so a rejection may reflect different
+   marginals rather than a different dependence structure. Discretise
+   within each group or standardise (e.g. devolatilise) first.
+------------------------------------------------------------------------------
+ Jaccard similarity
+------------------------------------------------------------------------------
+ within 1999-2007 ........ 0.448
+ within 2010-2019 ........ 0.393
+ between groups .......... 0.392
+------------------------------------------------------------------------------
+ Edges that changed most
+------------------------------------------------------------------------------
+   u    v    freq_1999-2007  freq_2010-2019  difference
+   ---  ---  --------------  --------------  ----------
+   JPY  SGD           0.571           0.000       0.571
+   MXN  BRL           0.571           0.250       0.321
+   SEK  DKK           0.286           0.000       0.286
+   SEK  INR           0.000           0.250       0.250
+   JPY  MXN           0.000           0.250       0.250
+   KRW  SGD           0.000           0.250       0.250
+   EUR  CHF           0.714           0.500       0.214
+   GBP  INR           0.143           0.000       0.143
+ > Reading: W measures how many edges changed frequency between the groups
+   (in edge units: W = 1 means one edge went from always present to always
+   absent). W test: no evidence that the graph changed at the 5% level (p =
+   0.066). D_J compares the Jaccard similarity of graphs within and between
+   groups. freq_* is the proportion of graphs of each group that contain
+   the edge. report(details=True) adds the max-type statistic M and per-
+   edge p-values; test_dependence_change() tests each edge's interaction
+   with the marginals held fixed.
+==============================================================================
+==============================================================================
+ tangara | Graph change test
+ Cerqueira et al. (2017) W statistic and Jaccard contrast, permutation
+ p-values
+==============================================================================
+ groups (graphs) ......... 2010-2019: 8, 2020-2026: 6
+ nodes ................... 16
+ null distribution ....... shuffled blocks of consecutive windows (4999)
+ window dependence ....... Jaccard lag 1 0.453 vs lag>=2 0.333, p = 0.006
+ marginal shift (TV) ..... 0.117 (GBP)
+------------------------------------------------------------------------------
+ Tests
+------------------------------------------------------------------------------
+   statistic                         value  null mean  p-value
+   --------------------------------  -----  ---------  -------  -
+   W   (L1 distance of mean graphs)  4.208      3.668  0.198
+   D_J (Jaccard within - between)    0.063      0.016  0.051    .
+ Signif. codes: *** 0.001  ** 0.01  * 0.05  . 0.1
+ p-values, exchangeable null .. W 0.061, D_J 0.011
+ (block null: blocks of consecutive windows are shuffled; valid if the
+ dependence between window graphs does not reach beyond a block)
+ ! Warning: the state distribution of GBP differs between groups (total
+   variation 0.12). Estimated graphs depend on the marginals (power to
+   detect an edge changes with them), so a rejection may reflect different
+   marginals rather than a different dependence structure. Discretise
+   within each group or standardise (e.g. devolatilise) first.
+------------------------------------------------------------------------------
+ Jaccard similarity
+------------------------------------------------------------------------------
+ within 2010-2019 ........ 0.393
+ within 2020-2026 ........ 0.316
+ between groups .......... 0.303
+------------------------------------------------------------------------------
+ Edges that changed most
+------------------------------------------------------------------------------
+   u    v    freq_2010-2019  freq_2020-2026  difference
+   ---  ---  --------------  --------------  ----------
+   SEK  NOK           0.750           0.167       0.583
+   EUR  CHF           0.500           0.000       0.500
+   SGD  MXN           0.000           0.333       0.333
+   SEK  INR           0.250           0.000       0.250
+   JPY  MXN           0.250           0.000       0.250
+   KRW  SGD           0.250           0.000       0.250
+   CHF  DKK           0.000           0.167       0.167
+   NOK  JPY           0.000           0.167       0.167
+ > Reading: W measures how many edges changed frequency between the groups
+   (in edge units: W = 1 means one edge went from always present to always
+   absent). W test: no evidence that the graph changed at the 5% level (p =
+   0.198). D_J compares the Jaccard similarity of graphs within and between
+   groups. freq_* is the proportion of graphs of each group that contain
+   the edge. report(details=True) adds the max-type statistic M and per-
+   edge p-values; test_dependence_change() tests each edge's interaction
+   with the marginals held fixed.
+==============================================================================
+Holm-adjusted p-values of the two pre-specified comparisons (W): 1999-2007 vs 2010-2019: 0.132, 2010-2019 vs 2020-2026: 0.198
+==============================================================================
+ tangara | Graph change test
+ Cerqueira et al. (2017) W statistic and Jaccard contrast, permutation
+ p-values
+==============================================================================
+ groups (graphs) ......... 1999-2007: 7, 2010-2019: 8, 2020-2026: 6
+ nodes ................... 16
+ null distribution ....... shuffled blocks of consecutive windows (4999)
+ window dependence ....... Jaccard lag 1 0.465 vs lag>=2 0.365, p = 0.008
+ marginal shift (TV) ..... 0.104 (SGD)
+------------------------------------------------------------------------------
+ Tests
+------------------------------------------------------------------------------
+   statistic                         value  null mean  p-value
+   --------------------------------  -----  ---------  -------  --
+   W_k (weighted L1 to pooled mean)  2.925      2.462  0.008    **
+   D_J (Jaccard within - between)    0.061      0.013  0.010    **
+ Signif. codes: *** 0.001  ** 0.01  * 0.05  . 0.1
+ p-values, exchangeable null .. W < 0.001, D_J 0.004
+ (block null: blocks of consecutive windows are shuffled; valid if the
+ dependence between window graphs does not reach beyond a block)
+ ! Warning: the state distribution of SGD differs between groups (total
+   variation 0.10). Estimated graphs depend on the marginals (power to
+   detect an edge changes with them), so a rejection may reflect different
+   marginals rather than a different dependence structure. Discretise
+   within each group or standardise (e.g. devolatilise) first.
+------------------------------------------------------------------------------
+ Jaccard similarity
+------------------------------------------------------------------------------
+ within 1999-2007 ........ 0.448
+ within 2010-2019 ........ 0.393
+ within 2020-2026 ........ 0.316
+ between groups .......... 0.332
+------------------------------------------------------------------------------
+ Edges that changed most
+------------------------------------------------------------------------------
+   u    v    freq_1999-2007  freq_2010-2019  freq_2020-2026  difference
+   ---  ---  --------------  --------------  --------------  ----------
+   EUR  CHF           0.714           0.500           0.000       0.429
+   SEK  NOK           0.714           0.750           0.167       0.405
+   JPY  SGD           0.571           0.000           0.000       0.381
+   MXN  BRL           0.571           0.250           0.167       0.238
+   SGD  MXN           0.000           0.000           0.333       0.238
+   SEK  DKK           0.286           0.000           0.000       0.190
+   SEK  INR           0.000           0.250           0.000       0.155
+   JPY  MXN           0.000           0.250           0.000       0.155
+ > Reading: k-sample test: W_k = sum over groups of (m_g/m) x L1 distance
+   between the group's mean graph and the pooled mean graph. W_k test: the
+   graphs of the groups differ at the 5% level (p = 0.008). freq_* are the
+   edge frequencies of each group; 'difference' is the largest deviation of
+   a group from the pooled frequency.
+==============================================================================
+========================================================================================================
+ tangara | Dependence change test (marginals held fixed)
+ H0: the interaction lambda of each edge is the same in every period/group;
+ marginals free
+========================================================================================================
+ periods / groups ........ 1999-2007: 2204 rows, 2010-2019: 2501 rows,
+                           2020-2026: 1731 rows
+ edges tested ............ 14
+ conditioning set S ...... other neighbours of u and v
+ calibration ............. Wald test with block-bootstrap covariances (300
+                           replicates, blocks of 8 rows, within each period)
+ marginal shift (TV) ..... 0.165 (SGD) - absorbed by the nuisance terms
+ global test (Simes) ..... p 0.043  *  (any edge changed?)
+ changed edges (BH 5%) ... 5 of 14
+ ! Warning: 1 edge(s) not estimable (in some period every log odds ratio
+   has a Mantel-Haenszel sum below 2 effective counts: interaction too
+   strong or period too short) and not tested: EUR-DKK
+--------------------------------------------------------------------------------------------------------
+ Edges (sorted by p-value)
+--------------------------------------------------------------------------------------------------------
+   u    v          lambda_1999-2007  lambda_2010-2019  lambda_2020-2026   wald  df  p_value  q_bh
+   ---  ---------  ----------------  ----------------  ----------------  -----  --  -------  -----  ----
+   MXN  ZAR (rms)            +0.444            +0.897            +0.788  21.59   8  0.006    0.043  *
+   AUD  NZD (rms)            +1.950            +1.563            +2.212  20.85   8  0.008    0.043  *
+   KRW  SGD (rms)            +0.462            +0.642            +0.132  19.60   8  0.012    0.043  *
+   MXN  BRL (rms)            +1.230            +0.943            +0.738  19.03   8  0.015    0.043  *
+   SEK  NOK (rms)            +1.045            +1.252            +0.814  18.71   8  0.016    0.043  *
+   EUR  CHF (rms)            +1.581            +0.820            +0.677   6.41   2  0.041    0.088  .
+   INR  AUD (rms)            +0.611            +0.352            +0.903  14.67   8  0.066    0.122
+   NOK  JPY (rms)            +0.412            +0.557            +0.629   9.39   8  0.311    0.505
+   GBP  BRL (rms)            +0.460            +0.587            +0.495   7.32   8  0.503    0.726
+   EUR  INR (rms)            +0.621            +0.683            +0.857   2.90   4  0.574    0.747
+   GBP  KRW (rms)            +0.583            +0.361            +0.465   5.26   8  0.729    0.806
+   CHF  JPY (rms)            +0.879            +1.150            +0.972   5.13   8  0.744    0.806
+   SEK  DKK (rms)            +0.582            +0.643            +0.330   1.45   4  0.835    0.835
+   EUR  DKK (rms)               nan               nan               nan    nan   0  -        -      n.e.
+ Signif. codes (BH q): *** 0.001  ** 0.01  * 0.05  . 0.1
+ > Reading: lambda_<group> is the conditional log odds ratio of the edge in
+   that period or group. For pairs with more than two states (marked rms)
+   there are (K_u-1)(K_v-1) log odds ratios; the table shows their root
+   mean square (a size, without sign) and the test uses all of them, so a
+   pair can change while its rms stays put (the full vectors are in
+   table['all_lambda_<group>']). The marginal distribution of every
+   variable and its dependence on the other neighbours may change between
+   periods; only the interaction is compared. A significant edge changed
+   its dependence, not only its frequency of states, PROVIDED that (i) the
+   conditioning set S contains every neighbour of u and v (an edge missed
+   by the graph can carry a marginal change into lambda), (ii) each period
+   is homogeneous (a split that does not fall where the change happens
+   mixes regimes) and (iii) the periods are long enough for the strata of
+   S. The global test is Simes' test on the edge p-values (valid when the
+   edge statistics are positively dependent). report(details=True) adds the
+   likelihood-ratio p-value that assumes independent rows.
+========================================================================================================
+done in 81 s; outputs in /home/claude/mrfselect/applications/output/fx_currencies
