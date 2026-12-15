@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage{mrfstyle}
+\usepackage{pgffor}
+\renewcommand{\mrfshorttitle}{Consumo de eletricidade de uma residência}
+\input{gen/numbers.tex}
+\input{gen/numbers_v06.tex}
+% Números, tabelas e figuras vêm de `python applications/uci_household/analyze.py --report`.
+% Sem esses arquivos o PDF compila, mas mostra um aviso no lugar dos resultados.
+\newif\ifenergia
+\InputIfFileExists{gen/energia_numbers.tex}{\energiatrue}{\energiafalse}
+\newcommand{\ENpend}{\textbf{[\,--\,]}}
+\newcommand{\rr}[1]{\ifenergia\ref{#1}\else\ENpend\fi}
+\foreach\n in {ENrows,ENmissing,ENcaldays,ENdays,ENdropped,ENstart,ENend,ENkitchen,ENlaundry,ENheat,ENother,ENc,%
+  ENedges,ENpairs,ENdep,ENblockmax,ENjac,ENjaclo,ENjachi,ENrec,ENnboot,ENyears,ENchn,ENchanged,ENchp}{%
+  \ifcsname\n\endcsname\else\global\expandafter\def\csname\n\endcsname{\ENpend}\fi}
+\begin{document}
+\begin{titlepage}
+\mrfcover{Artigo}{Cozinha, lavanderia e aquecimento: grafos de dependência no consumo de eletricidade de uma
+residência}{Uma aplicação do pacote tangara aos dados da UCI}
+\begin{coverbody}
+\begin{tcolorbox}[enhanced,colback=boxblue,colframe=mrfblue,boxrule=0.6pt,arc=2pt,left=10pt,right=10pt,top=6pt,bottom=6pt,fontupper=\small]
+\textbf{\sffamily Resumo.} Uma casa perto de Paris teve o consumo de eletricidade medido a cada minuto, por
+circuito, de dezembro de 2006 a novembro de 2010. Resumimos cada dia em quatro consumos (cozinha, lavanderia,
+aquecedor de água e ar-condicionado, resto da casa) mais a potência reativa e a tensão da rede, e classificamos
+cada variável em dia baixo, médio ou alto pelos tercis. Perguntamos quais variáveis continuam associadas depois de
+conhecidas todas as outras, descontando o dia da semana e a estação do ano, que afetam todos os circuitos ao mesmo
+tempo. Estimamos o grafo de dependência condicional com o pacote \pkg{tangara}, avaliamos sua estabilidade por
+bootstrap em blocos e comparamos as interações entre anos completos, com as distribuições marginais livres.
+Dos \ENdays{} dias com medição suficiente, o grafo tem \ENedges{} arestas entre \ENpairs{} pares possíveis; a
+similaridade de Jaccard média sob reamostragem é \ENjac. Das \ENchn{} interações testáveis, \ENchanged{} mudaram
+entre os anos (Simes, $p\ENchp$). A análise é descritiva, de uma única residência.
+
+\medskip
+\textbf{\sffamily Palavras-chave:} consumo de eletricidade; submedição; campos aleatórios de Markov; dependência
+condicional; séries temporais discretas.
+\end{tcolorbox}
+\end{coverbody}
+
+\vfill
+\begin{coverbody}
+{\small\color{mrfgray} Métodos e software: \pkg{tangara} 0.6 \citep{tangara_artigo}, manual de métodos e relatório
+de eficácia \citep{tangara_eficacia}. Código da análise: \texttt{applications/uci\_household/analyze.py}. Dados:
+\citet{hebrail2012}.\par}
+\end{coverbody}
+\mrfendcover
+\end{titlepage}
+
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
+\newpage
+
+\ifenergia\else
+\begin{tcolorbox}[colback=white,colframe=mrfblue,boxrule=0.8pt,arc=2pt]
+\textbf{Resultados pendentes.} Os números, as tabelas e as figuras deste artigo são gerados a partir dos dados
+reais da UCI por \texttt{python applications/uci\_household/analyze.py --report}. Esta cópia foi compilada sem esses
+arquivos; os valores aparecem como \ENpend{}.
+\end{tcolorbox}
+\fi
+
+% ---------------------------------------------------------------------------------------------
+\section{Introdução}\label{sec:intro}
+
+Numa casa, a eletricidade passa por circuitos com usos diferentes: cozinha, lavanderia, aquecimento de água e
+ar-condicionado, e todo o resto (iluminação, eletrônicos, geladeira). Quando o consumo de dois circuitos sobe
+junto, a explicação pode ser direta (usa-se o forno e a lava-louça no mesmo jantar) ou comum a todos: é domingo, é
+inverno, a família está em casa. Uma correlação simples não separa as duas coisas.
+
+O grafo de dependência condicional faz essa separação. Há uma aresta entre duas variáveis quando elas continuam
+associadas depois de conhecidas todas as outras; uma ligação só indireta não gera aresta. Para retirar os efeitos
+comuns do calendário, o dia da semana e o trimestre entram no condicionamento de cada variável sem virar nós do
+grafo (opção \code{adjust\_for} do \pkg{tangara}).
+
+Este artigo faz essa análise para uma residência medida minuto a minuto durante quatro anos e responde três
+perguntas: quais variáveis se associam diretamente; quão estável é esse grafo; e se as associações mudaram de um
+ano para outro, com as distribuições marginais livres, porque o consumo médio de cada circuito também varia entre
+anos.
+
+% ---------------------------------------------------------------------------------------------
+\section{Dados}\label{sec:dados}
+
+Usamos o conjunto \emph{Individual Household Electric Power Consumption} do repositório da UCI
+\citep{hebrail2012}: \ENrows{} leituras por minuto de uma residência em Sceaux, perto de Paris, de dezembro de 2006
+a novembro de 2010. Há três submedidores: cozinha (principalmente lava-louça, forno e micro-ondas), lavanderia
+(máquina de lavar, secadora, geladeira e iluminação da área) e aquecedor de água e ar-condicionado. Além deles, a
+casa tem a potência ativa total, a potência reativa e a tensão. A proporção de minutos com alguma leitura faltante
+é \ENmissing.
+
+\paragraph{De minutos a dias.} Os submedidores registram watts-hora em cada minuto; a potência ativa total é dada em
+quilowatts. O consumo do \emph{resto da casa} é a energia total menos a soma dos três submedidores. Cada dia entrou
+na análise se pelo menos 75\% dos minutos tinham todas as leituras; dos \ENcaldays{} dias do calendário, \ENdays{}
+foram usados (\ENdropped{} descartados), de \ENstart{} a \ENend. Nos dias usados, o consumo diário de cada circuito
+é a média por minuto observado vezes os 1\,440 minutos do dia. Os consumos médios são \ENkitchen{}, \ENlaundry{},
+\ENheat{} e \ENother{} kWh por dia, na cozinha, lavanderia, aquecimento e resto da casa.
+
+\paragraph{Estados.} Cada uma das seis variáveis diárias (os quatro consumos, a potência reativa média e a tensão
+média) foi dividida em três estados pelos seus tercis: dia baixo, médio e alto (Tabela~\rr{tab:cod}). Os tercis
+dão aos três estados a mesma frequência, de modo que o grafo descreve a ordem dos dias e não as unidades de medida.
+
+% ---------------------------------------------------------------------------------------------
+\section{Métodos}\label{sec:metodos}
+
+\paragraph{Grafo.} Estimamos o grafo pelo estimador global de pseudo-verossimilhança penalizada de
+\citet{leonardi2023psi},
+\[
+\Ghat=\argmax_G\Bigl\{\sum_v\sum_t\log\hat p\bigl(x^v_t\mid x^{N(v)}_t,z_t\bigr)-c\log n\sum_v|A_{N(v)}|\Bigr\},
+\]
+em que $N(v)$ é a vizinhança de $v$, $z_t$ é a combinação do dia da semana com o trimestre, que condiciona cada
+variável sem ser um nó, e $|A_{N(v)}|$ é o número de configurações da vizinhança. O grau máximo foi limitado a três.
+A constante $c$ foi escolhida por validação cruzada temporal (blocos contíguos), com a regra de um erro-padrão sobre
+a grade \{0,05; 0,1; 0,2; 0,35; 0,5; 0,75; 1; 1,5\}; o valor escolhido foi $c=\ENc$. A força de cada aresta é a
+informação mútua condicional (CMI, em nats) entre as duas variáveis dados os demais vizinhos e o calendário.
+
+\paragraph{Dependência temporal.} A dependência serial de cada variável foi avaliada pelo teste de
+\citet{ljung1978} nos códigos e no afastamento do estado mediano. Das seis variáveis, \ENdep{} foram classificadas
+como dependentes, com tamanho de bloco de Politis--White de até \ENblockmax{} dias \citep{politis2004block}.
+
+\paragraph{Estabilidade.} Reestimamos o grafo em \ENnboot{} reamostras por blocos móveis \citep{kunsch1989} e
+medimos a similaridade de Jaccard com o grafo original e a frequência com que cada aresta reaparece.
+
+\paragraph{Mudança entre anos.} Para cada aresta $(u,v)$ do grafo, estimamos as log-razões de chances condicionais
+$\lambda$ do modelo de associação homogênea $[uS][vS][uv]$ pelo estimador de Mantel--Haenszel, com $S$ formado pelos
+demais vizinhos e pelo calendário, e comparamos os anos \ENyears{} por um teste de Wald com covariância estimada por
+bootstrap em blocos dentro de cada ano. Esse teste deixa livres as marginais e a dependência de cada variável em
+relação a $S$; a estimabilidade segue \citet{robins1986}, a correção para várias arestas segue
+\citet{benjamini1995} e o teste global é o de \citet{simes1986}. Só entraram anos completos: dezembro de 2006 e o
+fim da série, com poucas semanas, não formam um período comparável.
+
+% ---------------------------------------------------------------------------------------------
+\section{Resultados}\label{sec:res}
+
+\subsection{Os dias}
+
+A Figura~\rr{fig:perfil} mostra a mediana mensal e por dia da semana do consumo de cada circuito. A
+Tabela~\rr{tab:cod} traz os pontos de corte dos tercis.
+
+\ifenergia
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/energia_01_daily_profiles.pdf}
+\caption{Consumo diário mediano de cada circuito, por mês (a) e por dia da semana (b).}\label{fig:perfil}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Codificação em três estados: pontos de corte dos tercis de cada variável.}\label{tab:cod}
+\input{gen/energia_coding.tex}
+\end{table}
+
+\subsection{O grafo}
+
+O grafo, com o calendário descontado, tem \ENedges{} arestas entre \ENpairs{} pares possíveis
+(Figura~\ref{fig:grafo}, Tabela~\ref{tab:arestas}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/energia_02_conditional_graph.pdf}
+\caption{Grafo de dependência condicional entre as variáveis diárias, com dia da semana e trimestre como
+covariáveis.}\label{fig:grafo}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Arestas estimadas: queda da pseudo-verossimilhança (PL) se a aresta for removida, informação mútua
+condicional (CMI), sinal da associação condicional e frequência de reaparecimento em \ENnboot{} reamostras.}\label{tab:arestas}
+\input{gen/energia_edges.tex}
+\end{table}
+
+\subsection{Estabilidade}
+
+A similaridade de Jaccard média entre o grafo original e os grafos das reamostras é \ENjac{} (intervalo de 95\%:
+\ENjaclo{} a \ENjachi), e as reamostras recuperam em média \ENrec{} das arestas originais
+(Figura~\ref{fig:boot}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/energia_03_block_bootstrap.pdf}
+\caption{Estabilidade do grafo sob bootstrap por blocos móveis.}\label{fig:boot}
+\end{figure}
+
+\subsection{As interações mudaram entre os anos?}
+
+Das \ENchn{} arestas testáveis, \ENchanged{} mudaram de interação entre \ENyears{} (Benjamini--Hochberg a 5\%;
+teste global de Simes, $p\ENchp$; Tabela~\ref{tab:mudanca}, Figura~\ref{fig:mudanca}).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Interação $\lambda$ de cada aresta em cada ano (raiz da média dos quadrados das log-razões de chances),
+com p-valor do teste de Wald e q-valor de Benjamini--Hochberg. ``--'': aresta não estimável naquele ano.}\label{tab:mudanca}
+\input{gen/energia_change.tex}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figs/energia_04_interaction_change.pdf}
+\caption{Interações por ano, com intervalos de 95\%.}\label{fig:mudanca}
+\end{figure}
+\else
+Esta seção é preenchida com os resultados reais depois de executar a análise.
+\fi
+
+% ---------------------------------------------------------------------------------------------
+\section{Discussão}\label{sec:disc}
+
+Como ler o grafo: uma aresta entre dois circuitos diz que, num dia com o mesmo calendário e os mesmos valores dos
+demais vizinhos, saber que um deles está alto muda a probabilidade de o outro estar alto. Isso é associação, não
+causa: dois circuitos podem se associar porque a família se reúne em casa, não porque um aparelho dependa do outro.
+Variáveis sem aresta não são independentes entre si: elas só deixam de se associar depois de condicionar nas
+outras.
+
+\paragraph{Limitações.} (i) É uma única residência, em um clima e com hábitos particulares; nada garante que o
+grafo valha para outras casas. (ii) Os três estados descartam a magnitude: um dia muito mais alto que o outro conta
+igual. (iii) O resto da casa é obtido por diferença, e acumula o erro de medida dos três submedidores e da potência
+total. (iv) O calendário descontado é só o dia da semana e o trimestre; feriados, férias e temperatura não entram,
+e podem criar associações entre circuitos. (v) A dependência serial dos consumos é forte em parte das variáveis; o
+bootstrap por blocos a respeita, mas a teoria do estimador supõe mistura rápida, que foi verificada só
+marginalmente. (vi) O teste de mudança entre anos condiciona nos vizinhos do grafo estimado com a série inteira;
+uma aresta que existe só em alguns anos pode ficar de fora, e uma mudança de marginais pode parecer mudança de
+interação \citep{tangara_artigo}.
+
+\section*{Disponibilidade dos dados e do código}
+\sloppy
+Os dados são do repositório da UCI \citep{hebrail2012}, de acesso público; \texttt{download\_data.py} baixa o arquivo
+(ou aceita o arquivo colocado à mão em \texttt{applications/uci\_household/\allowbreak data/\allowbreak raw/}). O script
+\texttt{applications/\allowbreak uci\_household/\allowbreak analyze.py} reproduz todos os números, tabelas e figuras; com a opção
+\texttt{--report}, grava os arquivos que este artigo lê.
+
+\bibliography{referencias}
+\end{document}

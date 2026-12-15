@@ -14,7 +14,9 @@ pip install -e ".[all]"
 python applications/uci_household/analyze.py
 ```
 
-O arquivo bruto é baixado na primeira execução. Os dados baixados e os resultados ficam nesta pasta e
+Para gerar também os números, tabelas e figuras do artigo (`docs/report/v06/energia.tex`), acrescente `--report` e compile com `bash docs/report/v06/build_pdfs.sh energia`.
+
+O arquivo bruto é baixado na primeira execução; se o download estiver bloqueado, coloque `household_power_consumption.txt` (ou o `.zip` original) em `data/raw/`. Os dados baixados e os resultados ficam nesta pasta e
 não fazem parte do histórico Git.
 
 Fonte: Hebrail, G. & Berard, A. (2006), *Individual Household Electric Power Consumption*, UCI Machine
