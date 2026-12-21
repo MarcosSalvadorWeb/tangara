@@ -19,7 +19,8 @@
 **TANGARA** é um pacote Python para estimar redes de dependência entre variáveis, verificar a
 estabilidade das estimativas, detectar mudanças ao longo do tempo e construir redes de semelhança
 entre indivíduos a partir de suas características. O projeto combina desenvolvimento metodológico,
-software aberto, documentação e estudos com dados de aves, câmbio, energia e comunidades da Califórnia.
+software aberto, documentação e estudos com dados de aves, câmbio, energia, comunidades da Califórnia e
+EEG no Jogo do Goleiro (a Iniciação Científica que deu origem ao pacote).
 
 O nome vem do gênero *Tangara*, que inclui a saíra-sete-cores. A paleta padrão dos gráficos é inspirada
 nas cores das aves brasileiras.
@@ -113,7 +114,8 @@ Para detalhes de execução, fontes dos dados e dependências de cada análise, 
 
 **TANGARA** is a Python package for estimating Markov random field graphs from discrete data and time
 series. It supports graph estimation, temporal diagnostics, stability assessment, change detection,
-community analysis, and similarity graphs between units. This repository brings together the software,
+community analysis, and similarity graphs between units. Applications include bird traits, currencies, household electricity, California
+communities and EEG recordings from the Goalkeeper Game, the undergraduate research project the package grew out of. This repository brings together the software,
 method documentation, reproducible applications, and research manuscripts developed with the project.
 
 Start with the [online documentation](https://marcossalvadorweb.github.io/tangara/), the
