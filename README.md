@@ -73,6 +73,7 @@ e objetivos de cada análise.
 | Comunidades da Califórnia | Áreas censitárias com perfis socioeconômicos semelhantes também ficam próximas? Análise de 20.323 áreas com dados do censo de 1990. | [Script](applications/california_communities.py) · [Artigo](docs/report/v06/tangara_v0.6.2_comunidades.pdf) |
 | Consumo doméstico de energia | Quais circuitos de uma casa se associam diretamente, descontados o dia da semana e a estação, e isso mudou entre anos? | [Análise reproduzível](applications/uci_household/analyze.py) · [Artigo](docs/report/v06/tangara_v0.6.2_energia.pdf) · [Instruções e dados](applications/uci_household/README.md) |
 | Câmbio | Quais moedas se movem juntas depois de descontado o dólar, e essa estrutura mudou entre 1999 e 2026? | [Script](applications/fx_currencies.py) · [Artigo](docs/report/v06/tangara_v0.6.2_cambio.pdf) |
+| Jogo do Goleiro (EEG) | Vizinhanças de 32 canais de EEG nas escolhas de 19 pessoas: o que se reproduz, o que a revisão corrige e o que o comportamento revela. Reanálise da IC FAPESP 2025/06138-1. | [Análise](applications/goalkeeper_eeg/) · [Artigo](docs/report/v06/tangara_v0.6.2_goleiro.pdf) |
 
 ## Artigos e relatórios
 
@@ -84,6 +85,7 @@ organizados em [`docs/report/v06/`](docs/report/v06/) e os manuscritos e materia
 - [Comunidades com perfis socioeconômicos parecidos ficam perto umas das outras?](docs/report/v06/tangara_v0.6.2_comunidades.pdf) — rede de semelhança entre áreas censitárias da Califórnia.
 - [Quais moedas se movem juntas?](docs/report/v06/tangara_v0.6.2_cambio.pdf) — grafo de dependência condicional entre 16 moedas, 1999–2026, e sua mudança ao longo do tempo.
 - [Cozinha, lavanderia e aquecimento](docs/report/v06/tangara_v0.6.2_energia.pdf) — consumo de eletricidade de uma residência (UCI): o calendário explica cinco de oito associações aparentes.
+- [Campos Markovianos e o Jogo do Goleiro](docs/report/v06/tangara_v0.6.2_goleiro.pdf) — revisão e reanálise da Iniciação Científica (EEG e escolhas): reprodução, vazamento temporal nos dados, comunidades e grafo do comportamento.
 - [TANGARA: pacote, implementação e métodos](docs/report/v06/tangara_v0.6.2_artigo.pdf) — relatório técnico do pacote, com o resumo das aplicações.
 - [Eficácia, convergência e revisão independente](docs/report/v06/tangara_v0.6.2_eficacia.pdf) — estudos de simulação e avaliação metodológica.
 - [Manual de métodos](docs/report/v06/tangara_v0.6.2_manual_de_metodos.pdf) — descrição dos métodos, aproximações e fundamentos.

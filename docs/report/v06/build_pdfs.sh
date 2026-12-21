@@ -7,8 +7,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 VERSION=$(python3 -c "import re;print(re.search(r'version\s*=\s*\"([^\"]+)\"',open('../../../pyproject.toml').read()).group(1))")
 declare -A NAME=([manual]=manual_de_metodos [artigo]=artigo [eficacia]=eficacia [aves]=aves
-                 [comunidades]=comunidades [cambio]=cambio [energia]=energia)
-DOCS=("${@:-manual artigo eficacia aves comunidades cambio energia}")
+                 [comunidades]=comunidades [cambio]=cambio [energia]=energia [goleiro]=goleiro)
+DOCS=("${@:-manual artigo eficacia aves comunidades cambio energia goleiro}")
 for doc in ${DOCS[@]}; do
   [ -f "$doc.tex" ] || { echo "--  $doc.tex não existe"; continue; }
   latexmk -xelatex -interaction=nonstopmode -halt-on-error -silent "$doc.tex" >/dev/null

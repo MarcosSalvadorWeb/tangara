@@ -53,6 +53,9 @@
 \fancyhead[R]{\small\sffamily\color{mrfgray}\mrfshorttitle}
 \fancyfoot[C]{\small\sffamily\thepage}
 \newcommand{\mrfshorttitle}{tangara}
+\newcommand{\mrfversao}{Versão 0.6.2}
+\newcommand{\mrfautor}{Marcos Salvador}
+\newcommand{\mrfequipe}{Iniciação Científica FAPESP, processo 2025/06138-1\quad·\quad Orientadora: Profa.\ Florencia Leonardi}
 \RequirePackage[most]{tcolorbox}
 \tcbset{mrfbox/.style={enhanced,breakable,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
   fonttitle=\sffamily\bfseries\small,coltitle=black,attach title to upper={\ }, before skip=8pt, after skip=8pt}}
@@ -101,13 +104,13 @@
   \thispagestyle{empty}%
   \noindent\begin{tcolorbox}[enhanced,colback=deepteal,colframe=deepteal,arc=0pt,boxrule=0pt,
     left=2.7cm,right=2.7cm,top=1.5cm,bottom=1.1cm,width=\paperwidth,before skip=0pt,after skip=0pt]
-  {\sffamily\small\color{ivory}\MakeUppercase{#1}\hfill Versão 0.6.2\quad\today}\par\vspace{1.2cm}
+  {\sffamily\small\color{ivory}\MakeUppercase{#1}\hfill \mrfversao\quad\today}\par\vspace{1.2cm}
   {\raggedright\sffamily\bfseries\fontsize{23}{28}\selectfont\color{ivory} #2\par}\vspace{0.35cm}
   {\raggedright\sffamily\large\color{ivory} #3\par}\vspace{0.6cm}
   {\color{ochre}\rule{5cm}{2pt}}\par\vspace{0.4cm}
-  {\large\sffamily\color{ivory} Marcos Salvador\par}
+  {\large\sffamily\color{ivory} \mrfautor\par}
   {\small\sffamily\color{ivory!85} Instituto de Matemática e Estatística, Universidade de São Paulo\\
-   Iniciação Científica FAPESP, processo 2025/06138-1\quad·\quad Orientadora: Profa.\ Florencia Leonardi\par}
+   \mrfequipe\par}
   \end{tcolorbox}\par\vspace{0.9cm}}
 \newenvironment{coverbody}{\noindent\hspace*{2.7cm}\begin{minipage}[t]{\dimexpr\paperwidth-5.4cm\relax}}{\end{minipage}}
 \newcommand{\mrfendcover}{\restoregeometry}
