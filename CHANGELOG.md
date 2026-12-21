@@ -1,5 +1,18 @@
 # Changelog
 
+## Não lançado
+
+Aplicações e documentação
+- Nova aplicação `applications/goalkeeper_eeg/`: revisão e reanálise completa da Iniciação Científica (EEG e escolhas
+  no Jogo do Goleiro), na estrutura de pastas do repositório original; artigo `tangara_v0.6.2_goleiro.pdf`. Reproduz
+  as 57 vizinhanças da IC e acrescenta grafos entre eletrodos com testes honestos, comunidades, grafo entre
+  voluntários, ajuste pelo contexto, grafo do comportamento, outros estimadores e a revisão temporal dos estados do
+  EEG (informação do feedback, posterior à decisão).
+- `mrfstyle.sty`: versão, autor e equipe da capa configuráveis (`\mrfversao`, `\mrfautor`, `\mrfequipe`), com os
+  valores anteriores como padrão.
+- Bibliografia: Leonardi & Severino passa a citar a versão publicada (*Stochastic Processes and their Applications*
+  180, 2025) em vez do preprint.
+
 ## 0.6.2
 
 Correções

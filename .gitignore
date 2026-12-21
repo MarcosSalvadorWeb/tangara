@@ -38,6 +38,10 @@ docs/report/v0*/aves.pdf
 docs/report/v0*/cambio.pdf
 docs/report/v0*/comunidades.pdf
 docs/report/v0*/eficacia.pdf
+docs/report/v0*/goleiro.pdf
 docs/report/v0*/energia.pdf
 docs/report/v0*/manual.pdf
 docs/report/figs/
+# Jogo do Goleiro: dados de participantes e saídas por voluntário nunca vão para o Git
+applications/goalkeeper_eeg/data/
+applications/goalkeeper_eeg/output/

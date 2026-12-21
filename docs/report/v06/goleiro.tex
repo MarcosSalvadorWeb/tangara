@@ -1,0 +1,1029 @@
+\documentclass[11pt]{article}
+\usepackage{mrfstyle}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\renewcommand{\mrfshorttitle}{Campos Markovianos e o Jogo do Goleiro}
+\renewcommand{\mrfversao}{Versão 1.0 · tangara 0.6.2}
+\renewcommand{\mrfautor}{Marcos de Oliveira Salvador Junior}
+\renewcommand{\mrfequipe}{Iniciação Científica FAPESP, processo 2025/06138-1\quad·\quad Orientadora: Profa.\ Florencia
+Graciela Leonardi\quad·\quad Coorientador: Paulo Roberto Cabral Passos}
+\input{gen/goleiro/numeros.tex}
+\newcommand{\IC}{IC}
+\newcommand{\ncode}[1]{{\fontsize{5.2}{6.2}\selectfont\texttt{#1}}}
+\newcommand{\geninput}[1]{\InputIfFileExists{gen/goleiro/#1.tex}{}{\textbf{[tabela em processamento]}}}
+\begin{document}
+\begin{titlepage}
+\mrfcover{Relatório científico}{Campos Markovianos em grafos com evolução temporal e aplicações à neurociência}{Revisão e reanálise com o pacote \pkg{tangara}: vizinhanças, comunidades, comportamento e limitações}
+\begin{coverbody}
+\begin{tcolorbox}[enhanced,colback=boxblue,colframe=mrfblue,boxrule=0.6pt,arc=2pt,left=10pt,right=10pt,top=6pt,bottom=6pt,fontupper=\small]
+\textbf{\sffamily Resumo.} Refazemos com o pacote \pkg{tangara} toda a análise da Iniciação Científica que estimou
+vizinhanças de Campos Aleatórios de Markov entre 32 canais de EEG e as escolhas no Jogo do Goleiro, revisamos cada
+etapa e usamos o pacote para ir além dela. Com \NVol{} voluntários e o protocolo original, as \NCasos{} vizinhanças
+coincidem com as da IC em \PctIguais{} dos casos e todas as tabelas são reproduzidas ($k$ médio de \KDir{} a \KEsq{}
+eletrodos; AUC do OvR de \OvrAUC{}). A revisão encontrou um problema de construção: os estados binários do EEG
+carregam informação do feedback, posterior à decisão --- o estado do ensaio $t$ se associa ao chute sorteado desse
+ensaio, que a pessoa ainda não viu, em \VazAtual{} dos testes (5\% esperados; controle negativo, \VazSeg{}). Ela
+também mostrou que a associação topográfica da IC dependia do descarte das seleções únicas ($p=\TopoPerm$ com o teste
+correto), que a validação honesta favorece $k=1$ e que as vizinhanças são instáveis. O pacote acrescenta grafos entre
+os eletrodos, confirmados fora da amostra em \HonConf{} das arestas e organizados em \ConsNCom{} comunidades de consenso
+moldadas pela proximidade física; um grafo entre voluntários; vizinhanças multiclasse diretas, melhores que a união
+das binárias; e um grafo do comportamento, que mostra que as pessoas usam contextos mais longos que o necessário e
+fazem \emph{probability matching} ($P=\BehPdois$ contra 0,7). Os chutes anteriores preveem a escolha com AUC de
+\CtxAUC{}, sem ganho preditivo com o EEG.
+\medskip
+\textbf{\sffamily Palavras-chave:} eletroencefalografia; campos aleatórios de Markov; seleção de vizinhanças;
+comunidades; reprodutibilidade; Jogo do Goleiro.
+\end{tcolorbox}
+\end{coverbody}
+\vfill
+\begin{coverbody}
+{\small\color{mrfgray} Projeto FAPESP 2025/06138-1 (vigência 01/06/2025 a 30/05/2026). Software: \pkg{tangara} 0.6.2
+\citep{tangara_artigo}. Código: \texttt{applications/goalkeeper\_eeg/} (\texttt{run\_all.py}); todos os números do texto
+são gerados por \texttt{goleiro/reporting/numeros.py}.\par}
+\end{coverbody}
+\mrfendcover
+\end{titlepage}
+
+\section*{Informações gerais do projeto}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Título & Campos Markovianos em grafos com evolução temporal e aplicações à neurociência \\
+Pesquisador responsável & Marcos de Oliveira Salvador Junior \\
+Instituição sede & Instituto de Matemática, Estatística e Ciência da Computação, Universidade de São Paulo \\
+Equipe & Bolsista: Marcos de Oliveira Salvador Junior; orientadora: Florência Graciela Leonardi; coorientador:
+Paulo Roberto Cabral Passos \\
+Processo & FAPESP 2025/06138-1 \\
+Vigência & 01/junho/2025 a 30/maio/2026 \\
+Esta versão & revisão e reanálise integral com o pacote \pkg{tangara}, v1.0 (dezembro de 2026) \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Abstract}
+{\small We redo, review and extend with the \pkg{tangara} package the analysis of an undergraduate research project
+that estimated Markov random field neighbourhoods linking 32 EEG channels to choices in the Goalkeeper Game. The
+package reproduces every neighbourhood and summary table. The review found that the binary EEG states carry
+post-decision feedback information (they predict the random, not-yet-seen kick of the same trial), that the
+topographic association depended on discarding singleton selections, and that honest validation favours single-electrode
+neighbourhoods. New analyses add out-of-sample-validated electrode graphs with consensus communities shaped by physical
+proximity, a graph between participants, direct multiclass neighbourhoods and a behavioural graph showing longer-than-needed
+contexts and probability matching. The previous kicks predict the choice far better than the EEG, which adds no
+out-of-sample gain. \textbf{Keywords:} EEG;
+Markov random fields; neighbourhood selection; communities; reproducibility.\par}
+
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+\newpage
+
+% =============================================================================================
+\section{Resumo do projeto proposto}\label{sec:proposto}
+
+Modelos gráficos probabilísticos representam dependências condicionais entre variáveis aleatórias por meio de um grafo
+\citep{lauritzen1996,koller2009}. Nos grafos não direcionados, os Campos Aleatórios de Markov (MRF), uma aresta entre
+duas variáveis indica que elas continuam dependentes depois de conhecidas todas as outras; a vizinhança de um vértice é
+o menor conjunto que o torna condicionalmente independente do resto. Essa propriedade local torna os MRFs adequados a
+sistemas com estrutura espacial ou espaço-temporal, em que interações locais têm papel central.
+
+O projeto propôs investigar a seleção consistente da estrutura de interação em MRFs sob alta dimensionalidade e
+dependência temporal, com estimadores de pseudo-verossimilhança penalizada \citep{frondana2016,leonardi2023psi,
+leonardi2024partial}, e aplicá-la a registros de eletroencefalografia (EEG) coletados durante o Jogo do Goleiro, no
+âmbito do projeto FAPESP NeuroMat (proc.~13/07699-0) \citep{hernandez2024,cabralpassos2024}.
+
+A análise original (relatório final de julho de 2026) foi feita com um conjunto de scripts escritos para o projeto.
+Depois dela, esse código foi transformado no pacote Python \pkg{tangara} \citep{tangara_artigo}, de uso geral, com
+validação cruzada temporal, testes de arestas, bootstrap em blocos, grafos entre todas as variáveis, comunidades e
+testes de mudança. Este documento refaz a pesquisa inteira com o pacote, com dois objetivos: (i) verificar que a
+ferramenta reproduz os resultados da IC e (ii) usar o que ela oferece para estender a análise e examinar, de forma
+explícita, as fraquezas que limitavam a versão original. A estrutura segue a do relatório final; as seções novas estão
+marcadas como tais.
+
+% =============================================================================================
+\section{Realizações do período}\label{sec:realizacoes}
+
+\subsection{Conceitos básicos e estimação}\label{sec:conceitos}
+
+Considere um grafo $G=(V,E)$ e o campo aleatório $X=\{X_v: v\in V\}$, com cada $X_v$ assumindo valores num alfabeto
+finito $A$. A propriedade markoviana local diz que
+\[
+X_v \perp\!\!\!\perp X_{V\setminus(\mathrm{ne}(v)\cup\{v\})} \mid X_{\mathrm{ne}(v)},
+\qquad (v,w)\in E \iff w\in\mathrm{ne}(v),
+\]
+de modo que estimar o grafo equivale a estimar, para cada vértice, a sua vizinhança mínima.
+
+\paragraph{Seleção de uma vizinhança.} Para uma variável-alvo $Y$ (aqui, uma direção de escolha) e candidatos
+$X_1,\dots,X_p$ (os eletrodos), a vizinhança é estimada pela verossimilhança condicional penalizada
+\begin{equation}\label{eq:vizinhanca}
+\Nhat(Y)=\argmax_{W\subseteq\{1,\dots,p\}}\Bigl\{\log \hat L(Y\mid X_W) - c_0\,|A|^{|W|}\log n\Bigr\},
+\end{equation}
+em que $\hat L$ é a verossimilhança do modelo empírico $\hat p(y\mid x_W)$ (frequências com suavização de Laplace) e
+$c_0>0$ controla a penalidade sobre o número de configurações $|A|^{|W|}$. Com alvo e eletrodos binários, a
+penalidade é $c_0\,2^k\log n$, com $k=|W|$. O estimador é consistente sob condições gerais \citep{frondana2016,
+leonardi2024partial}.
+
+\paragraph{Estimação do grafo inteiro.} A IC estimava apenas a vizinhança do alvo. O \pkg{tangara} também estima o
+grafo entre todas as variáveis pelo estimador global de \citet{leonardi2023psi},
+\[
+\Ghat=\argmax_G\Bigl\{\sum_{v}\sum_{i}\log\hat p\bigl(x^v_i\mid x^{\mathrm{ne}_G(v)}_i\bigr)-c\log n\sum_v|A|^{|\mathrm{ne}_G(v)|}\Bigr\},
+\]
+que soma as pseudo-verossimilhanças de todos os nós e impõe uma única estrutura simétrica. Esse é o objeto usado nas
+análises novas de grafos e comunidades (Seção~\ref{sec:res-grafos}).
+
+\paragraph{Temporalidade e mistura.} Os ensaios formam uma série temporal. A consistência dos estimadores acima vale
+sob dependência fraca ($\psi$-mixing), condição que garante que as correlações temporais decaiam depressa o suficiente
+\citep{leonardi2023psi}. O pacote verifica empiricamente esse decaimento (\code{tg.check\_mixing}) e usa blocos
+contíguos em toda reamostragem, para preservar a dependência de curto alcance (Seção~\ref{sec:res-estab}).
+
+% ---------------------------------------------------------------------------------------------
+\subsection{Materiais e métodos}\label{sec:metodos}
+
+\subsubsection{Descrição dos dados}\label{sec:dados}
+
+Os registros correspondem a 32 eletrodos do sistema 10--20, coletados durante o Jogo do Goleiro: a cada ensaio, a
+pessoa prevê se o próximo pênalti irá para a esquerda (0), o meio (1) ou a direita (2), ao longo de 1500 ensaios
+(Figura~\ref{fig:jogo}). As escolhas do batedor são geradas por uma árvore de contextos: o próximo chute depende do
+último,
+\[
+P(a\mid w)=\begin{array}{c|ccc} & a=0 & a=1 & a=2\\\hline w=0 & 0 & 0{,}3 & 0{,}7\\ w\in\{01,11,21\} & 1 & 0 & 0\\
+w=2 & 0 & 1 & 0\end{array}
+\]
+Assim, depois de um chute no meio o próximo é sempre à esquerda, depois de um chute à direita é sempre no meio, e só
+depois de um chute à esquerda há incerteza. Os participantes acertaram em média \AcertoMedio{} das previsões
+(de \AcertoMin{} a \AcertoMax{}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.55\linewidth]{figs/goleiro/jogo_do_goleiro_original.jpg}
+\caption{Interface do Jogo do Goleiro usada nos materiais da pesquisa. A pessoa prevê a direção do próximo chute; a
+sequência de chutes segue a árvore de contextos descrita no texto.}\label{fig:jogo}
+\end{figure}
+
+As respostas (\code{gk\_ch}) foram binarizadas por direção (\code{bin\_esquerda}, \code{bin\_meio},
+\code{bin\_direita}), e a atividade de cada eletrodo foi representada pela variação da potência na banda alfa
+(8--13~Hz) entre ensaios consecutivos:
+\[
+Z_i=\ind\{\alpha(i)<\alpha(i-1)\},
+\]
+ou seja, $Z_i=1$ indica queda da potência alfa do ensaio $i-1$ para o ensaio $i$. Os arquivos processados
+(\code{volXXgraph\_input.csv}) já contêm os estados $Z$; os sinais contínuos não fazem parte desta reanálise.
+
+\begin{caveat}{Quando é medida a potência alfa}{janela}
+Segundo os metadados de pré-processamento (\code{volXXalpha\_data.csv}), a janela de atividade de cada ensaio termina
+antes da resposta (\code{gx\_trig}), mas a janela de referência é contada a partir do \emph{fim do feedback}
+(\code{d4\_fbend\_trig}), que vem depois da escolha e mostra para onde foi a bola. A revisão
+(Seção~\ref{sec:lim-vazamento}) confirma estatisticamente que $Z_t$ contém informação desse feedback: os estados não são
+puramente pré-decisão. As análises desta seção usam os estados como foram entregues, para replicar a IC, e as
+conclusões devem ser lidas à luz dessa restrição.
+\end{caveat}
+
+\paragraph{Voluntários.} A IC usou 20 voluntários. Nesta reanálise o vol09 foi excluído da análise principal: a taxa
+de acerto dele é de \NoveAcerto{}, muito abaixo do acaso (33\%), e a escolha registrada no ensaio $t$ coincide com o
+chute do ensaio $t-1$ em \NoveCoincide{} dos ensaios. O arquivo de comportamento está, portanto, deslocado em um
+ensaio; realinhado, o acerto passa a \NoveRealinhado{}. A análise principal usa \NVol{} voluntários, e o vol09 entra só
+na análise de sensibilidade (Apêndice~\ref{ap:sens}), que mostra que nenhuma conclusão depende dessa escolha.
+
+\subsubsection{Desenho experimental e espaço de modelos}\label{sec:desenho}
+
+Para cada voluntário e direção, os dados foram divididos em treino (70\% iniciais) e teste (30\% finais), sem
+embaralhar. A vizinhança de \eqref{eq:vizinhanca} é procurada por busca exaustiva entre todos os subconjuntos de
+eletrodos de tamanho $k\le k_{max}$. O pacote guarda o \emph{caminho} das melhores vizinhanças de cada tamanho: para
+$k$ fixo a penalidade é constante, de modo que a melhor vizinhança de cada tamanho não depende de $c_0$, e qualquer
+$c_0$ é aplicado sem reajustar o modelo. Foram calculados os caminhos até $k=6$ no treino de cada caso (o que cobre
+todas as escolhas da IC: $k=7$ nunca foi escolhido com $c_0\ge0{,}1$).
+
+Os hiperparâmetros $c_0\in\{0{,}1;0{,}2;0{,}3;0{,}4;0{,}5\}$ e $k_{max}\in\{1,\dots,5\}$ foram avaliados por validação
+cruzada temporal com 6 partições, intervalo de 40 ensaios entre treino e validação e janela máxima de treino de 450
+ensaios, a mesma configuração da IC. O pacote oferece três critérios, todos usados aqui:
+
+\begin{itemize}
+\item \textbf{critério da IC} (\emph{maxtrain}): a vizinhança é escolhida no treino inteiro e sua verossimilhança é
+avaliada nos folds de validação. Foi o critério da Tabela~A.1 original; como a escolha usa os mesmos dados dos folds, é
+otimista;
+\item \textbf{rotina original} (\emph{legacy}): em cada fold, a estrutura é escolhida por $\mathrm{LL}_{val}-c_0\,\mathrm{pen}$,
+reproduzindo a rotina \code{avaliar\_c0\_validacao\_cruzada} da IC;
+\item \textbf{validação aninhada} (\emph{nested}, padrão do pacote): em cada fold a vizinhança é escolhida só no treino
+do fold, por \eqref{eq:vizinhanca}, e avaliada na validação. É a estimativa honesta do desempenho fora da amostra
+\citep{varma2006,bergmeir2018}.
+\end{itemize}
+
+\begin{how}
+\begin{Verbatim}[fontsize=\scriptsize]
+import tangara as tg
+Xtr, Xte, ytr, yte = tg.temporal_train_test_split(X, y, train_size=0.7)
+cv = tg.TemporalSplit(n_splits=6, gap=40, max_train_size=450, adapt=False)
+espaco = tg.SearchSpace(c0=[.1, .2, .3, .4, .5], k_max=[1, 2, 3, 4, 5])
+busca = tg.MRFSearchCV(tg.MRFNeighborhoodSelector(k_min=1), space=espaco, cv=cv,
+                       strategy="nested")       # ou "legacy" (rotina da IC)
+busca.fit(Xtr, ytr).cv_results_         # uma linha por (c0, k_max), todas as métricas
+sel = tg.MRFNeighborhoodSelector(c0=0.3, k_max=3).fit(Xtr, ytr)
+sel.neighbors_names_                    # vizinhança escolhida
+sel.path_summary([.1, .2, .3, .4, .5])  # escolha para cada c0, sem reajuste
+\end{Verbatim}
+\end{how}
+
+\subsubsection{Protocolo de avaliação e métricas de suficiência}\label{sec:protocolo}
+
+A suficiência de uma vizinhança verifica empiricamente a propriedade markoviana local: condicionar só em
+$\Nhat(v)$ deve dar desempenho semelhante a condicionar em todos os eletrodos,
+$\hat P(X_v\mid X_{V\setminus\{v\}})\approx\hat P(X_v\mid X_{\Nhat(v)})$. Como na IC, o modelo reduzido (vizinhos) e o
+completo (32 eletrodos) são regressões logísticas padronizadas ajustadas no treino e comparadas no teste por log-loss,
+acurácia, divergência KL, retenção de log-verossimilhança e três testes sobre as perdas ponto a ponto: Diebold--Mariano
+com variância HAC \citep{diebold1995}, Wilcoxon da probabilidade atribuída à classe observada e razão de
+verossimilhança, os dois últimos com distribuição nula por bootstrap em blocos móveis \citep{kunsch1989}. A equivalência
+entre voluntários foi testada por TOST com margem de $\pm0{,}02$ \citep{schuirmann1987}, como na IC.
+
+\paragraph{Comparações acrescentadas.} A função \code{dg.neighborhood\_sufficiency} do pacote compara também o modelo
+reduzido com o \emph{modelo nulo} (só intercepto, sem EEG) e com 100 \emph{vizinhanças aleatórias} do mesmo tamanho. A
+IC não fazia essas comparações; elas respondem se a vizinhança selecionada carrega informação além da proporção de
+escolhas e além de um conjunto qualquer de eletrodos.
+
+\subsubsection{Predição e ganho informacional}\label{sec:predicao}
+
+As vizinhanças direcionais foram integradas num classificador One-versus-Rest (OvR): para cada direção $j$, uma
+regressão logística binária usa só os eletrodos de $\Nhat(j)$,
+\[
+\hat p_j=P(Y=j\mid X_{\Nhat(j)})=\frac{1}{1+\exp\bigl(-(\beta_{0j}+\sum_{v\in\Nhat(j)}\beta_{vj}X_v)\bigr)},\qquad
+\hat y=\argmax_{j}\hat p_j .
+\]
+O grupo controle permuta os rótulos do teste (1000 permutações), rompendo a associação entre EEG e resposta. As métricas
+seguem as definições da IC: ROC AUC OvR, acurácia balanceada média dos três problemas binários, F1 macro e Brier
+multiclasse normalizado em $[0,1]$.
+
+\subsubsection{Análises novas}\label{sec:metodos-novos}
+
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Grafo entre eletrodos.} Para cada voluntário, \code{tg.fit\_graph} estima o grafo dos 32 eletrodos com $c$
+escolhido por validação cruzada temporal da pseudo-verossimilhança. As comunidades são obtidas por Louvain
+\citep{blondel2008} com as forças das arestas como pesos, testadas contra grafos religados com os mesmos graus
+\citep{guimera2004,maslov2002} e comparadas com as regiões do escalpo pelo índice de Rand ajustado
+\citep[ARI;][]{hubert1985}. O grafo de consenso guarda as arestas presentes em pelo menos metade dos voluntários.
+\item \textbf{Grafo entre voluntários.} Cada voluntário é descrito pelo vetor das 496 arestas possíveis do seu grafo
+(perfil de conectividade) ou pelos 96 indicadores eletrodo$\times$direção das vizinhanças. \code{tg.fit\_unit\_graph}
+liga cada voluntário aos mais parecidos (vizinhos mútuos, distância de Hamming, $k$ escolhido por erro deixa-um-fora);
+homofilia e teste de Mantel \citep{mantel1967} verificam se a semelhança acompanha o desempenho comportamental.
+\item \textbf{Estabilidade e mudança.} \code{dg.bootstrap\_stability} reestima cada vizinhança em 100 réplicas de
+bootstrap em blocos móveis; o grafo entre eletrodos é reestimado por subamostragem de blocos; a vizinhança e o grafo são
+comparados entre a primeira e a segunda metade da sessão (\code{result.test\_change}); \code{tg.check\_mixing} mede a
+dependência serial e o decaimento dos coeficientes $\psi$.
+\item \textbf{Testes honestos e convergência.} \code{result.test\_edges(split=True)} reestima o grafo na primeira
+metade da sessão e testa cada aresta na segunda, por permutação condicional em blocos com correção de
+Benjamini--Hochberg; \code{result.convergence\_curve} mede como o grafo se estabiliza com o número de ensaios, e
+\code{tg.analyze\_graph} descreve o grafo de consenso (nós centrais, pontes, motivos). A adjacência física dos eletrodos
+é definida pela triangulação de Delaunay das posições 10--20.
+\item \textbf{Outros estimadores.} Além da busca exaustiva, a vizinhança é estimada com os parâmetros escolhidos pelo
+próprio pacote (validação aninhada, regra de um erro-padrão), com o seletor guloso de influência condicional KL
+\citep{bresler2015} e com recozimento simulado; para a escolha ternária, a vizinhança multiclasse direta (alvo com três
+estados) é comparada com a união das três vizinhanças binárias.
+\item \textbf{Comportamento.} Um MRF só com variáveis da tarefa (escolha, chutes e escolhas em $t-1$ e $t-2$) estima o
+contexto que cada pessoa usa; a estratégia no contexto incerto e a aprendizagem ao longo da sessão são medidas nos
+mesmos dados.
+\item \textbf{Revisão temporal.} Nos ensaios em que o chute é sorteado, \code{tg.test\_interaction} testa a interação
+entre cada eletrodo e o chute atual (ainda não visto), o anterior e o seguinte (controle negativo); ver
+Seção~\ref{sec:lim-vazamento}.
+\item \textbf{Contexto da tarefa.} Os chutes dos ensaios $t-1$ e $t-2$ entram como covariáveis: na predição, nos grafos
+conjuntos (\code{adjust\_for=}) e nos testes de interação eletrodo--direção (\code{tg.test\_interaction}). Por decisão
+de enquadramento, os resultados dessa análise são apresentados na seção de limitações (Seção~\ref{sec:limitacoes}).
+\end{enumerate}
+
+\subsubsection{Pipeline e reprodutibilidade}\label{sec:pipeline}
+
+A Figura~\ref{fig:pipeline} resume o fluxo. O projeto mantém a estrutura de pastas do repositório original
+(\code{data/metrics}, \code{results/Complexity\_Analysis}, \code{Stability\_Tests}, \code{Prediction\_Tests},
+\code{Graphics}) e acrescenta \code{Graph\_Analysis}, \code{Context\_Analysis} e \code{Sensitivity}. Cada etapa é um
+módulo curto que chama o pacote; \code{python run\_all.py} refaz tudo em cerca de uma hora e meia em dois núcleos, e
+todos os números deste texto são macros geradas a partir das tabelas de saída.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=4mm and 5mm, font=\sffamily\scriptsize,
+  caixa/.style={draw=deepteal, fill=ivory, rounded corners=2pt, align=center, minimum height=9mm, text width=26mm},
+  nova/.style={caixa, draw=ochre, fill=boxorange},
+  seta/.style={-{Stealth[length=2mm]}, deepteal, thick}]
+\node[caixa] (dados) {EEG binário (32)\\+ escolhas};
+\node[caixa, right=of dados] (split) {treino/teste 70/30\\\ncode{temporal\_train\_test\_split}};
+\node[caixa, right=of split] (cv) {$c_0\times k_{max}$ por CV\\\ncode{MRFSearchCV}};
+\node[caixa, right=of cv] (viz) {vizinhanças\\\ncode{MRFNeighborhoodSelector}};
+\node[caixa, below=of viz] (suf) {suficiência\\\ncode{neighborhood\_sufficiency}};
+\node[caixa, left=of suf] (topo) {topografia\\$\chi^2$, permutação};
+\node[caixa, left=of topo] (ovr) {OvR multiclasse\\vs.\ acaso};
+\node[nova, below=of suf] (grafo) {grafos e comunidades\\\ncode{fit\_graph}, \ncode{communities}};
+\node[nova, left=of grafo] (vol) {grafo entre voluntários\\\ncode{fit\_unit\_graph}};
+\node[nova, left=of vol] (estab) {estabilidade, mistura\\\ncode{bootstrap\_stability}};
+\node[nova, left=of estab] (ctx) {contexto\\\ncode{adjust\_for}, \ncode{test\_interaction}};
+\draw[seta] (dados) -- (split); \draw[seta] (split) -- (cv); \draw[seta] (cv) -- (viz);
+\draw[seta] (viz) -- (suf); \draw[seta] (suf) -- (topo); \draw[seta] (topo) -- (ovr);
+\draw[seta] (suf) -- (grafo); \draw[seta] (grafo) -- (vol); \draw[seta] (vol) -- (estab); \draw[seta] (estab) -- (ctx);
+\node[nova, below=of ctx] (rev) {revisão temporal\\\ncode{test\_interaction}};
+\node[nova, right=of rev] (comp) {comportamento\\\ncode{fit\_graph} (tarefa)};
+\node[nova, right=of comp] (sel) {outros estimadores\\\ncode{KLGreedySelector}};
+\node[nova, right=of sel] (hon) {arestas honestas\\\ncode{test\_edges(split)}};
+\draw[seta] (ctx) -- (rev); \draw[seta] (rev) -- (comp); \draw[seta] (comp) -- (sel); \draw[seta] (sel) -- (hon);
+\end{tikzpicture}
+\caption{Fluxo da reanálise. Caixas claras: etapas da IC, refeitas com o \pkg{tangara}; caixas em ocre: análises
+novas. Os nomes em fonte monoespaçada são as funções do pacote usadas em cada etapa.}\label{fig:pipeline}
+\end{figure}
+
+% ---------------------------------------------------------------------------------------------
+\subsection{Resultados}\label{sec:resultados}
+
+\subsubsection{Validação cruzada e efeito da regularização}\label{sec:res-reg}
+
+Para quantificar a sensibilidade à regularização, a IC definiu $\Delta LL_{CV}$ como a diferença entre a
+log-verossimilhança de validação de cada configuração e a da melhor configuração para o mesmo voluntário, direção e
+$k_{max}$. Com o critério da IC (Figura~\ref{fig:dll}, esquerda; Tabela~\ref{tab:dll} no apêndice), o pacote reproduz o
+comportamento ``cotovelar'' relatado: $\Delta LL$ cai de $c_0=0{,}1$ para $c_0=0{,}3$ e se estabiliza a partir daí,
+com média de \DLLICTres{} em $c_0=0{,}3$ (0,1499 na IC). Nas linhas $k_{max}=2$, 3 e 4 da tabela, os valores diferem
+dos da IC em no máximo 0,03, diferença compatível com a exclusão do vol09.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/goleiro/DeltaLLXc.pdf}
+\caption{$\Delta LL_{CV}$ por penalidade $c_0$ e cardinalidade máxima $k_{max}$, média de \NCasos{} casos. Esquerda:
+critério da IC (vizinhança escolhida no treino inteiro e avaliada nos folds), que reproduz a Figura~2.1 original.
+Direita: validação aninhada do \pkg{tangara}, em que a vizinhança de cada fold é escolhida só com os dados de treino do
+fold. A linha tracejada marca $c_0=0{,}3$.}\label{fig:dll}
+\end{figure}
+
+A validação aninhada conta outra história (Figura~\ref{fig:dll}, direita). Quando a vizinhança é escolhida sem ver os
+dados de validação, $\Delta LL$ diminui monotonicamente com $c_0$ (\DLLNestUm{} em $c_0=0{,}1$, \DLLNestTres{} em
+$0{,}3$ e \DLLNestCinco{} em $0{,}5$): penalizar mais sempre melhora a predição fora da amostra, e não há cotovelo em
+$c_0=0{,}3$. A Figura~\ref{fig:legacy} mostra o mesmo efeito por outro ângulo. A log-verossimilhança de validação da
+rotina original melhora ou fica estável quando $k_{max}$ cresce, enquanto a da validação aninhada piora; no teste, a AUC
+sobe pouco de $k_{max}=1$ para $2$ (\AUCKUm{} para \AUCKDois{}) e não melhora a partir daí. Se a escolha de $(c_0,k_{max})$ fosse delegada ao pacote, a regra da melhor
+verossimilhança aninhada escolheria $k_{max}=1$ em \AutoKUm{} dos casos.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/goleiro/legacy_vs_nested.pdf}
+\caption{Esquerda: log-verossimilhança média de validação (por observação) em $c_0=0{,}3$, rotina da IC contra
+validação aninhada, com erro-padrão entre casos. Direita: AUC média no conjunto de teste para a vizinhança escolhida no
+treino inteiro com $c_0=0{,}3$.}\label{fig:legacy}
+\end{figure}
+
+A escolha de $c_0=0{,}3$ continua defensável como compromisso entre parcimônia e interpretabilidade, e é mantida nas
+etapas seguintes para que a reanálise seja comparável à IC. A diferença entre os painéis, no entanto, mostra que o
+``cotovelo'' era em parte um efeito do critério otimista; com validação honesta, os dados favorecem as vizinhanças mais
+simples possíveis.
+
+\subsubsection{Cardinalidade máxima e estabilidade amostral}\label{sec:res-card}
+
+A Tabela~\ref{tab:k} reproduz a distribuição da cardinalidade escolhida por penalidade (entre parênteses, os valores
+da IC). Com $c_0=0{,}3$, \KUmTres{} das seleções tiveram $k=1$, \KDoisTres{} tiveram $k=2$ e \KTresTres{} tiveram
+$k=3$; nenhuma passou de três vizinhos. Para $c_0\ge0{,}3$ os valores coincidem com os da IC dentro de 1,5 ponto percentual;
+nas colunas $c_0=0{,}1$ e $0{,}2$, em que vizinhanças maiores são escolhidas, as diferenças decorrem sobretudo da
+grade (aqui $k_{max}=1,\dots,6$; na IC, até 8). A fixação de $k_{max}=3$ nas etapas seguintes contempla, portanto, todas as estruturas escolhidas em
+$c_0=0{,}3$ e mantém um número grande de observações por configuração ($2^3=8$ células para cerca de 1050 ensaios de
+treino).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Distribuição percentual da cardinalidade $k$ escolhida por penalidade $c_0$ (\NCasos{} casos $\times$
+$k_{max}=1,\dots,6$). Entre parênteses, a Tabela~2.1 da IC (60 casos $\times$ $k_{max}=1,\dots,8$).}\label{tab:k}
+\geninput{tab_k}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/goleiro/K_escolhido.pdf}
+\caption{Cardinalidade escolhida por penalidade. Esquerda: sobre toda a grade de $k_{max}$ (Tabela~\ref{tab:k}).
+Direita: sem teto efetivo, isto é, o $k$ que o critério \eqref{eq:vizinhanca} escolhe livremente.}\label{fig:k}
+\end{figure}
+
+\subsubsection{Vizinhanças estimadas e validação estrutural}\label{sec:res-viz}
+
+Com $c_0=0{,}3$ e $k_{max}=3$, as \NCasos{} vizinhanças estimadas pelo pacote são idênticas às da IC em \PctIguais{}
+dos \NComparados{} casos comparáveis. O número médio de vizinhos foi \KDir{} (Direita), \KEsq{} (Esquerda) e \KMeio{}
+(Meio), reduções de \RedDir{}, \RedEsq{} e \RedMeio{} em relação aos 32 eletrodos.
+
+A Tabela~\ref{tab:suf} repete a síntese inferencial da IC (Tabela~A.3 original) e acrescenta as comparações novas. Os
+números da IC se reproduzem: o modelo reduzido tem log-loss ligeiramente menor que o completo nas três direções, vence em
+acurácia em cerca de 60\% dos casos, e os testes de Diebold--Mariano e de razão de verossimilhança não rejeitam a
+equivalência em \BinDMAprov{} dos casos, em média.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Síntese inferencial do modelo de cada direção (\NVol{} voluntários por direção). As quatro últimas linhas
+são comparações que a IC não fazia: com o modelo nulo (sem EEG) e com 100 vizinhanças aleatórias do mesmo
+tamanho.}\label{tab:suf}
+\geninput{tab_suf}
+\end{table}
+
+As comparações novas qualificam esse resultado. O modelo completo, com 32 eletrodos, é \emph{pior que o modelo nulo}
+em \BinCompPiorNulo{} dos casos; vencer o modelo completo é, portanto, uma referência fraca, porque ele superajusta. O
+modelo reduzido supera o nulo em média, mas é pior que ele em \BinPiorNulo{} dos casos, e \BinAleat{} das vizinhanças
+sorteadas ao acaso o superam (Figura~\ref{fig:suf}). A distribuição é bimodal: em \AleatBaixo{} dos \NCasos{} casos a
+vizinhança selecionada supera mais de 80\% das aleatórias, mas em \AleatAlto{} casos é superada por mais de 80\% delas,
+isto é, fica pior que quase qualquer conjunto de eletrodos do mesmo tamanho. A seleção funciona para parte dos
+voluntários e direções e falha para outra parte, o que é coerente com a instabilidade descrita na
+Seção~\ref{sec:res-estab}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/goleiro/suficiencia_nulo_aleatorio.pdf}
+\caption{Esquerda: log-loss de teste dos modelos completo e reduzido menos o log-loss do modelo nulo; valores acima de
+zero indicam modelo pior que prever a proporção de escolhas. Direita: porcentagem das 100 vizinhanças aleatórias de
+mesmo tamanho que tiveram log-loss menor que a vizinhança selecionada.}\label{fig:suf}
+\end{figure}
+
+\subsubsection{Interpretação do mapeamento}\label{sec:res-topo}
+
+A Figura~\ref{fig:topo} mostra a frequência com que cada eletrodo foi selecionado em cada direção. Há diferenças
+visuais: as seleções da Esquerda concentram-se em eletrodos parieto-occipitais, as do Meio em P7, P3 e T8 e as da
+Direita em F3, F7, FT10 e CP6.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/goleiro/Topoplot_Final.pdf}
+\caption{Distribuição topográfica da frequência de seleção dos eletrodos por direção ($c_0=0{,}3$, $k_{max}=3$,
+\NVol{} voluntários). Em negrito, o único eletrodo com resíduo ajustado $|z|>1{,}96$ na tabela completa.}\label{fig:topo}
+\end{figure}
+
+\paragraph{Reprodução do teste da IC.} O relatório original concluiu que a composição dos eletrodos depende da direção
+($p<0{,}001$, ``$\omega=0{,}6873$'') e identificou ``polos de atração'' pelos resíduos ajustados. O pacote permitiu
+reconstruir exatamente esse resultado: ele é obtido quando as células da tabela eletrodo$\times$direção com menos de
+duas seleções são zeradas antes do qui-quadrado, e o tamanho de efeito reportado como $\omega$ é o V de Cramér dessa
+tabela. Com os 20 voluntários originais, esse procedimento dá $V=\SensVinteICV$ e $p=\SensVinteICp$, e os resíduos
+coincidem com os do relatório (F3 = 2,53; T8 = 2,98; F8 = 2,42; CP2 e P8 = 2,12; FC1, FT9, CP5 e Cz = 2,05). Com os
+\NVol{} voluntários da análise principal, o mesmo procedimento dá $\chi^2=\TopoICChi$ e $p=\TopoICp$, depois de descartar
+\TopoICDesc{} das \TopoN{} seleções.
+
+\begin{caveat}{O teste topográfico não se sustenta}{topo}
+Zerar as seleções únicas remove justamente os casos espalhados de modo uniforme entre as direções e concentra a tabela
+nas células com repetição, o que fabrica associação. Na tabela completa ($n=\TopoN$ seleções), o qui-quadrado dá
+$\chi^2=\TopoChi$ com \TopoGl{} graus de liberdade e $p=\TopoP$; além disso, \TopoEsp{} das contagens esperadas são menores
+que 5, o que invalida a aproximação. O teste por permutação que troca os rótulos das três direções \emph{dentro} de cada
+voluntário, e por isso respeita a unidade experimental e a complementaridade dos três alvos, dá $p=\TopoPerm$ por
+eletrodo e $p=\TopoRegPerm$ por região. Só F3 na Direita mantém resíduo acima de 1,96 ($z=\ZFtres$), um resultado
+esperado ao acaso entre 96 células. Não há evidência de que a composição das vizinhanças dependa da direção.
+\end{caveat}
+
+As comparações par a par entre regiões (Apêndice~\ref{ap:testes}) seguem o mesmo padrão: nenhuma permanece
+significativa depois da correção de Bonferroni. Os valores-$p$ par a par da IC (até 0,0006) não se reproduzem com nenhum
+dos dois procedimentos.
+
+\subsubsection{Classificação multiclasse}\label{sec:res-ovr}
+
+A Tabela~\ref{tab:ovr} reproduz a comparação entre o OvR e o acaso. A AUC média, \OvrAUC{} $\pm$ \OvrAUCdp{}, coincide
+com a da IC (0,5656 $\pm$ 0,0505), e todas as métricas superam o grupo controle no teste de Wilcoxon pareado. O ganho é
+consistente, mas pequeno, e heterogêneo entre voluntários (Figura~\ref{fig:ovr}).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Desempenho do OvR e do grupo controle por permutação (\NVol{} voluntários, teste de Wilcoxon pareado; para o
+Brier, hipótese unilateral de que o OvR erra menos). Na última coluna, a média da IC com 20 voluntários.}\label{tab:ovr}
+\geninput{tab_ovr}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/goleiro/PrevisaoModelos.pdf}
+\caption{Métricas do OvR (azul) e do grupo controle (cinza) para cada voluntário; as linhas ligam o mesmo
+voluntário.}\label{fig:ovr}
+\end{figure}
+
+No modelo de conjunção, que usa a união das três vizinhanças para prever a escolha ternária, o pacote reproduz os
+indicadores da IC (Tabela~\ref{tab:conj}): em média \ConjK{} eletrodos, redução de \ConjRed{}, retenção de \ConjRet{} da
+log-verossimilhança do modelo completo e equivalência em acurácia pelo TOST ($p=\ConjTostAcc$). Diante do modelo nulo,
+porém, o ganho é pequeno: o log-loss do modelo de conjunção é, em média, \ConjVsNuloAbs{} menor que o do nulo, e o
+modelo é pior que o nulo em \ConjPiorNulo{} dos voluntários.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Modelo multiclasse de conjunção: reanálise com o \pkg{tangara} e valores da Tabela~A.4 da IC.}\label{tab:conj}
+\geninput{tab_conj}
+\end{table}
+
+\subsubsection{Grafo entre eletrodos e comunidades \emph{(novo)}}\label{sec:res-grafos}
+
+A IC estimava apenas as arestas que ligam cada direção aos eletrodos. O estimador global do pacote estima também as
+dependências entre os próprios eletrodos. Os grafos individuais têm em média \GArestas{} arestas (de \GArestasMin{} a
+\GArestasMax{}; grau médio \GGrau{}), com $c$ mediano de \GC{} escolhido por validação cruzada, e são estáveis sob
+reamostragem: o Jaccard médio entre o grafo estimado e os grafos das subamostras é \GJacc{}. Em contraste com as
+vizinhanças da escolha (Seção~\ref{sec:res-estab}), a estrutura entre eletrodos é bem determinada pelos dados.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/goleiro/grafo_consenso_comunidades.pdf}
+\caption{Esquerda: grafo de consenso, com as arestas presentes em pelo menos metade dos voluntários (espessura
+proporcional à frequência) e os nós coloridos pela comunidade de Louvain. Centro: frequência com que dois eletrodos caem
+na mesma comunidade nos grafos individuais. Direita: concordância (ARI) entre as comunidades de cada voluntário e as
+cinco regiões do sistema 10--20.}\label{fig:consenso}
+\end{figure}
+
+O grafo de consenso tem \ConsArestas{} arestas presentes em pelo menos metade dos voluntários; as mais frequentes são
+\ConsTop{}. Ele se divide em \ConsNCom{} comunidades espacialmente contíguas (Figura~\ref{fig:consenso};
+Tabela~\ref{tab:comunidades} no apêndice): uma frontal anterior, uma centro-parietal na linha média, e dois pares
+simétricos, um posterior e um fronto-temporal em cada hemisfério. A partição concorda pouco com as cinco regiões do
+escalpo (ARI = \ConsARIReg{}) e com os hemisférios isolados (ARI = \ConsARIHemi{}), e bem mais com o cruzamento
+hemisfério $\times$ eixo ântero-posterior (ARI = \ConsARIHAP{}; NMI = \ConsNMIHAP{}). Nos grafos individuais há em média
+\GCom{} comunidades (modularidade \GMod{}), mas a modularidade supera a de grafos aleatórios com os mesmos graus em só
+\GComSig{} dos \NVol{} voluntários: individualmente, a partição é ruidosa, e é a coincidência entre voluntários
+(painel central da Figura~\ref{fig:consenso}) que revela a estrutura.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/goleiro/arestas_distancia.pdf}
+\caption{Esquerda: probabilidade de aresta em função da distância entre eletrodos no mapa 10--20 (cinza: voluntários;
+azul: média). Direita: porcentagem dos pares possíveis e das arestas estimadas que ligam eletrodos
+adjacentes.}\label{fig:distancia}
+\end{figure}
+
+A organização espacial tem uma leitura física direta. Pela triangulação de Delaunay das posições dos eletrodos,
+\GVizPct{} das arestas ligam eletrodos adjacentes, contra \GParPct{} dos pares possíveis: a probabilidade de aresta é
+\GPAdj{} entre adjacentes e \GPNaoAdj{} entre não adjacentes, e cai rapidamente com a distância
+(Figura~\ref{fig:distancia}). O grafo de consenso é quase uma malha: tem diâmetro \ConsDiam{} e caminho médio
+\ConsCaminho{}, e os nós mais centrais são eletrodos da linha média e fronto-centrais (FC1, Pz, Fz). Esse é o padrão esperado da condução de volume e da referência média comum, que tornam os
+sinais de eletrodos próximos correlacionados independentemente de qualquer interação funcional \citep{nunez2006}. As
+comunidades descrevem, portanto, a geometria do registro pelo menos tanto quanto a organização do processamento
+cortical; separar as duas coisas exigiria dados em espaço de fontes.
+
+\paragraph{Validação fora da amostra.} Como o mesmo conjunto de dados escolhe e testa as arestas, os valores-$p$ usuais
+seriam otimistas. Com \code{test\_edges(split=True)}, o grafo é estimado na primeira metade da sessão e cada aresta é
+testada na segunda: em média \HonConf{} das arestas se confirmam (mínimo \HonMin{} entre voluntários). A estimação,
+porém, precisa de sessões longas: o Jaccard com o grafo da sessão inteira é só \ConvCentoCinq{} com 150 ensaios,
+\ConvTrezentos{} com 300 e \ConvMil{} com 1050 (Figura~\ref{fig:honestas}); as arestas mais fortes aparecem cedo, e as
+mais fracas só com quase toda a sessão. As dependências entre eletrodos são, portanto, reais e reprodutíveis,
+ainda que sua origem seja sobretudo física.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figs/goleiro/arestas_honestas_convergencia.pdf}
+\caption{Esquerda: Jaccard entre o grafo estimado com os primeiros $m$ ensaios (5 janelas aleatórias por tamanho) e o
+grafo da sessão inteira; cinza, voluntários; azul, média. Direita: porcentagem das arestas estimadas na primeira metade
+da sessão que são confirmadas na segunda (permutação condicional em blocos, BH 5\%).}\label{fig:honestas}
+\end{figure}
+
+\subsubsection{Grafo entre voluntários \emph{(novo)}}\label{sec:res-voluntarios}
+
+O grafo entre voluntários pergunta se pessoas com conectividade parecida também se comportam de modo parecido. Pelo
+perfil de conectividade, \code{tg.fit\_unit\_graph} encontra \UGConCom{} comunidades de voluntários; pelo perfil de
+vizinhanças, \UGVizCom{} (Figura~\ref{fig:voluntarios}); em ambos os casos há poucos grupos grandes e vários voluntários
+quase isolados. Nenhum dos agrupamentos acompanha o desempenho comportamental: para a taxa de acerto, o tempo de resposta
+e a previsibilidade pelo contexto, o menor valor-$p$ entre os testes de homofilia e de Mantel é \UGConMinPComp{} na
+conectividade e \UGVizMinPComp{} nas vizinhanças (Tabelas~\ref{tab:ugcon} e \ref{tab:ugviz} no apêndice). A única
+associação nominal é com a AUC do próprio EEG (Mantel na conectividade, $p=\UGConMantelEEGp$; homofilia nas
+vizinhanças, $p=\UGVizHomEEGp$), que é em parte circular, porque essa AUC é calculada com as mesmas vizinhanças, e
+não sobrevive à correção de Bonferroni para os 16 testes. As duas representações também não concordam entre si (Mantel
+$r=\UGMantelR$, $p=\UGMantelP$): voluntários com grafos parecidos não têm vizinhanças parecidas.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/goleiro/grafo_voluntarios.pdf}
+\caption{Grafos entre voluntários pelos perfis de conectividade (esquerda) e de vizinhanças (direita). Cada voluntário
+liga-se aos mais parecidos (vizinhos mútuos); a cor indica a comunidade e o tamanho, a taxa de acerto.}\label{fig:voluntarios}
+\end{figure}
+
+Com \NVol{} voluntários, esses testes têm pouco poder, e a ausência de associação não prova que ela não exista. O
+resultado sugere, no entanto, que a variabilidade individual da conectividade alfa não se traduz, nesta tarefa, em
+diferenças de desempenho.
+
+\subsubsection{Estabilidade, dependência temporal e mudança na sessão \emph{(novo)}}\label{sec:res-estab}
+
+\paragraph{Dependência temporal.} A binarização por diferença cria uma autocorrelação negativa forte e uniforme: o
+coeficiente de lag~1 dos estados $Z$ é \ACFmedia{} em média (de \ACFmin{} a \ACFmax{} entre eletrodos e voluntários;
+Figura~\ref{fig:estab}, direita). Para uma série de potências independentes, a diferença tem autocorrelação $-1/3$ no
+lag~1 por construção; a dependência observada é, portanto, quase inteiramente artificial. Ela decai em poucos
+ensaios: \code{tg.check\_mixing} classifica \MixCurta{} das \MixTotal{} séries (32 eletrodos $\times$ \NVol{} voluntários)
+como de memória curta, compatíveis com a hipótese de $\psi$-mixing, e \MixLenta{} séries, em \MixLentaVol{} voluntários,
+como de mistura lenta. Os métodos de bloco do pacote usam blocos de cerca de \StabBloco{} ensaios.
+
+\paragraph{Estabilidade das vizinhanças.} Sob 100 réplicas de bootstrap em blocos do treino, a vizinhança selecionada é
+recuperada exatamente, em média, em só \StabRef{} das réplicas (no melhor caso, \StabRefMax{}); em nenhum dos \NCasos{}
+casos ela aparece em metade das réplicas. Mesmo o eletrodo mais estável de cada vizinhança aparece em apenas \StabPrim{}
+das réplicas, e o Jaccard médio entre réplicas é \StabJacc{} (Figura~\ref{fig:estab}). Pequenas perturbações dos dados
+trocam os eletrodos selecionados.
+
+\paragraph{Mudança na sessão.} Estimadas separadamente na primeira e na segunda metade da sessão, as vizinhanças têm
+Jaccard médio de \StabMetades{}, e em \StabMetadesZero{} casos não compartilham nenhum eletrodo. Os grafos entre
+eletrodos, ao contrário, não mudam de forma detectável: o teste de mudança do pacote rejeita a igualdade em
+\GMudSig{} dos \NVol{} voluntários. A instabilidade está, portanto, na ligação entre EEG e escolha, e não na estrutura do
+EEG.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/goleiro/estabilidade_vizinhancas.pdf}
+\caption{Esquerda: porcentagem das réplicas de bootstrap em que a vizinhança inteira e o seu eletrodo mais estável são
+recuperados. Centro: Jaccard entre as vizinhanças estimadas na primeira e na segunda metade da sessão. Direita:
+autocorrelação de lag 1 dos estados binários, média dos voluntários.}\label{fig:estab}
+\end{figure}
+
+\subsubsection{Outros estimadores de vizinhança \emph{(novo)}}\label{sec:res-seletores}
+
+O \pkg{tangara} oferece outros estimadores para a mesma pergunta, o que permite verificar se as conclusões dependem do
+algoritmo. Nos \NCasos{} casos binários (Figura~\ref{fig:seletores}), o recozimento simulado reencontra a vizinhança da
+busca exaustiva (Jaccard médio \SelRecJac{}), de modo que a busca exaustiva da IC é dispensável para $k\le3$. Com os
+parâmetros escolhidos pelo próprio pacote por validação aninhada, as vizinhanças têm \SelAnK{} eletrodo em média. O
+seletor guloso de influência condicional, com limiar qui-quadrado corrigido pela dependência temporal, escolhe \SelGuK{}
+eletrodos e conclui que não há vizinho algum em \SelGuVazia{} dos casos. Os quatro estimadores têm desempenho
+praticamente igual no teste (AUC entre \SelAnAUC{} e \SelGuAUC{}) e são piores que o modelo nulo em cerca de 40\% dos
+casos: a fraqueza do sinal não é um artefato do algoritmo.
+
+Para a escolha ternária, a IC usou a união das três vizinhanças binárias (\MCUnK{} eletrodos em média). A vizinhança
+multiclasse direta do pacote, que trata a escolha como um alvo com três estados e penaliza
+$c_0\,(|A|-1)\,|A|^{k}\log n$, usa \MCDirK{} eletrodos. Com o modelo empírico do MRF, a união das binárias tem log-loss
+\MCUnDLL{} em relação ao nulo e é pior que ele em \MCUnPior{} dos voluntários, porque o número de configurações cresce
+como $2^{4{,}4}$; a vizinhança direta muda o log-loss em \MCDirDLL{} e é pior que o nulo em \MCDirPior{}. A construção
+por união, um passo ad hoc da IC, é substituída com vantagem pelo estimador multiclasse.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/goleiro/seletores_alternativos.pdf}
+\caption{Log-loss de teste menos o log-loss do modelo nulo, por estimador (traço = média; valores abaixo de zero são
+melhores que o nulo). Esquerda: alvos binários (\NCasos{} casos). Direita: escolha ternária (\NVol{} voluntários), união
+das vizinhanças binárias contra a vizinhança multiclasse direta.}\label{fig:seletores}
+\end{figure}
+
+\subsubsection{O que as pessoas aprendem: o grafo do comportamento \emph{(novo)}}\label{sec:res-comportamento}
+
+Os mesmos estimadores se aplicam só às variáveis da tarefa. A regra do batedor depende apenas do último chute, de modo
+que a vizinhança ideal da escolha é \{chute$_{t-1}$\}. A vizinhança estimada pelo pacote inclui o último chute em
+\BehUsaUm{} dos \NVol{} voluntários, mas é exatamente a ideal em só \BehIdeal{}: \BehUsaDois{} pessoas usam também o
+chute ou a escolha de $t-2$, e \BehUsaEsc{} usam as próprias escolhas anteriores (Figura~\ref{fig:comportamento}). As
+pessoas operam com contextos mais longos que o necessário, o que é coerente com a identificação de árvores de contexto
+no Jogo do Goleiro \citep{hernandez2024}.
+
+No único contexto incerto (depois de um chute à esquerda, o próximo vai ao meio com 30\% e à direita com 70\%), a
+probabilidade de escolher a direita é \BehPdois{} em média (de \BehPdoisMin{} a \BehPdoisMax{}). Ela não difere de 0,7
+($p=\BehPvsSete$) e está longe de 1 ($p\BehPvsUm$): em vez de maximizar o acerto, as pessoas fazem \emph{probability
+matching}. Nos contextos determinísticos o acerto é \BehDet{} e cresce da primeira para a segunda metade da sessão
+(\BehDetUm{} para \BehDetDois{}; $p=\BehDetP$), enquanto a estratégia no contexto incerto não muda (\BehPdoisUm{} para
+\BehPdoisDois{}; $p=\BehPdoisP$). A aprendizagem consolida as regras determinísticas, sem levar à maximização no contexto
+aleatório.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/goleiro/comportamento_contexto.pdf}
+\caption{Esquerda: acerto nos contextos determinísticos e probabilidade de escolher a direita depois de um chute à
+esquerda, em blocos de 150 ensaios (média e erro-padrão; pontilhado: 0,7). Centro: variáveis presentes na vizinhança da
+escolha estimada para cada voluntário. Direita: estratégia de cada voluntário.}\label{fig:comportamento}
+\end{figure}
+
+% ---------------------------------------------------------------------------------------------
+\subsection{Limitações e fraquezas da análise original}\label{sec:limitacoes}
+
+A reanálise confirma que os números da IC estão corretos como cálculo: o pacote reproduz as vizinhanças e as tabelas.
+As ferramentas do pacote mostram, porém, que algumas interpretações iam além do que os dados sustentam. Listamos as
+fraquezas em ordem de importância, com o que a ferramenta permite corrigir.
+
+\subsubsection{Informação posterior à decisão nos estados do EEG}\label{sec:lim-vazamento}
+
+O problema mais sério está na construção dos dados, anterior à modelagem. A IC tratou $Z_t$ como um resumo da atividade
+alfa \emph{antes} da escolha. Os metadados indicam, porém, que a potência de cada ensaio é medida em relação a uma
+janela de referência que termina perto do fim do feedback do mesmo ensaio, quando a pessoa já vê para onde foi a bola
+(Seção~\ref{sec:dados}). Se for assim, $Z_t=\ind\{\alpha(t)<\alpha(t-1)\}$ contém o feedback do ensaio $t$, com um
+sinal, e o do ensaio $t-1$, com o sinal oposto.
+
+O Jogo do Goleiro oferece um teste limpo. Depois de um chute à esquerda, o chute seguinte é sorteado, e a pessoa não
+pode conhecê-lo ao responder. Nesses ensaios, \code{tg.test\_interaction} estimou a interação entre cada eletrodo e o
+chute, condicionando na escolha (\VazTestes{} testes eletrodo$\times$voluntário por cenário; Figura~\ref{fig:vazamento}):
+
+\begin{itemize}
+\item com o \textbf{chute atual sorteado}, ainda não visto, \VazAtual{} dos testes têm $p<0{,}05$ (\VazAtualUm{} com
+$p<0{,}01$; binomial $p$ \VazAtualBin{}), e \VazAtualSinal{} das interações significativas têm o mesmo sinal;
+\item com o \textbf{chute anterior sorteado}, \VazAnt{} dos testes são significativos, e \VazAntSinalNeg{} têm o sinal
+\emph{oposto};
+\item com o \textbf{chute seguinte sorteado}, sobre o qual nenhum caminho de informação é possível, \VazSeg{}, o
+esperado ao acaso (binomial $p=\VazSegBin$);
+\item com a \textbf{escolha}, dado o chute atual, \VazEsc{}.
+\end{itemize}
+
+Os sinais opostos para os chutes $t$ e $t-1$ e a ausência de efeito para $t+1$ são a assinatura esperada de uma
+diferença entre duas medidas contaminadas pelo feedback do próprio ensaio. Os eletrodos mais afetados são
+laterais, sobretudo temporo-parietais (\VazTopEletrodos{} dos voluntários), o que pode refletir a resposta ao
+movimento lateral da bola no feedback.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/goleiro/vazamento_temporal.pdf}
+\caption{Esquerda: porcentagem de testes eletrodo$\times$voluntário com $p<0{,}05$ para a interação entre $Z_t$ e o
+chute atual sorteado (não visto no momento da resposta), o chute anterior sorteado, o chute seguinte sorteado (controle
+negativo) e a escolha; as cores indicam o sinal da interação; pontilhado: 5\% esperados ao acaso. Direita: porcentagem
+de voluntários com associação significativa em cada eletrodo, para o chute atual e o anterior.}\label{fig:vazamento}
+\end{figure}
+
+Como o chute coincide com a escolha em cerca de 80\% dos ensaios, parte de qualquer associação entre $Z_t$ e a escolha
+pode ser apenas o feedback visto depois dela. Isso explica por que o EEG ``prevê'' o chute atual tão bem quanto a escolha
+(Seção~\ref{sec:lim-contexto}) e impede interpretar as vizinhanças como informação pré-decisória. Resta um sinal da
+escolha dado o chute (\VazEsc{} dos testes, acima de 5\%), que só uma reconstrução dos estados poderá avaliar. A correção
+exige recalcular a potência alfa com uma referência pré-estímulo (por exemplo, antes de \code{g1\_trig}) e uma janela de
+atividade estritamente anterior à resposta, e refazer a discretização em nível dentro de cada ensaio.
+
+\subsubsection{O contexto da tarefa explica a escolha}\label{sec:lim-contexto}
+
+No Jogo do Goleiro o próximo chute é quase determinado pelo anterior, e as pessoas aprendem essa regra. A IC não incluiu
+o contexto em nenhum modelo, e a referência de desempenho foi o acaso por permutação. Com os chutes de $t-1$ e $t-2$
+como preditores, o OvR atinge AUC média de \CtxAUC{} (mínimo \CtxAUCmin{}), contra \EEGAUC{} das vizinhanças EEG
+(Figura~\ref{fig:contexto}, esquerda). Acrescentar o EEG ao contexto não melhora a predição: a AUC muda em \CtxDelta{}
+($p=\CtxDeltaP$) e o log-loss em \CtxDeltaLL{} ($p=\CtxDeltaLLP$). No treino, a razão de verossimilhança do EEG dado o
+contexto é significativa em \CtxLRSig{} dos \NVol{} voluntários, e em \CtxLRBH{} depois da correção de
+Benjamini--Hochberg: há alguma informação adicional dentro da amostra em parte dos voluntários, mas ela não se converte
+em predição melhor no teste.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/goleiro/contexto_ganho.pdf}
+\caption{Esquerda: AUC de teste do OvR com as vizinhanças EEG da IC, só com o contexto (chutes $t-1$ e $t-2$) e com
+ambos. Centro: grau do nó ``escolha'' nos grafos conjuntos estimados pelo \pkg{tangara} com os 32 eletrodos, sem ajuste,
+com \code{adjust\_for} = contexto e com o contexto como nó. Direita: interação $\lambda$ (log da razão de chances) entre
+cada eletrodo selecionado na IC e a sua direção, sem condicionar e condicionando no contexto; azul: significativa dado o
+contexto; vermelho: significativa só sem ajuste.}\label{fig:contexto}
+\end{figure}
+
+O grafo conjunto dá a mesma resposta sem depender de um classificador. Estimado com os 32 eletrodos e a escolha, o nó
+``escolha'' tem grau médio \GrauSem{}, e fica isolado em \GrauSemZero{} dos \NVol{} voluntários. Com
+\code{adjust\_for} = contexto, o grau médio é \GrauAj{} (\GrauAjZero{} isolados). Quando o contexto entra como nó, a
+escolha se liga aos chutes anteriores em \EscCtxViz{} voluntários e quase nunca a um eletrodo (grau médio \GrauNo{},
+dos quais dois são os chutes). Nos testes de interação do pacote, \IntPctMarg{} dos \IntN{} pares eletrodo--direção selecionados na IC têm
+interação significativa sem ajuste e \IntPctCtx{} depois de condicionar no contexto (mediana de $|\lambda|$:
+\IntLamMarg{} e \IntLamCtx{}).
+
+O mesmo EEG que prevê a escolha prevê o chute anterior (AUC \AUCPrev{}) e o chute atual, que a pessoa ainda não viu
+no momento da resposta (AUC \AUCCur{}), tão bem quanto prevê a escolha (AUC \AUCEsc{}; Figura~\ref{fig:eegctx}). A
+revisão da Seção~\ref{sec:lim-vazamento} explica o porquê: os estados contêm o feedback dos ensaios $t$ e $t-1$. No grafo
+com o contexto como nó, o número de voluntários em que algum eletrodo se liga diretamente aos chutes anteriores é
+\EEGLigCtx{}, o que indica associações fracas e difusas, abaixo do limiar de penalização do estimador global; os testes
+dirigidos de interação, com mais poder, as detectam. A IC interpretou as vizinhanças como relacionadas ao ``processo
+decisório''; essa leitura não se sustenta.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.5\linewidth]{figs/goleiro/eeg_preve_contexto.pdf}
+\caption{AUC de teste de uma regressão logística com os 32 eletrodos para prever o chute anterior, o chute atual (ainda
+não visto) e a escolha.}\label{fig:eegctx}
+\end{figure}
+
+\subsubsection{Referências de comparação fracas}\label{sec:lim-nulo}
+
+A IC comparou o modelo reduzido com o completo e o OvR com o acaso por permutação. O modelo completo superajusta e é pior
+que o nulo em cerca de metade dos casos, e o acaso por permutação ignora tanto a proporção das classes quanto o contexto.
+As comparações com o modelo nulo, com vizinhanças aleatórias (Seção~\ref{sec:res-viz}) e com o contexto
+(Seção~\ref{sec:lim-contexto}) deveriam ser o padrão; no \pkg{tangara} elas vêm prontas em
+\code{neighborhood\_sufficiency(..., n\_random=100)}.
+
+\subsubsection{Teste topográfico}\label{sec:lim-topo}
+
+O resultado topográfico dependia de dois problemas (Seção~\ref{sec:res-topo}): o descarte das seleções únicas antes do
+qui-quadrado e o tratamento das 3$\times$\NVol{} vizinhanças como observações independentes, quando cada voluntário
+contribui com as três direções e os três alvos somam 1 em cada ensaio. O V de Cramér foi reportado como $\omega$. Com a
+tabela completa e a permutação dentro do voluntário, não há associação.
+
+\subsubsection{Critério de regularização otimista}\label{sec:lim-reg}
+
+O critério que sustentou o ``cotovelo'' em $c_0=0{,}3$ escolhe a vizinhança com os mesmos dados usados para avaliá-la.
+A validação aninhada mostra que penalizar mais sempre melhora a predição e que $k=1$ é a escolha ótima na maioria dos
+casos (Seção~\ref{sec:res-reg}).
+
+\subsubsection{Binarização por diferença}\label{sec:lim-bin}
+
+A variável $Z_i=\ind\{\alpha(i)<\alpha(i-1)\}$ descarta a magnitude do sinal e cria autocorrelação negativa artificial
+($\approx-1/3$). Além disso, ela mistura dois ensaios: um eletrodo ``selecionado'' pode refletir o ensaio anterior tanto
+quanto o atual, o que agrava o confundimento com o contexto. Discretizações em nível (tercis da potência dentro do
+voluntário, por exemplo) evitariam os dois problemas.
+
+\subsubsection{Condução de volume e referência}\label{sec:lim-volume}
+
+A maioria das arestas entre eletrodos liga vizinhos imediatos (Seção~\ref{sec:res-grafos}). Leituras de ``conectividade
+funcional'' e ``especialização topográfica'' exigem controlar a mistura espacial dos sinais, por exemplo com o
+laplaciano de superfície ou reconstrução de fontes \citep{nunez2006}.
+
+\subsubsection{Instabilidade, poder e comparações múltiplas}\label{sec:lim-estab}
+
+As vizinhanças são pouco estáveis sob reamostragem e mudam entre as metades da sessão (Seção~\ref{sec:res-estab}), e as
+conclusões da IC se apoiavam em vizinhanças individuais. Com \NVol{} voluntários, 3 direções e 32 eletrodos, muitos
+testes foram feitos sem correção para comparações múltiplas. A análise de grupo deveria apoiar-se em quantidades
+agregadas e estáveis (frequências de bootstrap, comunidades de consenso) e em testes com a unidade experimental correta.
+
+\subsubsection{Integridade dos dados}\label{sec:lim-dados}
+
+O deslocamento de um ensaio no comportamento do vol09 passou despercebido na IC. Uma checagem simples (a taxa de acerto
+de cada voluntário e a coincidência entre escolha e chute com defasagens de $-1$, $0$ e $+1$) deveria fazer parte do
+pré-processamento. A exclusão não muda nenhuma conclusão (Apêndice~\ref{ap:sens}).
+
+% ---------------------------------------------------------------------------------------------
+\subsection{Conclusão}\label{sec:conclusao}
+
+Esta reanálise investigou, com o pacote \pkg{tangara}, a aplicação de Campos Aleatórios de Markov à modelagem de
+dependências espaço-temporais em sinais de EEG do Jogo do Goleiro. Do ponto de vista da ferramenta, o resultado é
+direto: com o mesmo protocolo, o pacote reproduz as \NCasos{} vizinhanças e todas as tabelas da IC, cada etapa que
+antes exigia centenas de linhas de código específico passou a ser uma chamada de função, e as mesmas funções serviram
+para revisar a construção dos dados.
+
+Os resultados estruturais centrais se confirmam. A informação usada pelas vizinhanças concentra-se em poucos eletrodos
+(\KMedio{} em média, redução de cerca de 94\%), e os modelos reduzidos têm desempenho equivalente ao dos modelos
+completos, com retenção de \ConjRet{} da log-verossimilhança no modelo de conjunção. O OvR supera o acaso por permutação
+com margem pequena (AUC \OvrAUC{}). O pacote também acrescentou um retrato que a IC não tinha: grafos estáveis entre os
+32 eletrodos, organizados em \ConsNCom{} comunidades por hemisfério e eixo ântero-posterior, e um grafo entre
+voluntários.
+
+As ferramentas de validação do pacote delimitam o alcance dessas conclusões. A revisão mostrou que os estados do EEG
+contêm informação do feedback, posterior à decisão; a associação topográfica entre direção e eletrodos não sobrevive a
+um teste correto; o ``cotovelo'' da regularização decorre em parte de um critério otimista; as
+vizinhanças são pouco estáveis; a estrutura entre eletrodos é dominada pela proximidade física; e, sobretudo, o
+contexto da tarefa prevê a escolha muito melhor que o EEG, e acrescentar o EEG ao contexto não melhora a predição
+fora da amostra. Com os estados atuais,
+os resultados não sustentam leituras sobre especialização cortical ou sobre o processo decisório. O pacote mostrou, em
+compensação, onde está a informação: no comportamento, que um grafo de poucas variáveis descreve bem (contextos mais
+longos que o necessário, \emph{probability matching} e aprendizagem das regras determinísticas), e na estrutura espacial
+estável do EEG.
+
+Como perspectivas, a análise com o \pkg{tangara} aponta um caminho concreto: recalcular a potência alfa com referência
+pré-estímulo e janela estritamente pré-resposta, estimar vizinhanças condicionais ao contexto (\code{adjust\_for}) e
+multiclasse diretas, discretizar a potência em nível e não em diferença, incorporar outras bandas espectrais e o
+intervalo pré-resposta, trabalhar em espaço de fontes e modelar a variabilidade individual de forma hierárquica. A
+metodologia e o pacote aplicam-se a outros dados sequenciais discretos, como mostram as aplicações do \pkg{tangara} a
+dados ecológicos, econômicos e de consumo de energia \citep{tangara_aves,tangara_cambio,tangara_energia}.
+
+% =============================================================================================
+\section{Descrição e avaliação do apoio institucional recebido no período}
+
+A pesquisa foi realizada no Instituto de Matemática, Estatística e Ciência da Computação da Universidade de São Paulo,
+com o suporte acadêmico e estrutural da instituição e do NUMEC (Núcleo de Apoio à Pesquisa em Modelagem Estocástica e
+Complexidade), e com a infraestrutura física e computacional do CEPiX/NeuroMat. A orientação da Profa.\ Florência
+Leonardi e a coorientação de Paulo Roberto Cabral Passos foram essenciais: as reuniões periódicas permitiram acompanhar
+as atividades e discutir os conceitos teóricos e metodológicos. O apoio financeiro da FAPESP permitiu dedicação
+integral à pesquisa e, depois dela, ao desenvolvimento do pacote \pkg{tangara}. De maneira geral, o apoio institucional
+foi satisfatório e teve papel fundamental na execução do projeto.
+
+\section{Participação em eventos científicos}
+
+Os resultados foram apresentados na primeira fase do 34º Simpósio Internacional de Iniciação Científica e Tecnológica
+da USP (SIICUSP), no IME-USP, em 13 de outubro de 2026, com pôster, resumo e apresentação oral. Resultados parciais
+também foram discutidos em reuniões de orientação e em seminários internos do NUMEC.
+
+% =============================================================================================
+\appendix
+\section{Apêndice de resultados e métodos}\label{ap:metodos}
+
+\subsection{Funções do \pkg{tangara} usadas e correspondência com o código da IC}\label{ap:tangara}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Etapas da análise, código original da IC e função do pacote que a substitui.}\label{tab:correspondencia}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Etapa & IC (\code{src/core}) & \pkg{tangara} \\
+\midrule
+Divisão temporal & \code{separar\_treino\_teste} & \code{tg.temporal\_train\_test\_split} \\
+Validação temporal & \code{construir\_splits\_temporais} & \code{tg.TemporalSplit(6, gap=40,}\allowbreak\code{ max\_train\_size=450)} \\
+Modelo empírico & \code{ModeloMRF} & \code{tg.EmpiricalConditionalModel} \\
+Seleção da vizinhança & \code{SeletorModelos}\allowbreak\code{.selecionar\_melhor\_modelo\_no\_treino} & \code{tg.MRFNeighborhoodSelector(c0, k\_max)} \\
+Grade de $c_0\times k_{max}$ & \code{avaliar\_c0\_validacao\_cruzada}; \code{Complexity.py} & \code{tg.MRFSearchCV} \\
+Avaliação por folds & \code{avaliar\_vizinhanca\_em\_cv} & \code{tg.cross\_validate\_neighborhood} \\
+Suficiência e testes & \code{ESTABILIDADE.py}, \code{Suficiencia.py} & \code{dg.neighborhood\_sufficiency} \\
+Bootstrap em blocos & \code{moving\_block\_bootstrap\_indices} & \code{dg.bootstrap\_stability}, \code{dg.estimate\_block\_size} \\
+Diagnóstico temporal & \code{ACF.py} & \code{tg.analyze\_temporal}, \code{tg.check\_mixing} \\
+\emph{Grafo entre eletrodos} & --- & \code{tg.fit\_graph}, \code{result.bootstrap}, \code{result.test\_change} \\
+\emph{Comunidades} & --- & \code{result.communities()}, \code{.compare}, \code{.test} \\
+\emph{Grafo entre voluntários} & --- & \code{tg.fit\_unit\_graph}, \code{.compare\_groups}, \code{.compare\_distance} \\
+\emph{Contexto} & --- & \code{adjust\_for=}, \code{tg.test\_interaction} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Procedimentos computacionais}\label{ap:procedimentos}
+
+O Algoritmo~1 da IC (busca exaustiva) corresponde ao seletor \code{MRFNeighborhoodSelector} com busca exaustiva, que avalia
+todos os subconjuntos de cada tamanho e guarda o caminho das melhores vizinhanças (\code{path\_}); o Algoritmo~2 (escolha de
+$c_0$ por validação temporal) corresponde a \code{MRFSearchCV} com \code{strategy="legacy"}. A análise completa de um voluntário
+cabe em poucas linhas:
+
+\begin{codebox}
+\begin{Verbatim}[fontsize=\scriptsize]
+import tangara as tg
+from tangara import diagnostics as dg
+
+viz = {}
+for alvo in ("bin_esquerda", "bin_meio", "bin_direita"):
+    y = alvos[alvo]
+    sel = tg.MRFNeighborhoodSelector(c0=0.3, k_max=3).fit(X.iloc[:1050], y[:1050])
+    viz[alvo] = sel.neighbors_names_
+    suf = dg.neighborhood_sufficiency(X, y, viz[alvo], neighborhood_model="logistic",
+                                      n_random=100)
+    est = dg.bootstrap_stability(sel, X.iloc[:1050], y[:1050], n_boot=100, method="mbb")
+
+grafo = tg.fit_graph(X, tune=True)                          # 32 eletrodos
+com = grafo.communities(); com.compare(regioes); com.test(n_perm=199)
+grafo.bootstrap(n_boot=40); grafo.test_change(0.5, n_windows=8)
+
+Z = X.assign(escolha=gk_ch)
+tg.fit_graph(Z, tune=True, adjust_for=contexto)            # vizinhança da escolha dado o contexto
+tg.test_interaction(X.assign(alvo=y), "P3", "alvo", conditioning=[],
+                    adjust_for=contexto)                    # interação dado o contexto
+\end{Verbatim}
+\end{codebox}
+
+\subsection{Análises de regularização}\label{ap:reg}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{$\Delta LL_{CV}$ por $k_{max}$ e $c_0$. Acima: critério da IC (Tabela~A.1 original: médias 1,5542; 0,4143;
+0,1499; 0,1804; 0,1649, com $k_{max}$ até 8). Abaixo: validação aninhada.}\label{tab:dll}
+\geninput{tab_dll_maxtrain}\par\medskip
+\geninput{tab_dll_nested}
+\end{table}
+
+\subsection{Testes estatísticos complementares}\label{ap:testes}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Comparações par a par da distribuição das seleções por região (teste exato de Fisher--Freeman--Halton por
+Monte Carlo, tabela completa). Na última coluna, os valores reportados pela IC, que não conseguimos reproduzir nem com a
+tabela completa nem com o descarte das seleções únicas (com os 20 voluntários originais, os $p$ ajustados ficam entre
+0,08 e 1).}\label{tab:fisher}
+\geninput{tab_fisher}
+\end{table}
+
+\subsection{Sensibilidade à exclusão do vol09}\label{ap:sens}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Resultados com 19 voluntários, com os 20 originais (vol09 como no arquivo) e com o vol09 realinhado. ``Proc.\
+IC'': qui-quadrado com as seleções únicas descartadas; com o vol09 original, ele reproduz o $V=0{,}6873$ da
+IC.}\label{tab:sens}
+\geninput{tab_sens}
+\end{table}
+
+Com os 20 voluntários, o $k$ médio é \SensVinteK{}, igual ao da IC, e o qui-quadrado da tabela completa dá
+$p=\SensVinteP$. Nenhuma conclusão muda com a inclusão ou o realinhamento do vol09.
+
+\subsection{Comunidades e grafo entre voluntários}\label{ap:comunidades}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Comunidades do grafo de consenso entre eletrodos (Louvain, pesos = frequência da aresta entre
+voluntários).}\label{tab:comunidades}
+\geninput{tab_comunidades}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Grafo entre voluntários pelo perfil de conectividade: homofilia (atributo dicotomizado na mediana) e teste de
+Mantel com a diferença absoluta do atributo.}\label{tab:ugcon}
+\geninput{tab_ug_conectividade}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Grafo entre voluntários pelo perfil de vizinhanças.}\label{tab:ugviz}
+\geninput{tab_ug_vizinhancas}
+\end{table}
+
+\subsection{Revisão conceitual da IC}\label{ap:revisao}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Afirmações do relatório final da IC revistas nesta versão.}\label{tab:revisao}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Afirmação ou procedimento da IC & Revisão \\
+\midrule
+Estados $Z_i=\ind\{\alpha(i)<\alpha(i-1)\}$ como atividade pré-decisória & A referência de $\alpha(i)$ fica no feedback do
+próprio ensaio; $Z_t$ contém informação posterior à escolha (Seção~\ref{sec:lim-vazamento}). \\
+``Pseudo-log-verossimilhança condicional'' na seleção da vizinhança de um alvo & Para um único alvo o critério é a
+verossimilhança \emph{condicional} de $Y$ dado $X_W$; pseudo-verossimilhança é o produto dessas condicionais sobre todos
+os nós (estimador global). \\
+Estimador ``consistente e eficiente'' & A consistência vale sob as condições de \citet{frondana2016} e
+\citet{leonardi2024partial} (e sob $\psi$-mixing, \citealp{leonardi2023psi}); eficiência não é demonstrada para
+seleção de estrutura. \\
+$\psi$-mixing ``garante'' a validade assintótica & É uma hipótese sobre o processo conjunto; os dados só podem ser
+compatíveis com ela (\code{check\_mixing}: \MixCurta{} de \MixTotal{} séries de memória curta). \\
+Cotovelo em $c_0=0{,}3$ & Produzido pelo critério que escolhe e avalia com os mesmos folds; a validação aninhada decresce
+monotonicamente em $c_0$ (Seção~\ref{sec:res-reg}). \\
+Qui-quadrado com $p<0{,}001$, ``$\omega=0{,}6873$'' & Células com uma seleção foram zeradas; o valor é o V de Cramér; as
+60 seleções não são independentes (Seção~\ref{sec:res-topo}). \\
+Fisher par a par com Bonferroni & Valores não reproduzíveis por nenhum dos procedimentos testados
+(Tabela~\ref{tab:fisher}). \\
+``Retenção de 101\% da log-verossimilhança'' & Razão entre ajustes; acima de 100\% porque o modelo completo superajusta;
+o completo é pior que o nulo em cerca de metade dos casos. \\
+``Superioridade estatística em calibração'' (TOST) & TOST testa equivalência dentro de $\pm0{,}02$, não superioridade. \\
+OvR com ``probabilidades calibradas'' & Probabilidades OvR normalizadas não são calibradas por construção. \\
+Modelo de conjunção pela união das binárias & Passo ad hoc; a vizinhança multiclasse direta é menor e melhor que o nulo
+com mais frequência (Seção~\ref{sec:res-seletores}). \\
+``Especialização topográfica das redes de conectividade funcional'' & Vizinhanças de um alvo não são conectividade; as
+arestas entre eletrodos refletem sobretudo proximidade física (condução de volume). \\
+Referência de desempenho: acaso por permutação & Deve incluir o modelo nulo e o contexto da tarefa
+(Seções~\ref{sec:lim-contexto} e \ref{sec:lim-nulo}). \\
+20 voluntários & O vol09 tem o comportamento deslocado em um ensaio (Apêndice~\ref{ap:sens}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Revisão da implementação desta reanálise}\label{ap:implementacao}
+
+Além da comparação com as vizinhanças originais (\PctIguais{} idênticas), a implementação foi conferida nos seguintes
+pontos. (i) As divisões treino/teste e os folds são estritamente cronológicos, e nenhuma estatística do teste entra na
+escolha de vizinhanças ou hiperparâmetros (o critério \emph{maxtrain} é usado só para reproduzir a Tabela~A.1, e o texto
+o identifica como otimista). (ii) As covariáveis de contexto usam apenas chutes já vistos ($t-1$, $t-2$). (iii) O
+OvR normaliza as três probabilidades antes das métricas; a acurácia balanceada segue a definição da IC (média dos três
+problemas binários), e a versão multiclasse estrita também é guardada. (iv) O modelo empírico atribui probabilidade de
+Laplace (0,5) a configurações não vistas no treino, enquanto a IC usava a proporção marginal; com $k\le3$ e cerca de
+1050 ensaios de treino nenhuma configuração deixa de ser vista, e a diferença é nula na prática. (v) A permutação
+topográfica troca os rótulos das três direções dentro de cada voluntário, o que preserva o que cada pessoa selecionou.
+(vi) A adjacência física usa a triangulação de Delaunay de posições 10--20 aproximadas, porque as coordenadas dos
+arquivos de montagem repetem um dos eixos ($y=z$). (vii) O grafo comportamental exclui o acerto em $t-1$, que é função
+determinística da escolha e do chute em $t-1$ e tornaria o MRF degenerado. (viii) Em \code{suficiencia.py}, o teste de
+``razão de verossimilhança'' é o teste da média da log-razão ponto a ponto (do tipo de Vuong), com nulo por bootstrap em
+blocos, como na IC.
+
+\FloatBarrier
+\bibliography{referencias}
+\end{document}
